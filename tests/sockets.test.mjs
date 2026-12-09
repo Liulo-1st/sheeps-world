@@ -76,7 +76,7 @@ test('własne rooms z YAML: gniazdka z obszaru HA o tym samym id albo nazwie; be
   assert.deepEqual(ids(room(c2, 'x').sockets), ['switch.pralka_plug'], 'po nazwie obszaru');
 });
 
-test('ręcznie w Aurze: gniazdko wpisane w YAML jako światło przechodzi do Gniazdek po wyborze kategorii „Gniazdko”', () => {
+test('ręcznie w Sheep’s World: gniazdko wpisane w YAML jako światło przechodzi do Gniazdek po wyborze kategorii „Gniazdko”', () => {
   const c = cardWith(home(), {rooms:[{id:'salon', name:'Salon', lights:[{entity:'switch.salon_lamp'}, {entity:'switch.salon_socket_1'}]}, {id:'k', name:'Kuchnia'}]});
   c.setPrefs(p => { p.entities['switch.salon_socket_1'] = {kind:'socket'}; p.entities['switch.sonoff_r4_przekaznik'] = {kind:'socket', room:'k'}; });
   c.invalidate();

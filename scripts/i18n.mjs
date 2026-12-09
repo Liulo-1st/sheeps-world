@@ -1,4 +1,4 @@
-// Języki karty: polski i angielski są w src/aura-domu.js, pozostałe w i18n/<kod>.json.
+// Języki karty: polski i angielski są w src/sheeps-world.js, pozostałe w i18n/<kod>.json.
 // Przy budowaniu słowniki trafiają do jednego pliku karty (dist) w miejsce `const I18N = {/*I18N*/};`.
 //
 //   node scripts/i18n.mjs template        → i18n/TEMPLATE.json: wszystkie teksty do przetłumaczenia (klucz polski, wartość angielska)
@@ -12,7 +12,7 @@ const DIR = path.join(root, 'i18n');
 const MARK = 'const I18N = {/*I18N*/};';
 
 // słownik angielski z kodu karty: klucz = tekst polski
-export function englishStrings(src = fs.readFileSync(path.join(root, 'src', 'aura-domu.js'), 'utf8')) {
+export function englishStrings(src = fs.readFileSync(path.join(root, 'src', 'sheeps-world.js'), 'utf8')) {
   const m = src.indexOf('const EN = {'), e = src.indexOf('\n};', m);
   const out = {};
   const re = /'((?:[^'\\]|\\.)*)'\s*:\s*'((?:[^'\\]|\\.)*)'/g;

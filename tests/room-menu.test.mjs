@@ -35,7 +35,7 @@ const rooms = [
 ];
 
 function setup(config = {}) {
-  const k = loadCard(), c = new k.AuraDomu(), sent = [];
+  const k = loadCard(), c = new k.SheepsWorld(), sent = [];
   for (const m of ['queue','render','toast','navigate']) c[m] = (...a) => { if (m === 'navigate') sent.push(['navigate', ...a]); };
   c.config = {rooms, room_menu:true, ...config};
   c._hass = makeHass({entities});
@@ -53,13 +53,13 @@ test('domyślnie wyłączone: kafelki bez ikon; wybór na ekranie ma pierwszeńs
   const {c, room, storage} = setup({room_menu:undefined});
   assert.equal(c.roomMenu(), false);
   assert.doesNotMatch(c.roomTiles([room('dim')]), /data-ring|ring-strip/);
-  storage.set('aura-domu:roommenu', 'on');
+  storage.set('sheeps-world:roommenu', 'on');
   assert.equal(c.roomMenu(), true);
   assert.match(c.roomTiles([room('dim')]), /ring-strip/);
   c.config.room_menu = true;
-  storage.set('aura-domu:roommenu', 'off');
+  storage.set('sheeps-world:roommenu', 'off');
   assert.equal(c.roomMenu(), false);
-  storage.set('aura-domu:roommenu', 'xyz');
+  storage.set('sheeps-world:roommenu', 'xyz');
   assert.equal(c.roomMenu(), true);
   c.config.room_menu = 'false';
   assert.equal(c.roomMenu(), false);
@@ -68,7 +68,7 @@ test('domyślnie wyłączone: kafelki bez ikon; wybór na ekranie ma pierwszeńs
 test('reset ekranu wyłącza menu', () => {
   const {c, storage} = setup({room_menu:undefined});
   c.wake = () => {};
-  storage.set('aura-domu:roommenu', 'on');
+  storage.set('sheeps-world:roommenu', 'on');
   c.resetScreen();
   assert.equal(c.roomMenu(), false);
 });

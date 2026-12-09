@@ -1,11 +1,11 @@
-// Okienko wyboru z listy w stylu Aury (język, pokój urządzenia) zamiast listy przeglądarki
+// Okienko wyboru z listy w stylu Sheep’s World (język, pokój urządzenia) zamiast listy przeglądarki
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 function setup({entities = {}, rooms = [{id:'a', name:'Salon'}, {id:'b', name:'<b>Kuchnia</b>'}]} = {}) {
-  const k = loadCard(), c = new k.AuraDomu();
+  const k = loadCard(), c = new k.SheepsWorld();
   for (const m of ['queue','toast','render']) c[m] = () => {};
   c.config = {rooms};
   c._hass = makeHass({entities:[{id:'switch.relay', name:'Relay', state:'off'}]});
@@ -24,7 +24,7 @@ function setup({entities = {}, rooms = [{id:'a', name:'Salon'}, {id:'b', name:'<
 
 test('karta nie używa już list przeglądarki', () => {
   const {run} = setup();
-  assert.equal(run('AuraDomu.toString()').includes('<select'), false);
+  assert.equal(run('SheepsWorld.toString()').includes('<select'), false);
 });
 
 test('język: przycisk pokazuje wybór, okienko ma wszystkie języki, a wybór się zapisuje', () => {
@@ -37,11 +37,11 @@ test('język: przycisk pokazuje wybór, okienko ma wszystkie języki, a wybór s
   assert.equal((dlg.innerHTML.match(/aria-pressed="true"/g) || []).length, 1);
   c.choosePicked('de');
   assert.equal(dlg.open, false);
-  assert.equal(storage.get('aura-domu:lang'), 'de');
+  assert.equal(storage.get('sheeps-world:lang'), 'de');
   assert.match(c.pickButton('lang','lang-pick'), /Deutsch/);
   c.openPicker('lang');
   c.choosePicked('auto');
-  assert.equal(storage.has('aura-domu:lang'), false);
+  assert.equal(storage.has('sheeps-world:lang'), false);
 });
 
 test('pokój: wybór, powrót do automatu i prośba o pokój', () => {
@@ -79,7 +79,7 @@ test('ten sam wybór, wartość spoza listy i usunięty pokój niczego nie zapis
   c.choosePicked('xx');
   c.choosePicked('de');
   assert.deepEqual(saved, []);
-  assert.equal(storage.has('aura-domu:lang'), false);
+  assert.equal(storage.has('sheeps-world:lang'), false);
 });
 
 test('brak urządzenia lub nieznana lista: okienko się nie otwiera, a przycisk jest pusty', () => {

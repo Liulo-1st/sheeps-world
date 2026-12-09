@@ -1,4 +1,4 @@
-// Ładuje src/aura-domu.js w Node (bez przeglądarki) z minimalnymi atrapami DOM,
+// Ładuje src/sheeps-world.js w Node (bez przeglądarki) z minimalnymi atrapami DOM,
 // żeby testować logikę karty: model, automatyczną konfigurację, klasyfikację.
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 import {inject} from '../scripts/i18n.mjs';
 // tak jak plik dist: kod karty z wklejonymi językami z i18n/*.json
-const source = inject(fs.readFileSync(path.join(root, 'src', 'aura-domu.js'), 'utf8'));
+const source = inject(fs.readFileSync(path.join(root, 'src', 'sheeps-world.js'), 'utf8'));
 
 export function loadCard() {
   const store = new Map();
@@ -24,20 +24,20 @@ export function loadCard() {
     matchMedia: () => ({matches:false, addEventListener(){}, removeEventListener(){}}),
     localStorage: {getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k)},
     navigator: {language:'pl-PL'},
-    location: {pathname:'/aura-domu/dom', hash:''},
+    location: {pathname:'/sheeps-world/dom', hash:''},
     document: {querySelector:()=>null, head:{append(){}}, createElement:()=>({dataset:{}}), addEventListener(){}, removeEventListener(){}, hidden:false},
     addEventListener(){}, removeEventListener(){},
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  vm.runInContext(source, sandbox, {filename:'aura-domu.js'});
-  return {AuraDomu: defined['aura-domu'], storage: store, location: sandbox.location, run: code => vm.runInContext(code, sandbox)};
+  vm.runInContext(source, sandbox, {filename:'sheeps-world.js'});
+  return {SheepsWorld: defined['sheeps-world'], storage: store, location: sandbox.location, run: code => vm.runInContext(code, sandbox)};
 }
 
 // karta z danym `hass` i konfiguracją, bez renderowania
 export function cardWith(hass, config = {}) {
-  const {AuraDomu} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld} = loadCard();
+  const card = new SheepsWorld();
   card.config = config;
   card._hass = hass;
   card.applyLang();

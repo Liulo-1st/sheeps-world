@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {loadCard} from './harness.mjs';
 
 test('calendar details are visible by default and can be hidden on this screen', () => {
-  const {AuraDomu} = loadCard();
+  const {SheepsWorld} = loadCard();
   const event = {
     summary:'Evening rehearsal', k:'2026-12-04', t:Date.now() - 1000,
     te:Date.now() + 3600000, cal:{name:'tester@example.com', entity:'calendar.tester'}, ci:0,
@@ -23,14 +23,14 @@ test('calendar details are visible by default and can be hidden on this screen',
     return card;
   };
   const toggle = card => card.click({target:{closest:() => ({dataset:{act:'calendar-details'}, setAttribute() {}})}});
-  const card = prepare(new AuraDomu());
+  const card = prepare(new SheepsWorld());
 
   card.renderCalendar();
   assert.equal(card.hideCalendarDetails(),false);
   assert.match(html,/tester@example\.com · Studio 4/);
 
   toggle(card);
-  const reloaded = prepare(new AuraDomu());
+  const reloaded = prepare(new SheepsWorld());
   reloaded.renderCalendar();
   assert.equal(reloaded.hideCalendarDetails(),true);
   assert.doesNotMatch(html,/tester@example\.com|Studio 4|cal-dot|class="when"/);

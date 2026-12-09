@@ -9,7 +9,7 @@ const T0 = '2026-12-02T03:00:00.000+00:00', T1 = '2026-12-02T03:40:00.000+00:00'
 const st = (id, state, attrs = {}) => ({entity_id:id, state, attributes:{friendly_name:id, ...attrs}, last_changed:T1});
 // encja zmienia stan, a pozostałe (`others`) tylko są w HA
 function fire(id, attrs = {}, others = {}, config = {}) {
-  const {AuraDomu} = loadCard(), c = new AuraDomu(), shown = [];
+  const {SheepsWorld} = loadCard(), c = new SheepsWorld(), shown = [];
   c.config = {language:'en', ...config}; c._hass = makeHass({language:'en'}); c.applyLang();
   for (const m of ['queue', 'render', 'toast', 'wake']) c[m] = () => {};
   c.ui = {page:'home', area:''}; c.events = []; c.showEvent = e => { if (e) shown.push(e); };
@@ -66,7 +66,7 @@ test('gdy w HA jest dzwonek z typem, nazwa innej encji już nie wystarcza', () =
 });
 
 test('własne `event_entities` działają jak dotąd', () => {
-  const {AuraDomu} = loadCard(), c = new AuraDomu(), shown = [];
+  const {SheepsWorld} = loadCard(), c = new SheepsWorld(), shown = [];
   c.config = {language:'en', event_entities:{'binary_sensor.front_doorbell_person_detected':{to:'on', title:'Someone at the door'}}};
   c._hass = makeHass({language:'en'}); c.applyLang();
   for (const m of ['queue', 'render', 'toast', 'wake']) c[m] = () => {};

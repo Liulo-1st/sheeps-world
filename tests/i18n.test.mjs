@@ -10,8 +10,8 @@ import {englishStrings, languages, inject, cleanLanguage} from '../scripts/i18n.
 
 function card(language, stored) {
   const k = loadCard();
-  if (stored) k.storage.set('aura-domu:lang', stored);
-  const c = new k.AuraDomu();
+  if (stored) k.storage.set('sheeps-world:lang', stored);
+  const c = new k.SheepsWorld();
   c.config = {}; c._hass = {...makeHass({}), locale:{language}};
   c.applyLang();
   return {...k, c};
@@ -60,10 +60,10 @@ test('wybór języka z listy: zapis na tym ekranie, „jak w HA” czyści wybó
   const {c, storage} = card('pl');
   c.queue = () => {};
   c.setLangPref('de');
-  assert.equal(storage.get('aura-domu:lang'), 'de');
+  assert.equal(storage.get('sheeps-world:lang'), 'de');
   assert.equal(c.lang, 'de');
   c.setLangPref('xx');
-  assert.equal(storage.has('aura-domu:lang'), false);
+  assert.equal(storage.has('sheeps-world:lang'), false);
   c.setLangPref('auto');
   assert.equal(c.lang, 'pl');
 });
@@ -161,7 +161,7 @@ test('tryb „tylko nawiew” i siła nawiewu to różne teksty w każdym język
 });
 
 test('żaden tekst nie ma dwóch różnych tłumaczeń angielskich', () => {
-  const src = fs.readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const src = fs.readFileSync(new URL('../src/sheeps-world.js', import.meta.url), 'utf8');
   const from = src.indexOf('const EN = {'), seen = new Map();
   for (const [, k, v] of src.slice(from, src.indexOf('\n};', from)).matchAll(/'((?:[^'\\]|\\.)*)'\s*:\s*'((?:[^'\\]|\\.)*)'/g)) {
     assert.ok(!seen.has(k) || seen.get(k) === v, `${k}: ${seen.get(k)} / ${v}`);

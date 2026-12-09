@@ -1,8 +1,8 @@
-# Aura domu — zakładka Kalendarz / Calendar tab
+# Sheep’s World — zakładka Kalendarz / Calendar tab
 # Bez sekcji `calendar` karta bierze wszystkie encje calendar.* (oprócz harmonogramu koszy).
 # Without a `calendar` section the card uses every calendar.* entity (except the bin schedule).
 
-type: custom:aura-domu
+type: custom:sheeps-world
 calendar:
   days: 14                       # ile dni do przodu (1–60) / how many days ahead
   entities:

@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aura domu — demo</title>
+<title>Sheep’s World — demo</title>
 <style>html,body{margin:0;background:#e8ebef}body.dark{background:#15181e}</style>
 </head>
 <body>
 <div id="host"></div>
 <script type="module">
-// Demo Aura domu: wymyślony dom, bez Home Assistanta. Przyciski zmieniają stan tylko w przeglądarce.
+// Demo Sheep’s World: wymyślony dom, bez Home Assistanta. Przyciski zmieniają stan tylko w przeglądarce.
 const q = new URLSearchParams(location.search);
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
-if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/aura-domu.js?v=0.19.3');
+if ((forcedTheme || localStorage.getItem('sheeps-world:theme')) === 'dark') document.body.classList.add('dark');
+await import(q.get('src') || '../dist/sheeps-world.js?v=1.0.0');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
 const iso = t => new Date(t).toISOString();
@@ -174,7 +174,7 @@ for (const [id, name] of [['wieczor', L('Wieczór', 'Evening')], ['film', L('Fil
 
 
 const config = {
-  type: 'custom:aura-domu', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || 'top', title: 'Aura domu', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
+  type: 'custom:sheeps-world', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || 'top', title: 'Sheep’s World', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
   scenes: [{entity: 'scene.wieczor', name: L('Wieczór', 'Evening')}, {entity: 'scene.film', name: L('Film', 'Movie')}, {entity: 'scene.dobranoc', name: L('Dobranoc', 'Good night')}, {entity: 'scene.wyjscie', name: L('Wyjście', 'Away')}],
   rooms: [
     {id: 'salon', floor: L('Parter', 'Ground floor'), name: L('Salon', 'Living room'), subtitle: L('Ciepłe światło. Dobry odpoczynek.', 'Warm light. Good rest.'), temperature: 'sensor.salon_temperatura', humidity: 'sensor.salon_wilgotnosc',
@@ -223,7 +223,7 @@ const config = {
 return {S, config, hourly, daily, cal};
 }
 
-const el = document.createElement('aura-domu');
+const el = document.createElement('sheeps-world');
 let hass;
 const update = changes => { const states = {...hass.states}; for (const [id, patch] of Object.entries(changes)) states[id] = {...states[id], ...patch, attributes: {...states[id].attributes, ...(patch.attributes || {})}, last_changed: iso(Date.now())}; hass = {...hass, states}; el.hass = hass; };
 const ids = v => (Array.isArray(v) ? v : [v]).filter(Boolean);

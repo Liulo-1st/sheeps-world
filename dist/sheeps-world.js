@@ -1,10 +1,10 @@
-// Aura domu — karta Home Assistanta · v0.19.3
-// https://github.com/krystianokris/aura-domu · licencja MIT
-// Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
-//   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.3 (Moduł JavaScript)
-//   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
-// Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
+// Sheep’s World — karta Home Assistanta · v1.0.0
+// Basiert auf Aura domu von krystianokris (https://github.com/krystianokris/aura-domu) · Lizenz MIT
+// Instalacja: HACS (benutzerdefiniertes Repository, Kategorie Dashboard) albo ręcznie:
+//   1) skopiuj dist/sheeps-world.js do /config/www/sheeps-world.js
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.0.0 (Moduł JavaScript)
+//   3) pulpit z widokiem „Panel” i kartą `type: custom:sheeps-world`
+// Pełny przykład konfiguracji: examples/sheeps-world.yaml i README.
 const AURA_CSS = `
 
 
@@ -1024,7 +1024,7 @@ const EN = {
   'Brak kolejnych wydarzeń':'No upcoming events',
   'Najbliższy odbiór':'Next collection',
   'Brak nadchodzących odbiorów':'No upcoming collections',
-  'Wygląd Aury':'Aura appearance',
+  'Wygląd Sheep’s World':'Sheep’s World appearance',
   'Woda wczoraj':'Water yesterday','Woda':'Water','Ścieki':'Sewerage','Odczyt':'Reading','dziś':'today','Dom pobiera teraz {p}':'The house is drawing {p}','Zużycie i koszty z liczników':'Usage and costs from your meters','Liczniki':'Meters',
   'Nie znalazłem w Home Assistant encji wpisanych w „energy_page”.':'None of the entities in “energy_page” were found in Home Assistant.','Dodaj sekcję „energy_page” w konfiguracji karty.':'Add an “energy_page” section to the card configuration.',
   // ochrona
@@ -1063,34 +1063,34 @@ const EN = {
   'pokoje':'rooms','ochrona':'security','ogrzewanie':'heating','pokój':'room','pokoi':'rooms','Gotowa konfiguracja':'Ready-made configuration',
   'Karta sama dobrała z obszarów Home Assistanta: {parts} ({rooms}, {ents}). Skopiuj YAML, wklej go w edytorze pulpitu (⋮ → Edytuj pulpit → ⋮ → Edytor kodu) w miejsce tej karty, popraw nazwy i dopisz urządzenia.':'The card picked these from your Home Assistant areas: {parts} ({rooms}, {ents}). Copy the YAML and paste it in the dashboard editor (⋮ → Edit dashboard → ⋮ → Raw configuration editor) in place of this card, then rename things and add devices.',
   'Pulpit używa Twojej konfiguracji. Poniżej to, co karta z niej odczytała.':'The dashboard uses your configuration. Below is what the card read from it.','Ukryj YAML':'Hide YAML','Pokaż YAML':'Show YAML','Kopiuj':'Copy','Skopiowano YAML do schowka':'YAML copied to the clipboard',
-  'Ustawienia Aura domu':'Aura domu settings',
+  'Ustawienia Sheep’s World':'Sheep’s World settings',
   'Górna część Domu (zegar i kula)':'Top of the Home screen (clock and orb)','Dopasuj do ekranu':'Fit to screen','Duża':'Large','Mała':'Compact','Ukryta':'Hidden',
   'Po ukryciu pokazuje się tylko przy zdarzeniu lub alarmie.':'When hidden, it only appears for an event or an alarm.','Wielkość wszystkiego na ekranie':'Size of everything on the screen',
   'Karty na Domu':'Home screen cards','Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.':'Choose the cards under Now and their order. Your choice is remembered on this device.',
   'Brak danych, karta się nie pokaże':'No data, so this card will not appear','Przesuń wyżej: {n}':'Move up: {n}','Przesuń niżej: {n}':'Move down: {n}','Ukryj kartę: {n}':'Hide card: {n}','Pokaż kartę: {n}':'Show card: {n}',
-  'Dla bezpieczeństwa Aura nadal chroni to urządzenie jak bramę lub drzwi. Wskazuje na to Home Assistant albo konfiguracja karty. Jeśli to na pewno roleta, popraw klasę w Home Assistant, listę „locks” albo „type”.':'For safety, Aura still protects this device like a gate or door because Home Assistant or the card configuration says it is one. If you are sure it is a blind, correct its class in Home Assistant, the “locks” list or its “type”.',
+  'Dla bezpieczeństwa Sheep’s World nadal chroni to urządzenie jak bramę lub drzwi. Wskazuje na to Home Assistant albo konfiguracja karty. Jeśli to na pewno roleta, popraw klasę w Home Assistant, listę „locks” albo „type”.':'For safety, Sheep’s World still protects this device like a gate or door because Home Assistant or the card configuration says it is one. If you are sure it is a blind, correct its class in Home Assistant, the “locks” list or its “type”.',
   'Części samochodu są zawsze chronione. Jeśli to nie jest część samochodu, wybierz „To nie jest samochód”.':'Car parts are always protected. If this is not part of a car, choose “Not a car”.',
   'Wybierz pokój…':'Choose a room…','Wybierz pokój. Bez niego to urządzenie nie pojawi się na pulpicie.':'Choose a room. Without one, this device will not appear on the dashboard.',
-  'Aura nie wie, czym jest to urządzenie. Wybierz kategorię „Światło” albo „Wentylator”, żeby pokazać je w pokoju.':'Aura cannot tell what this device is. Choose the Light or Fan category to show it in the room.',
+  'Sheep’s World nie wie, czym jest to urządzenie. Wybierz kategorię „Światło” albo „Wentylator”, żeby pokazać je w pokoju.':'Sheep’s World cannot tell what this device is. Choose the Light or Fan category to show it in the room.',
   'Przepływ energii':'Energy flow','Wystaw {d} wieczorem.':'Put them out on {d} evening.','Przywróć domyślne':'Restore defaults','Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.':'If the screen looks wrong and Settings can’t be reached, add #reset to the end of the dashboard address.',
   'Stuknij ponownie, aby przywrócić domyślne ustawienia tego ekranu.':'Tap again to restore the default settings of this screen.','Przywrócono domyślne ustawienia tego ekranu.':'This screen’s settings are back to defaults.','ładuje':'charging','Kopia nie zawiera poprawnych ustawień.':'The backup has no valid settings.','Kopia jest pusta. Stuknij „Wczytaj” ponownie, aby usunąć {n}.':'The backup is empty. Tap “Restore” again to remove {n}.',
   'Wczytano {n}, pominięto błędne: {m}.':'Restored {n}, skipped invalid: {m}.','Cofnij wczytanie':'Undo restore','Przywrócono ustawienia sprzed wczytania kopii.':'Settings from before the restore are back.',
   'ustawienie':'setting','ustawienia':'settings','ustawień':'settings','Kopia ustawień jest za duża.':'The settings backup is too large.','podłączony':'plugged in','podłączony, nie ładuje':'plugged in, not charging','nie ładuje':'not charging','Ładowarka':'Charger','Zasięg':'Range','auto':'car','Sieć':'Grid','Fotowoltaika':'Solar','Magazyn energii':'Home battery','Magazyn {n}':'Battery {n}',
   'pobór z sieci':'importing','oddawanie do sieci':'exporting','Pobrano dziś':'Imported today','Oddano dziś':'Exported today','Instalacje':'Arrays','Moc':'Power',
   'rozładowanie':'discharging','ładowanie':'charging','Naładowano dziś':'Charged today','Oddano z magazynu dziś':'Discharged today','PV':'Solar','magazyn':'battery','Pobór domu':'Home use',
-  'Dostosuj':'Customise','Zakończ':'Done','Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Aura domu.':'Tap a device to hide it or change its name, category or room. Changes only apply in Aura domu.',
+  'Dostosuj':'Customise','Zakończ':'Done','Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Sheep’s World.':'Tap a device to hide it or change its name, category or room. Changes only apply in Sheep’s World.',
   'Czujnik temperatury':'Temperature sensor','Czujnik wilgotności':'Humidity sensor','Automatycznie':'Automatic','Ukryte w tym pokoju':'Hidden in this room',
-  'Ukryj w Aura domu':'Hide in Aura domu','Pokaż w Aura domu':'Show in Aura domu','Nazwa w Aura domu':'Name in Aura domu','Kategoria':'Category','Pokój':'Room',
+  'Ukryj w Sheep’s World':'Hide in Sheep’s World','Pokaż w Sheep’s World':'Show in Sheep’s World','Nazwa w Sheep’s World':'Name in Sheep’s World','Kategoria':'Category','Pokój':'Room',
   'Roleta / zasłona':'Blind / curtain','Markiza':'Awning','Okno':'Window','Brama':'Gate','Drzwi':'Door','Przepustnica':'Damper','Inne':'Other','Samochód':'Car',
   'To nie jest samochód':'Not a car','To jest samochód':'This is a car','Strumień kamery':'Camera stream','Przywróć automat':'Reset to automatic','Szczegóły w Home Assistant':'Details in Home Assistant',
   'Rozpoznane: {k}':'Detected: {k}','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
-  'Urządzenia w Aura':'Devices in Aura','Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.':'Search for a device to hide it or change its name, category or room. In a room, use the Customise button.',
+  'Urządzenia w Sheep’s World':'Devices in Sheep’s World','Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.':'Search for a device to hide it or change its name, category or room. In a room, use the Customise button.',
   'Szukaj urządzenia…':'Search devices…','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
   'ukryte':'hidden','nazwa':'name','kategoria':'category','samochód':'car',
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
   'Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.':'Hidden, renamed and manually chosen devices are saved on your Home Assistant account and apply on all your devices. A backup copy moves them to another account, such as a wall tablet. The card never changes anything in Home Assistant.',
   'Kopia ustawień':'Back up settings','Wczytaj kopię':'Restore backup','Wklej kopię ustawień':'Paste the settings backup','Wczytaj':'Restore','Skopiowano kopię ustawień do schowka':'Settings backup copied to the clipboard',
-  'To nie jest kopia ustawień Aura domu.':'This is not an Aura domu settings backup.','Ustawienia wczytane.':'Settings restored.','Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.':'Could not save settings to Home Assistant. They are kept in this browser.',
+  'To nie jest kopia ustawień Sheep’s World.':'This is not an Sheep’s World settings backup.','Ustawienia wczytane.':'Settings restored.','Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.':'Could not save settings to Home Assistant. They are kept in this browser.',
   'Przeglądarka nie pozwala na schowek. Zaznacz tekst poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the text below and copy it manually.',
   'Przeglądarka nie pozwala na schowek. Zaznacz YAML poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the YAML below and copy it manually.',
   // komunikaty i zdarzenia
@@ -1100,7 +1100,7 @@ const EN = {
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
   'Odblokuj':'Unlock','Zablokuj':'Lock','Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.':'Add a grid power sensor in the Home Assistant Energy dashboard to see your home\'s current consumption.',
-  'Telewizor':'TV','Soundbar':'Soundbar','Głośnik':'Speaker','Radio':'Radio','Amplituner':'Receiver','Wybrano':'Chosen','Schowane':'Hidden','Rodzaj urządzenia':'Device type','Schowaj w Aura domu':'Hide in Aura domu','Przypnij do Domu':'Pin to Home','Przypięte':'Pinned','Przypięte do Domu: {n} z {m}':'Pinned to Home: {n} of {m}','Nie są pokazywane w Aura domu.':'They aren\'t shown in Aura domu.','schowane ręcznie':'hidden by you','aplikacja w telefonie, nie urządzenie':'a phone app, not a device','integracja, nie urządzenie':'an integration, not a device','niedostępne od ponad doby':'unavailable for more than a day','Nie znalazłem odtwarzaczy w Home Assistant.':'No media players found in Home Assistant.','Graj':'Play','Stop':'Stop','Włącz':'Turn on','Wyłącz':'Turn off','Stuknij':'Tap','Przytrzymaj: menu':'Hold: menu',
+  'Telewizor':'TV','Soundbar':'Soundbar','Głośnik':'Speaker','Radio':'Radio','Amplituner':'Receiver','Wybrano':'Chosen','Schowane':'Hidden','Rodzaj urządzenia':'Device type','Schowaj w Sheep’s World':'Hide in Sheep’s World','Przypnij do Domu':'Pin to Home','Przypięte':'Pinned','Przypięte do Domu: {n} z {m}':'Pinned to Home: {n} of {m}','Nie są pokazywane w Sheep’s World.':'They aren\'t shown in Sheep’s World.','schowane ręcznie':'hidden by you','aplikacja w telefonie, nie urządzenie':'a phone app, not a device','integracja, nie urządzenie':'an integration, not a device','niedostępne od ponad doby':'unavailable for more than a day','Nie znalazłem odtwarzaczy w Home Assistant.':'No media players found in Home Assistant.','Graj':'Play','Stop':'Stop','Włącz':'Turn on','Wyłącz':'Turn off','Stuknij':'Tap','Przytrzymaj: menu':'Hold: menu',
   'Otwarcie zaworu {v}%':'Valve {v}% open',
   'Zaryglowane':'Locked',
   'Alarm':'Alarm',
@@ -1146,7 +1146,7 @@ const EN = {
   'Grupa zostaje, znikają jej pojedyncze żarówki.':'The group stays, its single bulbs are hidden.',
   'Z panelu Energia HA':'From the HA Energy dashboard',
   'Brak':'None',
-  'Aktualizacja Aura domu zachowuje ustawienia z tej karty i konfigurację YAML pulpitu. Nadpisuje tylko plik aura-domu.js, więc nie zmieniaj go ręcznie.':'Updating Aura domu keeps the settings from this card and your dashboard YAML. It only replaces the aura-domu.js file, so don’t edit that file by hand.',
+  'Aktualizacja Sheep’s World zachowuje ustawienia z tej karty i konfigurację YAML pulpitu. Nadpisuje tylko plik sheeps-world.js, więc nie zmieniaj go ręcznie.':'Updating Sheep’s World keeps the settings from this card and your dashboard YAML. It only replaces the sheeps-world.js file, so don’t edit that file by hand.',
   'W':'W',
   'P':'L',
   'Temperatura domu':'House temperature',
@@ -1154,7 +1154,7 @@ const EN = {
   'Jedno pomieszczenie':'One room',
   'Średnia wszystkich':'Average of all rooms',
   'Średnia wybranych':'Average of selected rooms',
-  'Nie ma termostatu, więc Aura pokazuje średnią temperaturę pomieszczeń.':'There is no thermostat, so Aura shows the average room temperature.',
+  'Nie ma termostatu, więc Sheep’s World pokazuje średnią temperaturę pomieszczeń.':'There is no thermostat, so Sheep’s World shows the average room temperature.',
   'Wybierz pomieszczenie.':'Choose a room.',
   'Pomieszczenie pominięte w średniej zostaje widoczne w Pokojach i w Klimacie.':'A room left out of the average still shows in Rooms and Climate.',
   'Pomiń w średniej: {n}':'Leave out of the average: {n}',
@@ -1185,11 +1185,11 @@ const EN = {
   'Stuknij ponownie, aby wyzerować':'Tap again to reset',
   'Zeruj naliczanie':'Reset counting',
   'Przywróć pełne okresy':'Restore full periods',
-  'Zużycie na karcie Energia':'Usage on the Energy card','w tym tygodniu':'this week','w tym miesiącu':'this month','w tym okresie':'this period','w tym kwartale':'this quarter','w tym roku':'this year','od {d}':'since {d}','automatycznie':'automatic','Razem':'Total','pominięte (inny okres albo podwójne liczenie): {n}':'left out (other period or counted twice): {n}','Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.':'With nothing chosen, Aura looks for monthly meters (for example with tariffs) and adds them up.','Gniazdka':'Sockets','Gniazdko':'Socket','Ceny prądu':'Electricity prices','Wykres cen prądu':'Electricity price chart','nie znaleziono':'not found','Ukryj wykres':'Hide the chart','Min.':'Min','Maks.':'Max','normalnie':'normal','Ceny na jutro jeszcze niedostępne.':'Prices for tomorrow are not available yet.','Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.':'Prices for today and tomorrow from Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber and similar integrations. The chart shows on the Energy tab.',
+  'Zużycie na karcie Energia':'Usage on the Energy card','w tym tygodniu':'this week','w tym miesiącu':'this month','w tym okresie':'this period','w tym kwartale':'this quarter','w tym roku':'this year','od {d}':'since {d}','automatycznie':'automatic','Razem':'Total','pominięte (inny okres albo podwójne liczenie): {n}':'left out (other period or counted twice): {n}','Bez wyboru Sheep’s World szuka liczników miesięcznych (np. z taryfami) i je sumuje.':'With nothing chosen, Sheep’s World looks for monthly meters (for example with tariffs) and adds them up.','Gniazdka':'Sockets','Gniazdko':'Socket','Ceny prądu':'Electricity prices','Wykres cen prądu':'Electricity price chart','nie znaleziono':'not found','Ukryj wykres':'Hide the chart','Min.':'Min','Maks.':'Max','normalnie':'normal','Ceny na jutro jeszcze niedostępne.':'Prices for tomorrow are not available yet.','Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.':'Prices for today and tomorrow from Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber and similar integrations. The chart shows on the Energy tab.',
   'Przewiń zakładki w lewo':'Scroll tabs left','Przewiń zakładki w prawo':'Scroll tabs right',
-  'Kalendarz koszy':'Bin calendar','Temperatura na zewnątrz':'Outdoor temperature','z prognozy pogody':'from the weather forecast','Dom i domownicy':'Home and household','Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.':'Instead of YAML. Saved to your HA account, all devices.','Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.':'Buttons under the orb on Home: scenes, scripts, lights, switches. Change the name in the device window.','Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.':'Now: all rooms. The Rooms tab always shows all of them.','Wybierz pokoje':'Choose rooms','Wybierz osoby':'Choose people','Wybierz kalendarze':'Choose calendars','To urządzenie jest w Aurze tylko do podglądu.':'This device is view-only in Aura.','Kalendarze':'Calendars','Szybkie akcje':'Quick actions','Pokoje na Domu':'Rooms on Home','Najwyżej {n} pozycji.':'At most {n} items.','Pozwól sterować':'Allow control','Tylko podgląd':'View only','Licz w ocenie Ochrony':'Count in Security status','Nie licz w ocenie Ochrony':'Don’t count in Security status','Wszystkie osoby z Home Assistant':'All people from Home Assistant','Wszystkie kalendarze':'All calendars',
-  'Ikona':'Icon','Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.':'For example birthday, meeting. Separate with commas. An event with any of these words in its name won’t show in Aura.','Ukryj wydarzenia ze słowami':'Hide events with these words','Zapisano':'Saved','Scena':'Scene','Relaks':'Relax','Film':'Movie','Dzień':'Day','Wyjście':'Leaving','Ciepło':'Warmth','Ogród':'Garden','Start':'Start',
-  'Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.':'Easiest: choose cost sensors from Home Assistant, for example the month’s cost with a discount or a bill forecast. Saved to your HA account.','Bez czujników Aura liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.':'Without sensors, Aura works out the cost itself: from the price per kWh or from Home Assistant statistics.','Prognoza rachunku':'Bill forecast','Liczone przez Aurę':'Worked out by Aura','Waluta (puste = z Home Assistant)':'Currency (empty = from Home Assistant)',
+  'Kalendarz koszy':'Bin calendar','Temperatura na zewnątrz':'Outdoor temperature','z prognozy pogody':'from the weather forecast','Dom i domownicy':'Home and household','Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.':'Instead of YAML. Saved to your HA account, all devices.','Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.':'Buttons under the orb on Home: scenes, scripts, lights, switches. Change the name in the device window.','Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.':'Now: all rooms. The Rooms tab always shows all of them.','Wybierz pokoje':'Choose rooms','Wybierz osoby':'Choose people','Wybierz kalendarze':'Choose calendars','To urządzenie jest w Sheep’s World tylko do podglądu.':'This device is view-only in Sheep’s World.','Kalendarze':'Calendars','Szybkie akcje':'Quick actions','Pokoje na Domu':'Rooms on Home','Najwyżej {n} pozycji.':'At most {n} items.','Pozwól sterować':'Allow control','Tylko podgląd':'View only','Licz w ocenie Ochrony':'Count in Security status','Nie licz w ocenie Ochrony':'Don’t count in Security status','Wszystkie osoby z Home Assistant':'All people from Home Assistant','Wszystkie kalendarze':'All calendars',
+  'Ikona':'Icon','Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Sheep’s World.':'For example birthday, meeting. Separate with commas. An event with any of these words in its name won’t show in Sheep’s World.','Ukryj wydarzenia ze słowami':'Hide events with these words','Zapisano':'Saved','Scena':'Scene','Relaks':'Relax','Film':'Movie','Dzień':'Day','Wyjście':'Leaving','Ciepło':'Warmth','Ogród':'Garden','Start':'Start',
+  'Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.':'Easiest: choose cost sensors from Home Assistant, for example the month’s cost with a discount or a bill forecast. Saved to your HA account.','Bez czujników Sheep’s World liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.':'Without sensors, Sheep’s World works out the cost itself: from the price per kWh or from Home Assistant statistics.','Prognoza rachunku':'Bill forecast','Liczone przez Sheep’s World':'Worked out by Sheep’s World','Waluta (puste = z Home Assistant)':'Currency (empty = from Home Assistant)',
   'Aktualna cena':'Current price','Najniższa cena':'Lowest price','Najwyższa cena':'Highest price',
   'Czujnik mocy':'Power sensor',
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
@@ -1197,7 +1197,7 @@ const EN = {
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
-const I18N = {/*I18N*/};
+const I18N = {"de":{"name":"Deutsch","locale":"de-DE","and":"und","wind":["N","NO","O","SO","S","SW","W","NW"],"strings":{"Zapisz":"Speichern","Miesiąc":"Monat","Sprawdź stawkę, walutę i identyfikatory statystyk.":"Prüfe den Tarif, die Währung und die Statistik-IDs.","Nie udało się zapisać ustawień kosztów.":"Die Kosteneinstellungen konnten nicht gespeichert werden.","Zapisano ustawienia kosztów.":"Kosteneinstellungen gespeichert.","Ustawienia kosztów energii":"Einstellungen für Energiekosten","Stała cena za kWh":"Festpreis pro kWh","Kod waluty (np. EUR)":"Währungscode (z. B. EUR)","Statystyka poboru z sieci":"Statistik für Netzbezug","Statystyka zużycia domu":"Statistik für Hausverbrauch","Statystyka narastającego kosztu":"Statistik für kumulierte Kosten","Stała cena daje szacunek. Do taryf dynamicznych użyj statystyki kosztu z HA.":"Ein Festpreis ergibt eine Schätzung. Für dynamische Tarife verwende eine Kostenstatistik aus Home Assistant.","Szacunek":"Schätzung","Koszty urządzeń":"Gerätekosten","Całkowite zużycie domu dziś":"Gesamter Hausverbrauch heute","Całkowite zużycie domu w miesiącu":"Gesamter Hausverbrauch diesen Monat","Koszt prądu dziś":"Stromkosten heute","Koszt prądu w miesiącu":"Stromkosten diesen Monat","Średni dzienny koszt w miesiącu":"Durchschnittliche Tageskosten diesen Monat","Koszty energii":"Energiekosten","Koszt poboru z sieci. Średnia obejmuje dni od początku miesiąca, w tym dzisiejszy dzień.":"Kosten des Netzbezugs. Der Durchschnitt umfasst die bisherigen Kalendertage dieses Monats einschließlich heute.","Wszystkie światła zgaszone":"Alle Lichter aus","Średnia temperatura":"Durchschnittstemperatur","Nic nie gra":"Keine Wiedergabe","Gra: {n}":"Aktive Wiedergaben: {n}","Następne wydarzenie":"Nächster Termin","Brak kolejnych wydarzeń":"Keine weiteren Termine","Najbliższy odbiór":"Nächste Abholung","Brak nadchodzących odbiorów":"Keine bevorstehenden Abholungen","Wygląd Sheep’s World":"Erscheinungsbild von Sheep’s World","Brak skonfigurowanych czujników ochrony":"Keine Sicherheitssensoren eingerichtet","Nieznane odczyty: {n}":"Unbekannte Messwerte: {n}","Niedostępne odczyty: {n}":"Nicht verfügbare Messwerte: {n}","Widoki dashboardu":"Dashboard-Ansichten","Dom":"Zuhause","Pokoje":"Räume","Klimat":"Raumklima","Ogrzewanie":"Heizung","Pogoda":"Wetter","Energia":"Energie","Ochrona":"Sicherheit","Kosze":"Mülltonnen","Ustawienia":"Einstellungen","Formuła 1":"Formel 1","Status domu":"Status des Zuhauses","Aktualny czas":"Aktuelle Uhrzeit","Pokaż zdarzenie lub stan domu":"Ereignis oder Status des Zuhauses anzeigen","Pobór prądu":"Stromverbrauch","Zamknij podgląd":"Vorschau schließen","Zamknij podgląd zdarzenia":"Ereignisvorschau schließen","Sceny":"Szenen","Teraz":"Jetzt","Wszystkie pokoje":"Alle Räume","Ostatnie zdarzenia":"Letzte Ereignisse","Przełącz pokój":"Raum wechseln","Zamknij":"Schließen","Spokojnej nocy":"Gute Nacht","Dzień dobry":"Guten Morgen","Miłego popołudnia":"Schönen Nachmittag","Dobry wieczór":"Guten Abend","Bez pokoju":"Ohne Raum","Wykryto alarm":"Alarm erkannt","wł.":"an","grzeje":"heizt","Kosze dziś":"Müllabholung heute","Kosze jutro":"Müllabholung morgen","Światła":"Beleuchtung","Ogrzewanie pracuje":"Heizung läuft","Stan urządzeń i pomieszczeń":"Status von Geräten und Räumen","Uwaga":"Achtung","Dom odpoczywa":"Im Haus ist es ruhig","Dom pracuje":"Im Haus ist etwas los","Spokojnie":"Alles ruhig","{n} w pokojach":"{n} in den Räumen","światło":"Licht","światła":"Lichter","świateł":"Lichter","Zgaś wszystkie":"Alle ausschalten","Zapal wszystkie":"Alle einschalten","tanio":"günstig","średnio":"mittel","drogo":"teuer","Brak czujnika mocy":"Kein Leistungssensor","czujnik":"Sensor","czujniki":"Sensoren","czujników":"Sensoren","Okna zamknięte":"Fenster geschlossen","Pozostałe okna zamknięte":"Übrige Fenster geschlossen","Brak odczytu okien":"Keine Fensterdaten","Brak odczytu":"Kein Messwert","i {n} więcej":"und {n} weitere","Pokaż":"Anzeigen","Brak termostatu":"Kein Thermostat","wyłączone":"aus","cel":"Soll","Obniż temperaturę":"Temperatur senken","Podwyższ temperaturę":"Temperatur erhöhen","Zgaszone":"Alle aus","Brak urządzeń":"Keine Geräte","encja":"Entität","encje":"Entitäten","encji":"Entitäten","Otwórz":"Öffnen","Zgaś światła":"Lichter ausschalten","Zapal światła":"Lichter einschalten","Brak pomieszczeń. Dodaj listę „rooms” w konfiguracji karty.":"Keine Räume vorhanden. Füge der Kartenkonfiguration eine „rooms“-Liste hinzu.","Dane demonstracyjne":"Demodaten","Połączono z HA":"Mit HA verbunden","Brak połączenia":"Offline","Włącz jasny motyw":"Helles Design aktivieren","Włącz ciemny motyw":"Dunkles Design aktivieren","pomieszczenie":"Raum","pomieszczenia":"Räume","pomieszczeń":"Räume","pomieszczeniu":"Raum","pomieszczeniach":"Räumen","{n} wł. świateł":"{n} Lichter an","wszystkie światła zgaszone":"alle Lichter aus","Brak połączenia z Home Assistantem":"Keine Verbindung zu Home Assistant","Zdarzenie":"Ereignis","Energia · na żywo":"Energie · Live","Stan domu":"Status des Zuhauses","Chwilowy pobór mocy domu":"Aktuelle Leistungsaufnahme des Hauses","Brak encji":"Keine Entität","Brak encji w HA":"Entität in HA nicht gefunden","O":"Um","Ostatnio":"Zuletzt","Wykryto":"Erkannt","Wykryto obecność":"Anwesenheit erkannt","Brak wykrycia":"Nichts erkannt","Brak stanu":"Kein Status","Niedostępne":"Nicht verfügbar","Nieznany stan":"Unbekannter Status","Wł.":"An","Wył.":"Aus","Grzanie":"Heizen","Chłodzenie":"Kühlen","Grzanie i chłodzenie":"Heizen und kühlen","Bezczynne":"Inaktiv","Grzeje":"Heizt","Chłodzi":"Kühlt","Osuszanie":"Entfeuchten","Nawiew":"Nur Lüften","Otwarte":"Offen","Zamknięte":"Geschlossen","Zamknięty":"Verriegelt","Odblokowany":"Entriegelt","Rozbrojony":"Unscharf","Uzbrojony w domu":"Scharf bei Anwesenheit","Uzbrojony poza domem":"Scharf bei Abwesenheit","Tryb nocny":"Scharf im Nachtmodus","Odtwarzanie":"Wiedergabe läuft","Wstrzymane":"Pausiert","W domu":"Zuhause","Poza domem":"Abwesend","W stacji":"In der Ladestation","Sprząta":"Reinigt","Wraca":"Kehrt zurück","Aktywne":"Aktiv","Zakończone":"Abgeschlossen","Czuwanie":"Bereitschaft","Doskonała":"Ausgezeichnet","Dobra":"Gut","Umiarkowana":"Mäßig","Słaba":"Schlecht","Bardzo słaba":"Sehr schlecht","Zakończony":"Abgeschlossen","Błąd":"Fehler","Pracuje":"Läuft","Drukuje":"Druckt","Przygotowanie":"Wird vorbereitet","Pauza":"Pausiert","Gotowe":"Bereit","Noc":"Nacht","Urlop":"Urlaub","Uzbrojony":"Scharf","Uzbrajanie":"Wird scharf geschaltet","Oczekuje":"Ausstehend","Pochmurno":"Bewölkt","Częściowe zachmurzenie":"Teilweise bewölkt","Deszcz":"Regen","Ulewa":"Starkregen","Słonecznie":"Sonnig","Pogodna noc":"Klare Nacht","Śnieg":"Schnee","Mgła":"Nebel","Wietrznie":"Windig","Wyjątkowe warunki":"Außergewöhnliche Wetterlage","Grad":"Hagel","Burza":"Gewitter","Burza z deszczem":"Gewitter mit Regen","Deszcz ze śniegiem":"Schneeregen","Wietrznie, chmury":"Windig und bewölkt","Zasilanie":"Ein/Aus","Jasność":"Helligkeit","{on} z {n} wł.":"{on} von {n} an","Multimedia":"Medien","Czujniki":"Sensoren","Urządzenia":"Geräte","Urządzenie":"Gerät","Ten pokój nie ma jeszcze przypisanych urządzeń w konfiguracji karty.":"Diesem Raum sind in der Kartenkonfiguration noch keine Geräte zugeordnet.","Dodaj listę „rooms” w konfiguracji karty, aby wybrać urządzenia tego pokoju.":"Füge der Kartenkonfiguration eine „rooms“-Liste hinzu, um die Geräte für diesen Raum auszuwählen.","Odtwórz / pauza":"Wiedergabe / Pause","Ciszej":"Leiser","Głośniej":"Lauter","Pełny":"Voll","Tak":"Ja","Nie":"Nein","Stan":"Status","Etap":"Phase","Pozostało":"Verbleibend","Postęp":"Fortschritt","Koniec":"Endet","Warstwa":"Schicht","Warstw":"Schichten","Zadanie":"Auftrag","Dysza":"Düse","Dysza · cel":"Düse · Sollwert","Stół":"Druckbett","Stół · cel":"Druckbett · Sollwert","Filtr":"Filter","Porcje":"Portionen","Wizyty dziś":"Besuche heute","Waga kota":"Gewicht der Katze","Czas wizyty":"Besuchsdauer","Użycia":"Nutzungen","Ostatnia porcja":"Letzte Portion","Bateria":"Batterie","Pojemnik":"Staubbehälter","Zbiornik wody":"Wassertank","Temperatura":"Temperatur","Czyszczenie":"Reinigung","Sprzątaj":"Reinigung starten","Do stacji":"Zur Ladestation","Moc ssania":"Saugleistung","Odkurzacz nie przyjął polecenia.":"Der Saugroboter hat den Befehl abgelehnt.","Pralka":"Waschmaschine","Suszarka":"Trockner","Zmywarka":"Geschirrspüler","Zmywanie zakończone":"Spülgang beendet","Nakarm":"Füttern","Wstrzymaj":"Pausieren","Wznów":"Fortsetzen","Zatrzymaj":"Stoppen","Światło":"Licht","wilgotność":"Luftfeuchtigkeit","okno otwarte":"Fenster offen","Średnio {t} w {n}":"Durchschnittlich {t} in {n}","Brak odczytów temperatury":"Keine Temperaturmesswerte","Na zewnątrz":"Draußen","Pomieszczenia":"Räume","Termostaty i klimatyzacja":"Thermostate und Klimaanlagen","Prąd":"Strom","Gaz":"Gas","Moc teraz":"Aktuelle Leistung","Prąd dziś":"Strom heute","Koszt":"Kosten","Wczoraj":"Gestern","Opłata stała":"Grundpreis","Cena prądu":"Strompreis","Następna":"Nächster","Tanie grzanie":"Günstig heizen","Gaz dziś":"Gas heute","Objętość":"Volumen","Stawka":"Tarif","Woda wczoraj":"Wasser gestern","Woda":"Wasser","Ścieki":"Abwasser","Odczyt":"Messwert","dziś":"heute","Dom pobiera teraz {p}":"Das Haus verbraucht gerade {p}","Zużycie i koszty z liczników":"Verbrauch und Kosten laut deinen Zählern","Liczniki":"Zähler","Nie znalazłem w Home Assistant encji wpisanych w „energy_page”.":"Keine der in „energy_page“ eingetragenen Entitäten wurde in Home Assistant gefunden.","Dodaj sekcję „energy_page” w konfiguracji karty.":"Füge der Kartenkonfiguration den Abschnitt „energy_page“ hinzu.","Wszystko w porządku":"Alles in Ordnung","brak odczytu":"kein Messwert","Niepełne dane":"Unvollständige Daten","Alarm!":"Alarm!","{n} bez odczytu":"{n} ohne Messwert","słaba bateria":"schwache Batterie","słabe baterie":"schwache Batterien","słabych baterii":"schwache Batterien","Czujniki działają, nie ma alarmów":"Sensoren funktionieren, keine Alarme","Tryb ochrony":"Sicherheitsmodus","Okna":"Fenster","Wycieki i czad":"Wasserlecks und CO","Ruch i obecność":"Bewegung und Anwesenheit","Dzwonek":"Türklingel","Osoba":"Person","Ruch":"Bewegung","Kamera wyłączona":"Kamera aus","Spokój":"Ruhig","Kamery":"Kameras","Grzej/chłodź":"Heizen und kühlen","Grzej":"Heizen","Chłodź":"Kühlen","Osusz":"Entfeuchten","Wentylator":"Lüfter","Niski":"Niedrig","Średni":"Mittel","Wysoki":"Hoch","Średnio-niski":"Mittelniedrig","Średnio-wysoki":"Mittelhoch","Cichy":"Leise","Turbo":"Turbo","Mocny":"Stark","Domyślnie":"Standard","Pełny ruch":"Voller Schwenkbereich","Oba kierunki":"Beide Richtungen","Góra–dół":"Oben–unten","Lewo–prawo":"Links–rechts","Stały: góra":"Fest: ganz oben","Stały: wyżej":"Fest: oben","Stały: środek":"Fest: Mitte","Stały: niżej":"Fest: unten","Stały: dół":"Fest: ganz unten","Ruch: góra":"Schwenken: ganz oben","Ruch: wyżej":"Schwenken: oben","Ruch: środek":"Schwenken: Mitte","Ruch: niżej":"Schwenken: unten","Ruch: dół":"Schwenken: ganz unten","Lewo":"Links","Lewo-środek":"Halblinks","Środek":"Mitte","Prawo-środek":"Halbrechts","Prawo":"Rechts","Normalny":"Normal","Sen":"Schlaf","Aktywność":"Aktivität","Siła nawiewu":"Lüfterstufe","Kierunek góra–dół":"Vertikal schwenken","Kierunek lewo–prawo":"Horizontal schwenken","Tryb pracy":"Betriebsprofil","Poprzedni":"Zurück","Następny":"Weiter","Klimatyzacja nie przyjęła polecenia.":"Die Klimaanlage hat den Befehl abgelehnt.","Brama nie przyjęła polecenia.":"Das Tor hat den Befehl abgelehnt.","Pozycja":"Position","roleta":"Rollladen","rolety":"Rollläden","rolet":"Rollläden","Brak rolet w konfiguracji pokoi.":"In der Raumkonfiguration sind keine Rollläden eingetragen.","{x} z {n}":"{x} von {n}","Rolety i bramy":"Rollläden und Tore","Rolety":"Rollläden","zamknięte":"geschlossen","otwarta":"offen","otwarte":"offen","otwartych":"offen","Otwórz wszystkie":"Alle öffnen","Zamknij wszystkie":"Alle schließen","Roleta nie przyjęła polecenia.":"Der Rollladen hat den Befehl abgelehnt.","Rolety nie przyjęły polecenia.":"Die Rollläden haben den Befehl abgelehnt.","Zamki i bramy":"Schlösser und Tore","Stuknij ponownie":"Erneut antippen","Zamek nie przyjął polecenia.":"Das Schloss hat den Befehl abgelehnt.","Odryglowane":"Entriegelt","Domownicy":"Haushaltsmitglieder","W domu {n}/{m}":"Zu Hause {n}/{m}","Pozostałe":"Weitere","Otwiera się":"Öffnet sich","Zamyka się":"Schließt sich","Zamykanie":"Wird verriegelt","Otwieranie":"Wird entriegelt","Zacięty":"Blockiert","{n} wł.":"{n} an","Brak podglądu":"Keine Vorschau","Nagrywa":"Zeichnet auf","Baterie czujników":"Sensorbatterien","Dodaj sekcję „security_page” w konfiguracji karty.":"Füge der Kartenkonfiguration den Abschnitt „security_page“ hinzu.","Na żywo":"Live","z":"von","Brak danych":"Keine Daten","wiatr":"Wind","Brak wyników.":"Keine Ergebnisse.","bezchmurnie":"wolkenlos","małe zachmurzenie":"überwiegend klar","pochmurno":"bewölkt","mgła":"Nebel","mżawka":"Nieselregen","śnieg":"Schnee","przelotny deszcz":"Regenschauer","burza":"Gewitter","czarny":"schwarz","brązowy":"braun","żółty":"gelb","metale i tworzywa":"Metalle und Kunststoffe","Własny harmonogram":"Eigener Abfuhrkalender","zielony":"grün","niebieski":"blau","szary":"grau","fioletowy":"violett","czerwony":"rot","{c} kosz":"{c}e Tonne","recykling":"Wertstoffe","odpady ogrodowe":"Gartenabfälle","odpady spożywcze":"Speiseabfälle","szkło":"Glas","papier":"Papier","odpady zmieszane":"Restmüll","jutro":"morgen","za {n} dni":"in {n} Tagen","Najbliższy odbiór {r}":"Nächste Abholung {r}","Wczytuję harmonogram odbiorów…":"Abfuhrkalender wird geladen…","Kalendarz nie ma żadnych przyszłych odbiorów.":"Im Kalender stehen keine weiteren Abholtermine.","Odbiór jest dziś. Kosze powinny już stać przy drodze.":"Die Abholung ist heute. Die Tonnen sollten bereits draußen stehen.","Wystaw dziś wieczorem.":"Heute Abend rausstellen.","Co wystawić jako następne":"Was als Nächstes raus muss","Kolejne terminy pojawią się, gdy rada je opublikuje.":"Weitere Termine erscheinen, sobald die Gemeinde sie veröffentlicht.","Najbliższe terminy dla każdego kosza":"Nächster Abholtermin je Tonne","Nadchodzące odbiory":"Anstehende Abholungen","Źródło":"Quelle","z kierunku {d}":"aus {d}","wg prognozy na tę godzinę":"laut Vorhersage für diese Stunde","Wiatr":"Wind","Kierunek":"Richtung","Wilgotność":"Luftfeuchtigkeit","Punkt rosy":"Taupunkt","Ciśnienie":"Luftdruck","Zachmurzenie":"Bewölkung","Indeks UV":"UV-Index","Widoczność":"Sichtweite","Słońce":"Sonne","wschód":"Sonnenaufgang","zachód":"Sonnenuntergang","Wschód":"Sonnenaufgang","Zachód":"Sonnenuntergang","Dziś":"Heute","Jutro":"Morgen","Kalendarz":"Kalender","cały dzień":"ganztägig","teraz":"jetzt","wydarzenie":"Termin","wydarzenia":"Termine","wydarzeń":"Termine","{x} w najbliższych {d} dniach":"{x} in den nächsten {d} Tagen","Brak wydarzeń w najbliższych {d} dniach.":"Keine Termine in den nächsten {d} Tagen.","Ukryj szczegóły wydarzeń":"Veranstaltungsdetails ausblenden","Wczytuję kalendarz…":"Kalender wird geladen…","Brak odczytu: {n} z {m} kalendarzy":"Keine Daten: {n} von {m} Kalendern","Brak odczytu kalendarza z Home Assistant.":"Der Kalender konnte nicht aus Home Assistant gelesen werden.","Czekam na prognozę z Home Assistant…":"Warte auf die Wettervorhersage von Home Assistant…","Najbliższe godziny":"Nächste Stunden","Kolejne dni":"Nächste Tage","Brak encji pogody w Home Assistant.":"Keine Wetterentität in Home Assistant.","brak połączenia":"offline","grzeje – kocioł pracuje":"Heizung läuft – Kessel in Betrieb","temperatura osiągnięta":"Solltemperatur erreicht","zawór {v}otwarty – grzeje":"Ventil {v}offen – heizt","zawór {v}otwarty – czeka na kocioł":"Ventil {v}offen – wartet auf den Heizkessel","zawór zamknięty":"Ventil geschlossen","Komfort":"Komfort","termostat główny":"Hauptthermostat","Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.":"Auto: {s} kehrt zum eigenen Zeitplan zurück. Die Räume behalten ihre Einstellungen.","Komfort: {s} {a}°, pozostałe pokoje {b}°.":"Komfort: {s} {a}°, übrige Räume {b}°.","Eco: {s} oszczędnie, pozostałe pokoje {b}°.":"Eco: {s} im Sparmodus, übrige Räume {b}°.","Boost: wszystkie pokoje +{b}° od obecnej zadanej, bez automatycznego powrotu.":"Boost: alle Räume +{b}° über dem aktuellen Sollwert, ohne automatische Rückstellung.","{m} ustawiony":"{m} eingestellt","Termostat nie przyjął zmiany.":"Der Thermostat hat die Änderung abgelehnt.","Termostat":"Thermostat","Wyłączone":"Aus","instalacja na żywo":"Anlagenstatus · Live","Kocioł":"Heizkessel","Czuwa":"Bereitschaft","Żądanie ciepła":"Wärmebedarf","TAK – grzeje":"JA – heizt","Nie – czuwa":"Nein – Bereitschaft","Aktywne obiegi":"Aktive Heizkreise","Pompa obiegowa":"Umwälzpumpe","pracuje":"läuft","stop":"aus","grzejnik":"Heizkörper","Podłogówka":"Fußbodenheizung","włączona":"an","wył.":"aus","Dodaj pokoje w „heating_page → rooms”.":"Füge unter „heating_page → rooms“ Räume hinzu.","Stuknij ponownie, aby ustawić.":"Zum Übernehmen erneut antippen.","Tryb zmienia termostaty dopiero po drugim stuknięciu.":"Der Modus ändert die Thermostate erst beim zweiten Antippen.","koszt":"Kosten","Tryb ogrzewania":"Heizmodus","Praca kotła dziś":"Kessellaufzeit heute","według kotła":"laut Heizkessel","według żądań termostatu":"laut Wärmeanforderung der Thermostate","pokoje proszą o ciepło":"Räume fordern Wärme an","Pokoje proszą o ciepło":"Räume fordern Wärme an","stan wg: {s}":"Status laut: {s}","Tryb systemu":"Systemmodus","czuwa":"in Bereitschaft","Jasny":"Hell","Ciemny":"Dunkel","Jak w systemie":"Wie im System","Ten ekran":"Dieser Bildschirm","Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.":"Dieses Gerät speichert diese Einstellungen. Andere Bildschirme haben eigene Einstellungen.","Język":"Sprache","Jakość powietrza":"Luftqualität","jakość powietrza":"Luftqualität","Bardzo dobra":"Sehr gut","Dostateczna":"Ausreichend","Zła":"Schlecht","Bardzo zła":"Sehr schlecht","Indeks":"Index","Menu":"Menü","Górne":"Oben","Boczne":"Seitlich","Dolne":"Unten","Więcej":"Mehr","Zwiń":"Einklappen","Animacje":"Animationen","Zawsze":"Immer","Stop po {n} min bez dotyku":"Nach {n} Min. ohne Eingabe anhalten","Stop po {n} s bez dotyku":"Nach {n} Sek. ohne Eingabe anhalten","Jak w Home Assistant":"Wie in Home Assistant","Pulpit":"Dashboard","Pokoje i urządzenia zmieniasz w konfiguracji karty (lista „rooms”).":"Räume und Geräte legst du in der Kartenkonfiguration fest (Liste „rooms“).","Pulpit może zmieniać tylko administrator.":"Nur Administratoren können das Dashboard ändern.","Edytuj pulpit":"Dashboard bearbeiten","Pokaż menu HA":"HA-Menü anzeigen","Konto":"Konto","administrator":"Administrator","użytkownik":"Benutzer","Połączenie":"Verbindung","Połączono":"Verbunden","Wersja HA":"HA-Version","Urządzenia, integracje, użytkownicy i pozostałe pulpity ustawia się w Home Assistant.":"Geräte, Integrationen, Benutzer und weitere Dashboards verwaltest du in Home Assistant.","Otwórz ustawienia Home Assistant":"Home-Assistant-Einstellungen öffnen","widoczna w menu":"im Menü sichtbar","ukryta":"ausgeblendet","brak danych w Home Assistant":"keine Daten in Home Assistant","Ukryj zakładkę {n}":"Tab „{n}“ ausblenden","Pokaż zakładkę {n}":"Tab „{n}“ anzeigen","Zakładki w menu":"Tabs im Menü","Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (\u003ccode>hidden_tabs\u003c/code>). Dom i Ustawienia są zawsze widoczne.":"Wähle aus, welche Tabs auf diesem Gerät sichtbar sind. Der Browser merkt sich die Auswahl wie das Design. Für alle Geräte kannst du dies über \u003ccode>hidden_tabs\u003c/code> in der Kartenkonfiguration festlegen. „Zuhause“ und „Einstellungen“ bleiben immer sichtbar.","pokoje":"Räume","ochrona":"Sicherheit","ogrzewanie":"Heizung","pokój":"Raum","pokoi":"Räume","Gotowa konfiguracja":"Vorgefertigte Konfiguration","Karta sama dobrała z obszarów Home Assistanta: {parts} ({rooms}, {ents}). Skopiuj YAML, wklej go w edytorze pulpitu (⋮ → Edytuj pulpit → ⋮ → Edytor kodu) w miejsce tej karty, popraw nazwy i dopisz urządzenia.":"Die Karte hat aus deinen Home-Assistant-Bereichen Folgendes ausgewählt: {parts} ({rooms}, {ents}). Kopiere das YAML und ersetze damit diese Karte im Dashboard-Editor (⋮ → Dashboard bearbeiten → ⋮ → Raw-Konfigurationseditor). Passe dann die Namen an und ergänze Geräte.","Pulpit używa Twojej konfiguracji. Poniżej to, co karta z niej odczytała.":"Das Dashboard verwendet deine Konfiguration. Hier siehst du, was die Karte daraus übernommen hat.","Ukryj YAML":"YAML ausblenden","Pokaż YAML":"YAML anzeigen","Kopiuj":"Kopieren","Skopiowano YAML do schowka":"YAML in die Zwischenablage kopiert","Ustawienia Sheep’s World":"Einstellungen für Sheep’s World","Górna część Domu (zegar i kula)":"Oberer Bereich von „Zuhause“ (Uhr und Kugel)","Dopasuj do ekranu":"An Bildschirm anpassen","Duża":"Groß","Mała":"Kompakt","Ukryta":"Ausgeblendet","Po ukryciu pokazuje się tylko przy zdarzeniu lub alarmie.":"Wenn der Bereich ausgeblendet ist, erscheint er nur bei einem Ereignis oder Alarm.","Wielkość wszystkiego na ekranie":"Größe der Elemente auf dem Bildschirm","Karty na Domu":"Karten auf der Startseite","Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.":"Wähle die Karten unter „Jetzt“ und ihre Reihenfolge. Die Auswahl wird auf diesem Gerät gespeichert.","Brak danych, karta się nie pokaże":"Ohne Daten wird diese Karte ausgeblendet","Przesuń wyżej: {n}":"Nach oben: {n}","Przesuń niżej: {n}":"Nach unten: {n}","Ukryj kartę: {n}":"Karte ausblenden: {n}","Pokaż kartę: {n}":"Karte anzeigen: {n}","Dla bezpieczeństwa Sheep’s World nadal chroni to urządzenie jak bramę lub drzwi. Wskazuje na to Home Assistant albo konfiguracja karty. Jeśli to na pewno roleta, popraw klasę w Home Assistant, listę „locks” albo „type”.":"Aus Sicherheitsgründen schützt Sheep’s World dieses Gerät weiterhin wie ein Tor oder eine Tür, weil Home Assistant oder die Kartenkonfiguration es so einstuft. Wenn es sich sicher um einen Rollladen handelt, korrigiere die Geräteklasse in Home Assistant, den Eintrag in „locks“ oder den Wert von „type“.","Części samochodu są zawsze chronione. Jeśli to nie jest część samochodu, wybierz „To nie jest samochód”.":"Teile eines Autos sind immer geschützt. Wenn dieses Gerät nicht zu einem Auto gehört, wähle „Kein Auto“.","Wybierz pokój…":"Raum auswählen…","Wybierz pokój. Bez niego to urządzenie nie pojawi się na pulpicie.":"Wähle einen Raum, damit dieses Gerät auf dem Dashboard erscheint.","Sheep’s World nie wie, czym jest to urządzenie. Wybierz kategorię „Światło” albo „Wentylator”, żeby pokazać je w pokoju.":"Sheep’s World konnte das Gerät nicht zuordnen. Wähle „Licht“ oder „Lüfter“, damit es im Raum angezeigt wird.","Przepływ energii":"Energiefluss","Wystaw {d} wieczorem.":"Am {d} abends rausstellen.","Przywróć domyślne":"Standardeinstellungen wiederherstellen","Gdy ekran wygląda źle, a Ustawień nie widać: dopisz #reset na końcu adresu pulpitu.":"Wenn der Bildschirm fehlerhaft aussieht und die Einstellungen nicht erreichbar sind, hänge #reset an die Dashboard-Adresse an.","Stuknij ponownie, aby przywrócić domyślne ustawienia tego ekranu.":"Tippe erneut, um die Standardeinstellungen für diesen Bildschirm wiederherzustellen.","Przywrócono domyślne ustawienia tego ekranu.":"Die Standardeinstellungen für diesen Bildschirm wurden wiederhergestellt.","ładuje":"lädt","Kopia nie zawiera poprawnych ustawień.":"Die Sicherung enthält keine gültigen Einstellungen.","Kopia jest pusta. Stuknij „Wczytaj” ponownie, aby usunąć {n}.":"Die Sicherung ist leer. Tippe erneut auf „Wiederherstellen“, um {n} zu entfernen.","Wczytano {n}, pominięto błędne: {m}.":"Wiederhergestellt: {n}. Ungültige Einträge übersprungen: {m}.","Cofnij wczytanie":"Wiederherstellung rückgängig machen","Przywrócono ustawienia sprzed wczytania kopii.":"Die Einstellungen vor der Wiederherstellung wurden wieder übernommen.","ustawienie":"Einstellung","ustawienia":"Einstellungen","ustawień":"Einstellungen","Kopia ustawień jest za duża.":"Die Einstellungssicherung ist zu groß.","podłączony":"angeschlossen","podłączony, nie ładuje":"angeschlossen, lädt nicht","nie ładuje":"lädt nicht","Ładowarka":"Ladegerät","Zasięg":"Reichweite","auto":"Auto","Sieć":"Stromnetz","Fotowoltaika":"Photovoltaik","Magazyn energii":"Heimspeicher","Magazyn {n}":"Speicher {n}","pobór z sieci":"Netzbezug","oddawanie do sieci":"Netzeinspeisung","Pobrano dziś":"Heute bezogen","Oddano dziś":"Heute eingespeist","Instalacje":"PV-Anlagen","Moc":"Leistung","rozładowanie":"entlädt","ładowanie":"lädt","Naładowano dziś":"Heute gespeichert","Oddano z magazynu dziś":"Heute aus dem Speicher entnommen","PV":"PV","magazyn":"Speicher","Pobór domu":"Hausverbrauch","Dostosuj":"Anpassen","Zakończ":"Fertig","Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Sheep’s World.":"Tippe auf ein Gerät, um es auszublenden oder seinen Namen, seine Kategorie oder seinen Raum zu ändern. Die Änderungen gelten nur in Sheep’s World.","Czujnik temperatury":"Temperatursensor","Czujnik wilgotności":"Feuchtigkeitssensor","Automatycznie":"Automatisch","Ukryte w tym pokoju":"In diesem Raum ausgeblendet","Ukryj w Sheep’s World":"In Sheep’s World ausblenden","Pokaż w Sheep’s World":"In Sheep’s World anzeigen","Nazwa w Sheep’s World":"Name in Sheep’s World","Kategoria":"Kategorie","Pokój":"Raum","Roleta / zasłona":"Rollladen / Vorhang","Markiza":"Markise","Okno":"Fenster","Brama":"Tor","Drzwi":"Tür","Przepustnica":"Luftklappe","Inne":"Sonstige","Samochód":"Auto","To nie jest samochód":"Kein Auto","To jest samochód":"Ist ein Auto","Strumień kamery":"Kamerastream","Przywróć automat":"Automatische Zuordnung wiederherstellen","Szczegóły w Home Assistant":"Details in Home Assistant","Rozpoznane: {k}":"Erkannt: {k}","Przywrócono ustawienia automatyczne.":"Die automatischen Einstellungen wurden wiederhergestellt.","Urządzenia w Sheep’s World":"Geräte in Sheep’s World","Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.":"Suche ein Gerät, um es auszublenden oder seinen Namen, seine Kategorie oder seinen Raum zu ändern. Im Raum findest du dieselben Optionen unter „Anpassen“.","Szukaj urządzenia…":"Gerät suchen…","Zmienione":"Geändert","Ukryte":"Ausgeblendet","Do sprawdzenia":"Zu prüfen","ukryte":"ausgeblendet","nazwa":"Name","kategoria":"Kategorie","samochód":"Auto","Nic tu jeszcze nie zmieniono.":"Hier wurde noch nichts geändert.","Brak ukrytych urządzeń.":"Keine ausgeblendeten Geräte.","Nic do sprawdzenia.":"Nichts zu prüfen.","{n} więcej — zawęź wyszukiwanie":"{n} weitere – verfeinere die Suche","Zapis":"Speicherort","Twoje konto HA · wszystkie Twoje urządzenia":"Dein HA-Konto · alle deine Geräte","Tylko ta przeglądarka":"Nur dieser Browser","Twoje zmiany":"Deine Änderungen","Domyślne dla domu":"Standardeinstellungen für das Zuhause","Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.":"Ausgeblendete, umbenannte und manuell zugeordnete Geräte werden in deinem Home-Assistant-Konto gespeichert und gelten auf allen deinen Geräten. Mit einer Sicherung kannst du sie in ein anderes Konto übertragen, etwa auf ein Wandtablet. Die Karte verändert keine Geräteeinstellungen in Home Assistant.","Kopia ustawień":"Einstellungen sichern","Wczytaj kopię":"Sicherung wiederherstellen","Wklej kopię ustawień":"Einstellungssicherung einfügen","Wczytaj":"Wiederherstellen","Skopiowano kopię ustawień do schowka":"Einstellungssicherung in die Zwischenablage kopiert","To nie jest kopia ustawień Sheep’s World.":"Dies ist keine Einstellungssicherung für Sheep’s World.","Ustawienia wczytane.":"Einstellungen wiederhergestellt.","Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.":"Die Einstellungen konnten nicht in Home Assistant gespeichert werden. Sie sind in diesem Browser gespeichert.","Przeglądarka nie pozwala na schowek. Zaznacz tekst poniżej i skopiuj ręcznie.":"Der Browser blockiert den Zugriff auf die Zwischenablage. Markiere den folgenden Text und kopiere ihn manuell.","Przeglądarka nie pozwala na schowek. Zaznacz YAML poniżej i skopiuj ręcznie.":"Der Browser blockiert den Zugriff auf die Zwischenablage. Markiere das folgende YAML und kopiere es manuell.","Urządzenie nie przyjęło polecenia.":"Das Gerät hat den Befehl abgelehnt.","Odtwarzacz nie przyjął polecenia.":"Der Mediaplayer hat den Befehl abgelehnt.","Nie udało się zmienić trybu.":"Der Modus konnte nicht geändert werden.","Home Assistant nie przyjął polecenia.":"Home Assistant hat den Befehl abgelehnt.","Nie udało się zmienić jasności.":"Die Helligkeit konnte nicht geändert werden.","Nie udało się zapalić świateł":"Die Lichter konnten nicht eingeschaltet werden","Nie udało się zgasić świateł":"Die Lichter konnten nicht ausgeschaltet werden","Nie udało się zgasić świateł.":"Die Lichter konnten nicht ausgeschaltet werden.","Zgaszono {n}":"{n} ausgeschaltet","Termostat nie przyjął temperatury.":"Der Thermostat hat die Temperatur abgelehnt.","Nie udało się włączyć sceny.":"Die Szene konnte nicht aktiviert werden.","Suszenie zakończone":"Trocknen beendet","Pranie zakończone":"Waschgang beendet","Dzwonek do drzwi":"Türklingel","Czujnik wykrył zdarzenie alarmowe":"Ein Sensor hat einen Alarm erkannt","Zarejestrowano naciśnięcie dzwonka":"Die Türklingel wurde gedrückt","Program dobiegł końca":"Das Programm ist beendet","Szybkie menu w pokojach":"Schnellmenü in Räumen","Szybkie menu":"Schnellmenü","Włączone":"Ein","Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.":"Fügt den Raumkacheln Symbole hinzu. Tippe auf ein Symbol oder halte die Glühbirne gedrückt, um das Menü zu öffnen.","Słabo":"Schwach","Średnio":"Mittel","Jasno":"Hell","Do połowy":"Halb","Cieplej":"Wärmer","Chłodniej":"Kühler","Odblokuj":"Entriegeln","Zablokuj":"Verriegeln","Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.":"Füge im Energie-Dashboard von Home Assistant einen Leistungssensor für das Netz hinzu, um den aktuellen Verbrauch des Hauses zu sehen.","Telewizor":"Fernseher","Soundbar":"Soundbar","Głośnik":"Lautsprecher","Radio":"Radio","Amplituner":"Receiver","Wybrano":"Gewählt","Schowane":"Ausgeblendet","Rodzaj urządzenia":"Gerätetyp","Schowaj w Sheep’s World":"In Sheep’s World ausblenden","Przypnij do Domu":"An Home anheften","Przypięte":"Angeheftet","Przypięte do Domu: {n} z {m}":"An Home angeheftet: {n} von {m}","Nie są pokazywane w Sheep’s World.":"Sie werden in Sheep’s World nicht angezeigt.","schowane ręcznie":"von dir ausgeblendet","aplikacja w telefonie, nie urządzenie":"eine Handy-App, kein Gerät","integracja, nie urządzenie":"eine Integration, kein Gerät","niedostępne od ponad doby":"seit über einem Tag nicht verfügbar","Nie znalazłem odtwarzaczy w Home Assistant.":"Keine Mediaplayer in Home Assistant gefunden.","Graj":"Abspielen","Stop":"Stopp","Włącz":"Einschalten","Wyłącz":"Ausschalten","Stuknij":"Tippen","Przytrzymaj: menu":"Halten: Menü","Otwarcie zaworu {v}%":"Ventil zu {v} % geöffnet","Zaryglowane":"Verriegelt","Alarm":"Alarm","Pokaż wszystkie ({n})":"Alle anzeigen ({n})","Pokaż tylko słabe":"Nur schwache anzeigen","Wszystkie baterie są naładowane.":"Alle Batterien sind in Ordnung.","Sekcje ochrony":"Bereiche der Sicherheit","Wybierz sekcje i ich kolejność. Wybór zapamiętuje to urządzenie.":"Wähle die Bereiche und ihre Reihenfolge. Dieses Gerät merkt sich deine Auswahl.","Kamery na żywo":"Kameras live","Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.":"Live-Bild braucht mehr Daten. Es läuft nur, solange dieser Tab offen ist.","Ukryj sekcję: {n}":"Bereich ausblenden: {n}","Pokaż sekcję: {n}":"Bereich anzeigen: {n}","Czujniki energii":"Energiesensoren","Sieć – moc":"Netzleistung","Panele – moc":"Solarleistung","Magazyn – moc":"Batterieleistung","Magazyn – naładowanie":"Batterieladung","Dodaj":"Hinzufügen","Usuń: {n}":"Entfernen: {n}","Odwróć kierunek: {n}":"Richtung umkehren: {n}","z panelu Energia HA":"aus dem HA-Energie-Dashboard","Wybierz czujnik":"Sensor wählen","Brak pasujących czujników":"Keine passenden Sensoren","Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.":"Wähle Leistungssensoren, wenn das HA-Energie-Dashboard sie nicht hat. Du kannst mehrere Solaranlagen und Batterien hinzufügen. Gespeichert in deinem HA-Konto.","Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.":"Batterie: Plus heißt Entladen. Netz: Plus heißt Bezug aus dem Netz. Zählt ein Sensor andersherum, tippe auf ⇅.","Kolejność pokoi":"Reihenfolge der Räume","Ustaw kolejność pokoi na każdym piętrze. Zapis: Twoje konto HA.":"Lege die Reihenfolge der Räume auf jeder Etage fest. Gespeichert in deinem HA-Konto.","Otwórz drzwi":"Tür öffnen","Obrazek na górze":"Bild oben","Duży":"Groß","Mały":"Klein","Ukryty":"Ausgeblendet","kamera":"Kamera","kamery":"Kameras","kamer":"Kameras","Ta sekcja jest ukryta. Pokażesz ją w „Dostosuj”.":"Dieser Bereich ist ausgeblendet. Du kannst ihn unter „Anpassen“ anzeigen.","Pokaż: {n}":"Anzeigen: {n}","Ukryj: {n}":"Ausblenden: {n}","Piętro":"Etage","Pokoje i piętra":"Räume und Etagen","Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.":"Lege die Reihenfolge der Räume fest und blende Räume oder ganze Etagen aus, die du nicht brauchst. Gespeichert in deinem HA-Konto.","Ukryj żarówki z grup świateł":"Lampen aus Lichtgruppen ausblenden","Grupa zostaje, znikają jej pojedyncze żarówki.":"Die Gruppe bleibt, ihre einzelnen Lampen werden ausgeblendet.","Z panelu Energia HA":"Aus dem HA-Energie-Dashboard","Brak":"Keine","Aktualizacja Sheep’s World zachowuje ustawienia z tej karty i konfigurację YAML pulpitu. Nadpisuje tylko plik sheeps-world.js, więc nie zmieniaj go ręcznie.":"Ein Update von Sheep’s World behält die Einstellungen dieser Karte und das YAML deines Dashboards. Es ersetzt nur die Datei sheeps-world.js, also ändere sie nicht von Hand.","Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.":"Wähle den Summensensor oder seine Teile, damit der Verbrauch nicht doppelt gezählt wird.","Wybrane czujniki mocy":"Ausgewählte Leistungssensoren","Prognoza niedostępna w Home Assistant.":"Vorhersage in Home Assistant nicht verfügbar.","W":"S","P":"N","Temperatura domu":"Haustemperatur","Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.":"Was die Klima-Kachel auf Home, die Anzeige unter der Begrüßung und der Kopf des Klima-Tabs zeigen.","Jedno pomieszczenie":"Ein Raum","Średnia wszystkich":"Durchschnitt aller Räume","Średnia wybranych":"Durchschnitt ausgewählter Räume","Nie ma termostatu, więc Sheep’s World pokazuje średnią temperaturę pomieszczeń.":"Es gibt kein Thermostat, daher zeigt Sheep’s World die Durchschnittstemperatur der Räume.","Wybierz pomieszczenie.":"Wähle einen Raum.","Pomieszczenie pominięte w średniej zostaje widoczne w Pokojach i w Klimacie.":"Ein Raum außerhalb des Durchschnitts bleibt in Räume und Klima sichtbar.","Pomiń w średniej: {n}":"Aus dem Durchschnitt nehmen: {n}","Licz w średniej: {n}":"Im Durchschnitt zählen: {n}","Zapis: Twoje konto HA.":"Gespeichert in deinem HA-Konto.","średnia":"Durchschnitt","Temperatura: {n}":"Temperatur: {n}","Edytuj":"Bearbeiten","Wczytuję kalendarz.":"Kalender wird geladen.","Dzisiaj":"Heute","sek.":"Sek.","Kolejka {n}":"Spieltag {n}","Ulubione: {n}":"Lieblingsteam: {n}","Mecz trwa":"Spiel läuft","Kolejny mecz":"Nächstes Spiel","M":"Sp","Pkt":"Pkt","Ostatnie mecze – {n}":"Letzte Spiele – {n}","Liga":"Liga","Ligi i drużyny dodajesz w integracji Team Tracker, np. Ekstraklasa, Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Liga Portugal.":"Ligen und Teams fügst du in der Integration Team Tracker hinzu, z. B. Ekstraklasa, Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Liga Portugal.","Najwyżej {n} czujników.":"Höchstens {n} Sensoren.","Zakończ wybór":"Fertig","Koszty liczone od teraz.":"Kosten werden ab jetzt gezählt.","Przywrócono pełne okresy kosztów.":"Volle Kostenzeiträume wiederhergestellt.","Liczone od: {d}":"Gezählt ab: {d}","Liczone od początku dnia i miesiąca.":"Gezählt ab Tages- und Monatsbeginn.","Reset zaczyna liczenie kosztów i zużycia od teraz. Ceny, czujniki i historia w Home Assistant zostają.":"Ein Reset zählt Kosten und Verbrauch ab jetzt. Preise, Sensoren und der Verlauf in Home Assistant bleiben.","Stuknij ponownie, aby wyzerować":"Zum Zurücksetzen erneut tippen","Zeruj naliczanie":"Zählung zurücksetzen","Przywróć pełne okresy":"Volle Zeiträume wiederherstellen","Zużycie na karcie Energia":"Verbrauch auf der Energie-Karte","w tym tygodniu":"diese Woche","w tym miesiącu":"diesen Monat","w tym okresie":"in diesem Zeitraum","w tym kwartale":"dieses Quartal","w tym roku":"dieses Jahr","od {d}":"seit {d}","automatycznie":"automatisch","Razem":"Summe","pominięte (inny okres albo podwójne liczenie): {n}":"ausgelassen (anderer Zeitraum oder doppelt gezählt): {n}","Bez wyboru Sheep’s World szuka liczników miesięcznych (np. z taryfami) i je sumuje.":"Ohne Auswahl sucht Sheep’s World nach monatlichen Zählern (z. B. mit Tarifen) und addiert sie.","Gniazdka":"Steckdosen","Gniazdko":"Steckdose","Ceny prądu":"Strompreise","Wykres cen prądu":"Strompreis-Diagramm","nie znaleziono":"nicht gefunden","Ukryj wykres":"Diagramm ausblenden","Min.":"Min.","Maks.":"Max.","normalnie":"normal","Ceny na jutro jeszcze niedostępne.":"Preise für morgen sind noch nicht verfügbar.","Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.":"Preise für heute und morgen von Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber und ähnlichen Integrationen. Das Diagramm erscheint im Tab Energie.","Przewiń zakładki w lewo":"Tabs nach links scrollen","Przewiń zakładki w prawo":"Tabs nach rechts scrollen","Kalendarz koszy":"Müllkalender","Temperatura na zewnątrz":"Außentemperatur","z prognozy pogody":"aus der Wettervorhersage","Dom i domownicy":"Zuhause und Bewohner","Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.":"Statt YAML. Gespeichert in deinem HA-Konto, auf allen Geräten.","Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.":"Tasten unter der Kugel auf Zuhause: Szenen, Skripte, Lichter, Schalter. Den Namen änderst du im Gerätefenster.","Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.":"Jetzt: alle Räume. Der Tab Räume zeigt immer alle.","Wybierz pokoje":"Räume wählen","Wybierz osoby":"Personen wählen","Wybierz kalendarze":"Kalender wählen","To urządzenie jest w Sheep’s World tylko do podglądu.":"Dieses Gerät ist in Sheep’s World nur zur Ansicht.","Kalendarze":"Kalender","Szybkie akcje":"Schnellaktionen","Pokoje na Domu":"Räume auf Zuhause","Najwyżej {n} pozycji.":"Höchstens {n} Einträge.","Pozwól sterować":"Steuerung erlauben","Tylko podgląd":"Nur ansehen","Licz w ocenie Ochrony":"Im Sicherheitsstatus zählen","Nie licz w ocenie Ochrony":"Nicht im Sicherheitsstatus zählen","Wszystkie osoby z Home Assistant":"Alle Personen aus Home Assistant","Wszystkie kalendarze":"Alle Kalender","Ikona":"Symbol","Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Sheep’s World.":"Z. B. Geburtstag, Meeting. Mit Kommas trennen. Ein Termin mit einem dieser Wörter im Namen wird in Sheep’s World nicht angezeigt.","Ukryj wydarzenia ze słowami":"Termine mit diesen Wörtern ausblenden","Zapisano":"Gespeichert","Scena":"Szene","Relaks":"Entspannen","Film":"Film","Dzień":"Tag","Wyjście":"Weggehen","Ciepło":"Wärme","Ogród":"Garten","Start":"Start","Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.":"Am einfachsten: Kostensensoren aus Home Assistant wählen, z. B. Monatskosten mit Rabatt oder eine Rechnungsprognose. Gespeichert in deinem HA-Konto.","Bez czujników Sheep’s World liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.":"Ohne Sensoren berechnet Sheep’s World die Kosten selbst: aus dem Preis pro kWh oder aus Statistiken von Home Assistant.","Prognoza rachunku":"Rechnungsprognose","Liczone przez Sheep’s World":"Von Sheep’s World berechnet","Waluta (puste = z Home Assistant)":"Währung (leer = aus Home Assistant)","Aktualna cena":"Aktueller Preis","Najniższa cena":"Niedrigster Preis","Najwyższa cena":"Höchster Preis","Czujnik mocy":"Leistungssensor","Zegar":"Uhr","24 h":"24 h","12 h (AM/PM)":"12 h (AM/PM)","Czujnik":"Sensor","Zamek":"Schloss","Ogień":"Feuer","Gotowanie":"Kochen","Kąpiel":"Bad","Pranie":"Wäsche","Osoby":"Personen","osoba":"Person","osób":"Personen","Bateria telefonu":"Handy-Akku","Ładuje się":"Lädt","od {t}":"seit {t}","Brak osób w Home Assistant.":"Keine Personen in Home Assistant.","Brak czujnika lokalizacji":"Kein Standort-Sensor","Włącz w aplikacji HA: {s}":"In der HA-App aktivieren: {s}","W domu: {n}":"Zuhause: {n}","Poza domem: {n}":"Unterwegs: {n}","Widoczny":"Sichtbar","Adres na zakładce Osoby":"Adresse im Reiter Personen","Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.":"Straße und Ort aus der HA-App auf dem Handy. Standardmäßig ausgeblendet, weil Gäste das Dashboard sehen können."}}};
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => ['pl','en',...Object.keys(I18N)];
 const langName = code => ({pl:'Polski',en:'English'})[code] || I18N[code]?.name || code;
@@ -1254,7 +1254,7 @@ const isSocketName = (row,device) => { const t = fold(`${row.name} ${oid(row)}`)
 const LIGHT_DEVICE = /light[\s_-]?switch|wall[\s_-]?switch|lichtschalter|wandschalter|wlacznik[\s_-]?swiatla|lacznik[\s_-]?swiatla|lichtschakelaar|dimmer|sciemniacz|dimmschalter/;
 const isLightDevice = (row,device) => Boolean(device) && LIGHT_DEVICE.test(fold(`${device.model || ''} ${device.name || ''} ${device.name_by_user || ''}`)) && !notLight(row) && !SOCKET_NOT.test(fold(`${row.name} ${oid(row)}`));
 const isFanName = row => /(^|[\s_.])fan|wentyl/.test(fold(`${row.name} ${oid(row)}`));
-// ustawienia Aura w Home Assistant (dane użytkownika HA, wspólne dla jego urządzeń):
+// ustawienia Sheep’s World w Home Assistant (dane użytkownika HA, wspólne dla jego urządzeń):
 // {v:1, entities:{<entity_id>:{…}}, rooms:{<id>:{…}}, cameras:{…}, energy:{…}}; nieznane pola zostają nietknięte
 const PREF_SECTIONS = ['entities','rooms','cameras','energy','ui'];
 const isObj = v => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
@@ -1734,7 +1734,7 @@ const ROOM_RINGS = ['light','climate','blinds'];
 const STAGE_MAX = 379, STAGE_SHORT = 345, STAGE_MINI = 250, STAGE_MIN = 164, FIT_GAP = 8;
 // czujniki mocy wybierane w Ustawieniach (Twoje konto HA); kilka paneli i magazynów, jeden dom
 // do 10 czujników na listę: tyle przyjmuje zapis ustawień na koncie HA (`refList`)
-// własne czujniki kosztu z HA (np. koszt miesiąca z opustem, prognoza rachunku): pokazywane zamiast wyliczenia Aury
+// własne czujniki kosztu z HA (np. koszt miesiąca z opustem, prognoza rachunku): pokazywane zamiast wyliczenia Sheep’s World
 const COST_SENSORS = {cost_today:'Koszt prądu dziś',cost_month:'Koszt prądu w miesiącu',cost_forecast:'Prognoza rachunku'};
 const ENERGY_KEYS = {grid_power:{label:'Sieć – moc',glyph:'pylon',max:10},solar_power:{label:'Panele – moc',glyph:'sun',max:10},battery_power:{label:'Magazyn – moc',glyph:'bolt',max:10},
   battery_soc:{label:'Magazyn – naładowanie',glyph:'bolt',max:10,soc:true},home_power:{label:'Pobór domu',glyph:'home',max:10,multi:true},
@@ -1746,7 +1746,7 @@ const METER_PERIOD = {daily:'dziś',weekly:'w tym tygodniu',monthly:'w tym miesi
 const QUICK_DOMAINS = ['scene','script','light','switch','input_boolean','fan','button','input_button'];
 // ikony do wyboru dla szybkich akcji (nazwa ikony, podpis w okienku wyboru)
 const QUICK_ICONS = [['spark','Scena'],['light','Światło'],['sofa','Relaks'],['film','Film'],['moon','Noc'],['sun','Dzień'],['bed','Sen'],['out','Wyjście'],['home','Dom'],['power','Zasilanie'],['fan','Wentylator'],['blinds','Rolety'],['thermo','Ciepło'],['tree','Ogród'],['bell','Dzwonek'],['play','Start']];
-// ikony do wyboru w oknie urządzenia (zamiast ikony z rodzaju urządzenia); ikony z HA (mdi) nie są używane – Aura ma jeden styl
+// ikony do wyboru w oknie urządzenia (zamiast ikony z rodzaju urządzenia); ikony z HA (mdi) nie są używane – Sheep’s World ma jeden styl
 const DEVICE_ICONS = [...QUICK_ICONS,['sensor','Czujnik'],['water','Woda'],['door','Drzwi'],['lock','Zamek'],['plug','Gniazdko'],['bolt','Energia'],['tv','Telewizor'],['speaker','Głośnik'],['car','Samochód'],['battery','Bateria'],['wind','Wiatr'],['fire','Ogień'],['kitchen','Gotowanie'],['bath','Kąpiel'],['wash','Pranie'],['clock','Zegar'],['calendar','Kalendarz'],['shield','Ochrona'],['person','Osoba'],['rain','Deszcz']];
 const QUICK_GLYPH = {light:'light',switch:'power',input_boolean:'power',fan:'fan',button:'spark',input_button:'spark',script:'play',scene:'spark'};
 const SEC_LISTS = ['windows','motion','leaks','co','batteries','locks','cameras'];
@@ -1771,7 +1771,7 @@ const money = (row) => {
   return /gbp|£/i.test(unit) ? `£${v.toFixed(2)}` : /eur|€/i.test(unit) ? `${v.toFixed(2)} €` : format(v,unit);
 };
 
-class AuraDomu extends HTMLElement {
+class SheepsWorld extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({mode:'open'});
@@ -1784,7 +1784,7 @@ class AuraDomu extends HTMLElement {
     this.onPop = () => this.fromHash();
     this.darkQuery = matchMedia('(prefers-color-scheme: dark)');
     this.themeMode = 'auto';
-    try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = ['light','dark','auto'].includes(t) ? t : 'auto'; } catch {}
+    try { const t = localStorage.getItem('sheeps-world:theme'); this.themeMode = ['light','dark','auto'].includes(t) ? t : 'auto'; } catch {}
     this.onScheme = () => { if (this.themeMode === 'auto') this.queue(); };
   }
 
@@ -1837,9 +1837,9 @@ class AuraDomu extends HTMLElement {
 
   // język: wybór tego urządzenia (Ustawienia, localStorage), potem `language: en|pl` z konfiguracji,
   // a domyślnie język profilu użytkownika HA (polski → pl, każdy inny → en)
-  langPref() { try { const v = localStorage.getItem('aura-domu:lang'); return langCodes().includes(v) ? v : 'auto'; } catch { return 'auto'; } }
+  langPref() { try { const v = localStorage.getItem('sheeps-world:lang'); return langCodes().includes(v) ? v : 'auto'; } catch { return 'auto'; } }
   setLangPref(mode) {
-    try { if (mode === 'auto' || !langCodes().includes(mode)) localStorage.removeItem('aura-domu:lang'); else localStorage.setItem('aura-domu:lang',mode); } catch {}
+    try { if (mode === 'auto' || !langCodes().includes(mode)) localStorage.removeItem('sheeps-world:lang'); else localStorage.setItem('sheeps-world:lang',mode); } catch {}
     this.applyLang();
     this.queue();
   }
@@ -1936,26 +1936,26 @@ class AuraDomu extends HTMLElement {
   // animacje: `idle_animations` (sekundy bez dotyku, domyślnie 120; 0 = zawsze; false = bez pętli) albo wybór urządzenia w Ustawieniach
   navMode() {
     let v = null;
-    try { v = localStorage.getItem('aura-domu:nav'); } catch {}
+    try { v = localStorage.getItem('sheeps-world:nav'); } catch {}
     return ['top','side','bottom'].includes(v) ? v : ['side','bottom'].includes(this.config?.nav) ? this.config.nav : 'top';
   }
   // wielkość górnej części Domu: auto = zmniejsza się, żeby karty „Teraz” zmieściły się na niskim, szerokim ekranie
   headerMode() {
     let v = null;
-    try { v = localStorage.getItem('aura-domu:header'); } catch {}
+    try { v = localStorage.getItem('sheeps-world:header'); } catch {}
     return HEADER_MODES.includes(v) ? v : HEADER_MODES.includes(this.config?.home_header) ? this.config.home_header : 'auto';
   }
   // skala całej karty na tym ekranie w procentach (80–120)
   screenScale() {
     let v = null;
-    try { v = localStorage.getItem('aura-domu:scale'); } catch {}
+    try { v = localStorage.getItem('sheeps-world:scale'); } catch {}
     const ok = x => SCALES.includes(Number(x)) && x !== null && x !== '' && typeof x !== 'boolean';
     return (ok(v) ? Number(v) : ok(this.config?.scale) ? Number(this.config.scale) : 100) / 100;
   }
   // karty „Teraz”: `overview` z konfiguracji to ustawienie domyślne, kolejność i widoczność zapamiętuje to urządzenie
   cardPrefs() {
     let v = null;
-    try { v = JSON.parse(localStorage.getItem('aura-domu:cards') || 'null'); } catch {}
+    try { v = JSON.parse(localStorage.getItem('sheeps-world:cards') || 'null'); } catch {}
     return {order:isObj(v) && Array.isArray(v.order) ? v.order : [],on:isObj(v) && isObj(v.on) ? v.on : {}};
   }
   homeCards() {
@@ -1970,7 +1970,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'card-toggle') list[i].on = !list[i].on;
     else if (j < 0 || j >= list.length) return;
     else [list[i],list[j]] = [list[j],list[i]];
-    try { localStorage.setItem('aura-domu:cards',JSON.stringify({order:list.map(c=>c.key),on:Object.fromEntries(list.map(c=>[c.key,c.on]))})); } catch {}
+    try { localStorage.setItem('sheeps-world:cards',JSON.stringify({order:list.map(c=>c.key),on:Object.fromEntries(list.map(c=>[c.key,c.on]))})); } catch {}
     this.queue();
   }
   applyScreen() {
@@ -2019,7 +2019,7 @@ class AuraDomu extends HTMLElement {
     // długie powitanie albo dużo znaczników: treść nie mieści się w wyliczonej wysokości, więc bierzemy ciaśniejszy układ
     while (level < 2 && parseFloat(getComputedStyle(stage).height) > want + 1) set(want,++level);
   }
-  animPref() { try { const v = localStorage.getItem('aura-domu:anim'); return ['on','idle','off'].includes(v) ? v : null; } catch { return null; } }
+  animPref() { try { const v = localStorage.getItem('sheeps-world:anim'); return ['on','idle','off'].includes(v) ? v : null; } catch { return null; } }
   animMode() { const c = this.config?.idle_animations; return this.animPref() || (c === false ? 'off' : c === 0 ? 'on' : 'idle'); }
   idleDelay() { const c = Number(this.config?.idle_animations); return Number.isFinite(c) && c > 0 ? c * 1000 : 120000; }
   setIdle(still) {
@@ -2042,7 +2042,7 @@ class AuraDomu extends HTMLElement {
 
   mount() {
     this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura">
-      <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><span class="brand-mark" aria-hidden="true"></span><span id="brand">Aura domu</span></button>
+      <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><span class="brand-mark" aria-hidden="true"></span><span id="brand">Sheep’s World</span></button>
         <button class="nav-arrow left" data-act="nav-scroll" data-dir="-1" aria-label="${T('Przewiń zakładki w lewo')}">‹</button><nav class="nav" aria-label="${T('Widoki dashboardu')}"><button data-go="home" title="${T('Dom')}"><span class="nav-ico">${icon('home')}</span><span class="nav-txt">${T('Dom')}</span></button><button data-go="rooms" title="${T('Pokoje')}"><span class="nav-ico">${icon('rooms')}</span><span class="nav-txt">${T('Pokoje')}</span></button><button data-go="climate" title="${T('Klimat')}"><span class="nav-ico">${icon('thermo')}</span><span class="nav-txt">${T('Klimat')}</span></button><button data-go="heating" hidden title="${T('Ogrzewanie')}"><span class="nav-ico">${icon('fire')}</span><span class="nav-txt">${T('Ogrzewanie')}</span></button><button data-go="covers" hidden title="${T('Rolety')}"><span class="nav-ico">${icon('blinds')}</span><span class="nav-txt">${T('Rolety')}</span></button><button data-go="media" hidden title="${T('Multimedia')}"><span class="nav-ico">${icon('film')}</span><span class="nav-txt">${T('Multimedia')}</span></button><button data-go="weather" hidden title="${T('Pogoda')}"><span class="nav-ico">${icon('weather')}</span><span class="nav-txt">${T('Pogoda')}</span></button><button data-go="calendar" hidden title="${T('Kalendarz')}"><span class="nav-ico">${icon('calendar')}</span><span class="nav-txt">${T('Kalendarz')}</span></button><button data-go="energy" title="${T('Energia')}"><span class="nav-ico">${icon('bolt')}</span><span class="nav-txt">${T('Energia')}</span></button><button data-go="security" title="${T('Ochrona')}"><span class="nav-ico">${icon('shield')}</span><span class="nav-txt">${T('Ochrona')}</span></button><button data-go="persons" hidden title="${T('Osoby')}"><span class="nav-ico">${icon('person')}</span><span class="nav-txt">${T('Osoby')}</span></button><button data-go="bins" hidden title="${T('Kosze')}"><span class="nav-ico">${icon('bin')}</span><span class="nav-txt">${T('Kosze')}</span></button><button data-go="settings" title="${T('Ustawienia')}"><span class="nav-ico">${icon('settings')}</span><span class="nav-txt">${T('Ustawienia')}</span></button><button class="nav-more" data-act="nav-more" title="${T('Więcej')}"><span class="nav-ico">${icon('more')}</span><span class="nav-txt">${T('Więcej')}</span></button></nav><button class="nav-arrow right" data-act="nav-scroll" data-dir="1" aria-label="${T('Przewiń zakładki w prawo')}">›</button>
         <div class="top-right"><span class="connection" id="connection"></span><button class="mini settings-shortcut" data-go="settings" aria-label="${escapeHTML(T('Ustawienia'))}" title="${escapeHTML(T('Ustawienia'))}">${icon('settings')}</button><button class="theme" data-act="theme"></button></div>
       </header>
@@ -2072,7 +2072,7 @@ class AuraDomu extends HTMLElement {
       <section id="persons" class="inner" hidden data-hero-size="${this.pageHeroSize('persons')}">${this.pageHeroHeading('persons','Osoby')}${pageScene('persons')}<div id="persons-body"></div></section>
       <section id="bins" class="inner" hidden data-hero-size="${this.pageHeroSize('bins')}">${this.pageHeroHeading('bins','Kosze')}${pageScene('bins')}<div id="bins-body"></div></section>
       <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div id="settings-body"></div></section>
-      <div class="nav-scrim" hidden></div><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
+      <div class="nav-scrim" hidden></div><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Sheep’s World"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
     </main>`;
     this.root = this.shadowRoot.querySelector('main');
     this.root.addEventListener('click', ev => this.click(ev));
@@ -2160,7 +2160,7 @@ class AuraDomu extends HTMLElement {
     // pasek HA to element poza naszą kartą i poza obszarem widoku (hui-view); jeśli trafiamy w kartę albo w widok — paska nie ma
     const inCard = el === this || this.shadowRoot.contains(el);
     const tag = String(el?.tagName || '').toLowerCase();
-    const isView = /^(hui-(masonry|sections|panel|sidebar)-view|hui-view|hui-view-container|hui-card|aura-domu)$/.test(tag);
+    const isView = /^(hui-(masonry|sections|panel|sidebar)-view|hui-view|hui-view-container|hui-card|sheeps-world)$/.test(tag);
     return inCard || isView ? 0 : head;
   }
   observeTop() {
@@ -2372,7 +2372,7 @@ class AuraDomu extends HTMLElement {
     });
   }
 
-  /* ---------- Entity Manager: ustawienia jednej encji i czujników pokoju (tylko w Aura domu, nie w HA) ---------- */
+  /* ---------- Entity Manager: ustawienia jednej encji i czujników pokoju (tylko w Sheep’s World, nie w HA) ---------- */
   editEntity(id,change) {
     if (!id) return;
     this.setPrefs(p=>{
@@ -2396,7 +2396,7 @@ class AuraDomu extends HTMLElement {
       if (row?.domain !== 'media_player') return null;
       const m = this.mediaInfo(row), own = this.prefs().entities[id];
       return {title:T('Rodzaj urządzenia'),value:isObj(own) && own.hidden === true ? 'hide' : m.manual ? m.type : '',
-        options:[['',`${T('Automatycznie')} (${T(MEDIA_LABEL[m.auto])})`],...MEDIA_KINDS.map(k=>[k,T(MEDIA_LABEL[k])]),['hide',T('Schowaj w Aura domu')]]};
+        options:[['',`${T('Automatycznie')} (${T(MEDIA_LABEL[m.auto])})`],...MEDIA_KINDS.map(k=>[k,T(MEDIA_LABEL[k])]),['hide',T('Schowaj w Sheep’s World')]]};
     }
     if (kind === 'devicon') {
       const own = this.prefs().entities[id]?.icon;
@@ -2429,7 +2429,7 @@ class AuraDomu extends HTMLElement {
       const own = this.prefs().energy[id];
       const opts = this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && (r.attrs.device_class === 'monetary' || costCurrency(r.attrs.unit_of_measurement)) && !/\/\s*[kmg]?wh/i.test(String(r.attrs.unit_of_measurement || '')))
         .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,200).map(r=>[r.id,`${this.labelFor(r)} · ${available(r) ? money(r) : T('Brak odczytu')}`]);
-      return {title:T(COST_SENSORS[id]),value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',T(id === 'cost_forecast' ? 'Brak' : 'Liczone przez Aurę')],...opts]};
+      return {title:T(COST_SENSORS[id]),value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',T(id === 'cost_forecast' ? 'Brak' : 'Liczone przez Sheep’s World')],...opts]};
     }
     if (kind === 'price') {
       const own = this.prefs().energy.price_chart, auto = this.priceSource({auto:true});
@@ -2535,7 +2535,7 @@ class AuraDomu extends HTMLElement {
     if (pick.kind === 'energy' && val) this.setPrefs(p=>{ p.energy[pick.id] = [...strList(p.energy[pick.id]).filter(x=>x !== val),val].slice(0,ENERGY_KEYS[pick.id].max); });
   }
   /* ---------- multimedia: rodzaj, chowanie, przypinanie na Domu ---------- */
-  // {row, type, auto, manual, hidden, autoHide}: rodzaj z modelu i nazwy, potem typ z HA; ręczny wybór (kind) i chowanie z ustawień Aura
+  // {row, type, auto, manual, hidden, autoHide}: rodzaj z modelu i nazwy, potem typ z HA; ręczny wybór (kind) i chowanie z ustawień Sheep’s World
   mediaInfo(row) {
     const reg = this._hass?.entities?.[row.id] || {}, dev = this._hass?.devices?.[reg.device_id] || {}, own = this.prefs().entities[row.id];
     const text = fold(`${row.name} ${row.id.split('.')[1]} ${dev.name_by_user || ''} ${dev.name || ''} ${dev.model || ''} ${dev.manufacturer || ''}`);
@@ -2559,7 +2559,7 @@ class AuraDomu extends HTMLElement {
   // przyciski na Domu: wybór tego ekranu, domyślnie `media_pins` z konfiguracji; tylko widoczne odtwarzacze, najwyżej 3
   mediaPins() {
     let v = null;
-    try { v = JSON.parse(localStorage.getItem('aura-domu:mediapins') || 'null'); } catch {}
+    try { v = JSON.parse(localStorage.getItem('sheeps-world:mediapins') || 'null'); } catch {}
     const ok = new Set(this.mediaRows().filter(m=>!m.hidden).map(m=>m.row.id));
     const list = Array.isArray(v) ? v : Array.isArray(this.config?.media_pins) ? this.config.media_pins : [];
     return [...new Set(list.filter(id=>typeof id === 'string' && ok.has(id)))].slice(0,MEDIA_PINS);
@@ -2567,7 +2567,7 @@ class AuraDomu extends HTMLElement {
   toggleMediaPin(id) {
     const list = this.mediaPins(), i = list.indexOf(id);
     if (i >= 0) list.splice(i,1); else if (list.length < MEDIA_PINS && this.mediaRows().some(m=>m.row.id === id && !m.hidden)) list.push(id); else return;
-    try { localStorage.setItem('aura-domu:mediapins',JSON.stringify(list)); } catch {}
+    try { localStorage.setItem('sheeps-world:mediapins',JSON.stringify(list)); } catch {}
     this.queue();
   }
   mediaVol(row) { const v = Number(row.attrs.volume_level); return row.attrs.volume_level != null && Number.isFinite(v) ? Math.round(v * 100) : null; }
@@ -2624,7 +2624,7 @@ class AuraDomu extends HTMLElement {
     ],playing.length > 0);
     const why = {app:'aplikacja w telefonie, nie urządzenie',system:'integracja, nie urządzenie',offline:'niedostępne od ponad doby'};
     const body = names.map(n=>this.block(this.displayText(n),'film',`<div class="media-grid">${groups.get(n).map(m=>this.mediaCard(m,pins)).join('')}</div>`)).join('')
-      + this.block('Schowane','eye',hid.length ? `<p class="note-line">${T('Nie są pokazywane w Aura domu.')}</p><div class="media-hidden">${hid.map(m=>`<div class="media-hidden-row">${icon(MEDIA_GLYPH[m.type])}<span><b>${escapeHTML(this.labelFor(m.row))}</b> · ${escapeHTML(m.row.hidden ? T('schowane ręcznie') : T(why[m.autoHide]))}</span><button class="mini" data-act="media-show" data-id="${escapeHTML(m.row.id)}">${icon('eye')}${T('Pokaż')}</button></div>`).join('')}</div>` : '');
+      + this.block('Schowane','eye',hid.length ? `<p class="note-line">${T('Nie są pokazywane w Sheep’s World.')}</p><div class="media-hidden">${hid.map(m=>`<div class="media-hidden-row">${icon(MEDIA_GLYPH[m.type])}<span><b>${escapeHTML(this.labelFor(m.row))}</b> · ${escapeHTML(m.row.hidden ? T('schowane ręcznie') : T(why[m.autoHide]))}</span><button class="mini" data-act="media-show" data-id="${escapeHTML(m.row.id)}">${icon('eye')}${T('Pokaż')}</button></div>`).join('')}</div>` : '');
     this.setHTML('#media-body',body || `<p class="empty">${T('Nie znalazłem odtwarzaczy w Home Assistant.')}</p>`);
   }
   mediaShow(id) {
@@ -2637,7 +2637,7 @@ class AuraDomu extends HTMLElement {
   // Nie ma tu bram, drzwi, zamków ani nierozpoznanych napędów. Opcje powstają od nowa przy każdym stuknięciu.
   roomMenu() {
     let v = null;
-    try { v = localStorage.getItem('aura-domu:roommenu'); } catch {}
+    try { v = localStorage.getItem('sheeps-world:roommenu'); } catch {}
     return v === 'on' || v === 'off' ? v === 'on' : this.config?.room_menu === true;
   }
   canDim(row) {
@@ -2889,13 +2889,13 @@ class AuraDomu extends HTMLElement {
     const needs = this.placeNeeds(row);
     const hint = text => `<p class="ed-need" role="status">${escapeHTML(T(text))}</p>`;
     this.setHTML('.aura-dialog',`<h2>${escapeHTML(this.labelFor(row))}</h2><p class="ed-sub">${escapeHTML(row.id)}${now ? ` · ${escapeHTML(T('Rozpoznane: {k}',{k:T(KIND_LABEL[now] || now)}))}` : ''}</p>
-      <p class="note-line">${T('Nazwa w Aura domu')}</p><input class="ed-input ed-name" data-id="${escapeHTML(row.id)}" value="${escapeHTML(own.name || '')}" placeholder="${escapeHTML(row.name)}" maxlength="60" aria-label="${escapeHTML(T('Nazwa w Aura domu'))}">
-      ${kinds.length ? `<p class="note-line">${T('Kategoria')}</p><div class="modes">${btn('ed-kind',T('Automatycznie'),'',!row.kind)}${kinds.map(k=>btn('ed-kind',T(KIND_LABEL[k]),k,row.kind === k)).join('')}</div>${cover && now === 'vehicle' && row.kind ? hint('Części samochodu są zawsze chronione. Jeśli to nie jest część samochodu, wybierz „To nie jest samochód”.') : ''}${cover && ['gate','door'].includes(now) && row.kind && row.kind !== now ? hint('Dla bezpieczeństwa Aura nadal chroni to urządzenie jak bramę lub drzwi. Wskazuje na to Home Assistant albo konfiguracja karty. Jeśli to na pewno roleta, popraw klasę w Home Assistant, listę „locks” albo „type”.') : ''}${needs === 'kind' ? hint('Aura nie wie, czym jest to urządzenie. Wybierz kategorię „Światło” albo „Wentylator”, żeby pokazać je w pokoju.') : ''}` : ''}
+      <p class="note-line">${T('Nazwa w Sheep’s World')}</p><input class="ed-input ed-name" data-id="${escapeHTML(row.id)}" value="${escapeHTML(own.name || '')}" placeholder="${escapeHTML(row.name)}" maxlength="60" aria-label="${escapeHTML(T('Nazwa w Sheep’s World'))}">
+      ${kinds.length ? `<p class="note-line">${T('Kategoria')}</p><div class="modes">${btn('ed-kind',T('Automatycznie'),'',!row.kind)}${kinds.map(k=>btn('ed-kind',T(KIND_LABEL[k]),k,row.kind === k)).join('')}</div>${cover && now === 'vehicle' && row.kind ? hint('Części samochodu są zawsze chronione. Jeśli to nie jest część samochodu, wybierz „To nie jest samochód”.') : ''}${cover && ['gate','door'].includes(now) && row.kind && row.kind !== now ? hint('Dla bezpieczeństwa Sheep’s World nadal chroni to urządzenie jak bramę lub drzwi. Wskazuje na to Home Assistant albo konfiguracja karty. Jeśli to na pewno roleta, popraw klasę w Home Assistant, listę „locks” albo „type”.') : ''}${needs === 'kind' ? hint('Sheep’s World nie wie, czym jest to urządzenie. Wybierz kategorię „Światło” albo „Wentylator”, żeby pokazać je w pokoju.') : ''}` : ''}
       <p class="note-line">${T('Ikona')}</p>${this.pickButton('devicon','devicon-pick',row.id)}
       ${row.domain === 'switch' && this.socketPowerOptions(row.id).length > 1 ? `<p class="note-line">${T('Czujnik mocy')}</p>${this.pickButton('sockpow','sockpow-pick',row.id)}` : ''}
       ${rooms.length ? `<p class="note-line">${T('Pokój')}</p>${needs === 'room' ? hint('Wybierz pokój. Bez niego to urządzenie nie pojawi się na pulpicie.') : ''}${this.pickButton('room',`ed-room${needs === 'room' ? ' need' : ''}`,row.id)}` : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
-      ${foot(`${this.canControl(row) ? `<button class="mini" data-act="ed-ro" aria-pressed="${own.readonly === true}">${icon('eye')}${T(own.readonly ? 'Pozwól sterować' : 'Tylko podgląd')}</button>` : ''}${this.securityKind(row) ? `<button class="mini" data-act="ed-nosec" aria-pressed="${own.nosec === true}">${icon('shield')}${T(own.nosec ? 'Licz w ocenie Ochrony' : 'Nie licz w ocenie Ochrony')}</button>` : ''}<button class="mini" data-act="ed-hide">${icon('power')}${T(own.hidden ? 'Pokaż w Aura domu' : 'Ukryj w Aura domu')}</button>${row.vehicle || own.vehicle === false ? `<button class="mini" data-act="ed-vehicle">${icon('spark')}${T(row.vehicle ? 'To nie jest samochód' : 'To jest samochód')}</button>` : ''}${changed ? `<button class="mini" data-act="ed-reset">${icon('arrow')}${T('Przywróć automat')}</button>` : ''}<button class="mini" data-act="ed-ha">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>`)}`);
+      ${foot(`${this.canControl(row) ? `<button class="mini" data-act="ed-ro" aria-pressed="${own.readonly === true}">${icon('eye')}${T(own.readonly ? 'Pozwól sterować' : 'Tylko podgląd')}</button>` : ''}${this.securityKind(row) ? `<button class="mini" data-act="ed-nosec" aria-pressed="${own.nosec === true}">${icon('shield')}${T(own.nosec ? 'Licz w ocenie Ochrony' : 'Nie licz w ocenie Ochrony')}</button>` : ''}<button class="mini" data-act="ed-hide">${icon('power')}${T(own.hidden ? 'Pokaż w Sheep’s World' : 'Ukryj w Sheep’s World')}</button>${row.vehicle || own.vehicle === false ? `<button class="mini" data-act="ed-vehicle">${icon('spark')}${T(row.vehicle ? 'To nie jest samochód' : 'To jest samochód')}</button>` : ''}${changed ? `<button class="mini" data-act="ed-reset">${icon('arrow')}${T('Przywróć automat')}</button>` : ''}<button class="mini" data-act="ed-ha">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>`)}`);
   }
   // własne `rooms` z YAML: pokój bez klucza `sockets` dostaje gniazdka wykryte w obszarze HA o tym samym id (albo nazwie).
   // Pomija encje użyte już gdziekolwiek w konfiguracji pokoi (np. gniazdko wpisane jako światło); `sockets: []` wyłącza.
@@ -2921,11 +2921,11 @@ class AuraDomu extends HTMLElement {
     const sensor = (kind,label,glyph) => { const ref = String(cfg[kind] || ''), r = this.row(ref.split('#')[0]); return `<button class="mini" data-act="edit-room-sensor" data-kind="${kind}">${icon(glyph)}<span>${escapeHTML(T(label))}: ${escapeHTML(r ? this.labelFor(r) : '—')}${ref ? `<small>${escapeHTML(ref)}</small>` : ''}</span></button>`; };
     const listed = new Set(this.hiddenByRoom?.get(String(room.id)) || []);
     const hidden = this.getModel().rows.filter(r=>r.hidden && (listed.has(r.id) || String(E[r.id]?.room ?? r.room) === String(room.id)));
-    return `<div class="edit-tools"><p class="edit-hint">${T('Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Aura domu.')}</p>
+    return `<div class="edit-tools"><p class="edit-hint">${T('Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Sheep’s World.')}</p>
       <div class="device-actions">${sensor('temperature','Czujnik temperatury','thermo')}${sensor('humidity','Czujnik wilgotności','water')}</div>
       ${hidden.length ? `<p class="note-line">${T('Ukryte w tym pokoju')}</p><div class="device-actions">${hidden.map(r=>`<button class="mini" data-act="edit" data-id="${escapeHTML(r.id)}">${icon('power')}${escapeHTML(this.labelFor(r))}</button>`).join('')}</div>` : ''}</div>`;
   }
-  // Ustawienia → Urządzenia w Aura: zmienione / ukryte / do sprawdzenia albo wyszukiwanie po nazwie
+  // Ustawienia → Urządzenia w Sheep’s World: zmienione / ukryte / do sprawdzenia albo wyszukiwanie po nazwie
   renderDevList() {
     if (!this.$('#dev-list')) return;
     const m = this.getModel(), P = this.prefs(), q = fold(this.devQuery || ''), mode = this.devFilter || 'changed';
@@ -2986,7 +2986,7 @@ class AuraDomu extends HTMLElement {
       const hid = ROOM_LISTS.flatMap(key=>listOf(c[key]).map(i=>i.entity)).filter(id=>isObj(E[id]) && E[id].hidden);
       if (hid.length) this.hiddenByRoom.set(String(r.id),hid);
       for (const key of ROOM_LISTS) if (c[key]) c[key] = this.applyItems(c[key],key,E);
-      // przełącznik z listy świateł z kategorią „Gniazdko” (wybór w Aurze) idzie do sekcji Gniazdka tego pokoju
+      // przełącznik z listy świateł z kategorią „Gniazdko” (wybór w Sheep’s World) idzie do sekcji Gniazdka tego pokoju
       const toSocket = listOf(c.lights).filter(i=>i.entity.startsWith('switch.') && isObj(E[i.entity]) && E[i.entity].kind === 'socket');
       if (toSocket.length) { c.lights = listOf(c.lights).filter(i=>!toSocket.includes(i)); c.sockets = [...listOf(c.sockets),...toSocket.map(({type,...i})=>i)]; }
       if (Array.isArray(c.devices)) c.devices = c.devices.filter(d=>!(isObj(E[d.entity || d.status]) && E[d.entity || d.status].hidden));
@@ -3408,7 +3408,7 @@ class AuraDomu extends HTMLElement {
     return `<article class="tile wide-tile" id="house-temp"><span class="label">${icon('thermo')}${T('Temperatura domu')}</span><div class="card-body">
       <p class="note-line">${T('Co pokazuje kafelek Klimat na Domu, pigułka pod powitaniem i nagłówek zakładki Klimat.')}</p>
       <div class="modes">${mode('thermostat','Termostat','thermo')}${mode('room','Jedno pomieszczenie','rooms')}${mode('all','Średnia wszystkich','spark')}${mode('selected','Średnia wybranych','tune')}</div>
-      ${p.mode === 'thermostat' && !thermo ? `<p class="note-line">${T('Nie ma termostatu, więc Aura pokazuje średnią temperaturę pomieszczeń.')}</p>` : ''}
+      ${p.mode === 'thermostat' && !thermo ? `<p class="note-line">${T('Nie ma termostatu, więc Sheep’s World pokazuje średnią temperaturę pomieszczeń.')}</p>` : ''}
       ${p.mode === 'room' && !h.rooms.some(x=>x.id === p.room) ? `<p class="note-line">${T('Wybierz pomieszczenie.')}</p>` : ''}${list}
       ${p.mode === 'selected' ? `<p class="note-line">${T('Pomieszczenie pominięte w średniej zostaje widoczne w Pokojach i w Klimacie.')}</p>` : ''}
       <div class="device-rows"><div><span>${T('Teraz')}</span><b>${escapeHTML(now)}</b></div></div>
@@ -3454,7 +3454,7 @@ class AuraDomu extends HTMLElement {
       : rows.filter(r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || '') && !r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden);
     return list.filter(r=>available(r) && Number.isFinite(Number(r.state)) && Number(r.state) < low).sort((a,b)=>Number(a.state) - Number(b.state));
   }
-  // dym, czad, gaz i zalanie w całym domu (bez encji ukrytych w HA albo w Aurze), także spoza sekcji Ochrona
+  // dym, czad, gaz i zalanie w całym domu (bez encji ukrytych w HA albo w Sheep’s World), także spoza sekcji Ochrona
   lifeAlarms(rows) {
     const reg = this._hass?.entities || {};
     return rows.filter(r=>!r.hidden && r.domain === 'binary_sensor' && r.state === 'on' && LIFE_CLASSES.has(r.attrs.device_class) && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by);
@@ -3844,19 +3844,19 @@ class AuraDomu extends HTMLElement {
   }
   // ukryte zakładki: `hidden_tabs` z konfiguracji to ustawienie domyślne, a przełączniki w Ustawieniach
   // zapisują wybór tego urządzenia w localStorage (jak motyw) — karta nigdy nie zapisuje konfiguracji pulpitu
-  tabPrefs() { try { return JSON.parse(localStorage.getItem('aura-domu:tabs') || '{}') || {}; } catch { return {}; } }
+  tabPrefs() { try { return JSON.parse(localStorage.getItem('sheeps-world:tabs') || '{}') || {}; } catch { return {}; } }
   // kolejność zakładek: wybór tego ekranu, potem `tab_order` z konfiguracji; Dom zawsze pierwszy, Ustawienia ostatnie
   tabOrder() {
     const known = Object.keys(tabNames), list = v => Array.isArray(v) ? v.filter(k=>typeof k === 'string' && known.includes(k)) : [];
     let v = null;
-    try { v = JSON.parse(localStorage.getItem('aura-domu:taborder') || 'null'); } catch {}
+    try { v = JSON.parse(localStorage.getItem('sheeps-world:taborder') || 'null'); } catch {}
     return [...new Set([...list(v),...list(this.config?.tab_order),...known])];
   }
   moveTab(act,key) {
     const list = this.tabOrder(), i = list.indexOf(key), j = act === 'tab-up' ? i - 1 : i + 1;
     if (i < 0 || j < 0 || j >= list.length) return;
     [list[i],list[j]] = [list[j],list[i]];
-    try { localStorage.setItem('aura-domu:taborder',JSON.stringify(list)); } catch {}
+    try { localStorage.setItem('sheeps-world:taborder',JSON.stringify(list)); } catch {}
     this.queue();
   }
   hiddenTabs() {
@@ -3866,7 +3866,7 @@ class AuraDomu extends HTMLElement {
   toggleTab(key) {
     const prefs = this.tabPrefs();
     prefs[key] = !this.hiddenTabs().includes(key);
-    try { localStorage.setItem('aura-domu:tabs',JSON.stringify(prefs)); } catch {}
+    try { localStorage.setItem('sheeps-world:tabs',JSON.stringify(prefs)); } catch {}
     this.queue();
   }
   tabVisible(key) { return this.tabAvailable(key) && !this.hiddenTabs().includes(key); }
@@ -3887,7 +3887,7 @@ class AuraDomu extends HTMLElement {
     this.root.dataset.theme = this.theme;
     this.root.dataset.nav = this.navMode();
     this.applyScreen();
-    this.$('#brand').textContent = this.displayText(this.config?.title || 'Aura domu');
+    this.$('#brand').textContent = this.displayText(this.config?.title || 'Sheep’s World');
     const online = Boolean(this._hass && this._hass.connected !== false);
     this.$('#connection').toggleAttribute('data-offline',!online);
     this.setHTML('#connection',`<span class="led"></span>${T(this.config?.demo ? 'Dane demonstracyjne' : online ? 'Połączono z HA' : 'Brak połączenia')}`);
@@ -4015,7 +4015,7 @@ class AuraDomu extends HTMLElement {
   }
 
   // format godzin: wybór na tym urządzeniu, a domyślnie profil użytkownika HA (12 h, 24 h, jak w języku / systemie)
-  clockMode() { let v = null; try { v = localStorage.getItem('aura-domu:clock'); } catch {} return ['12','24'].includes(v) ? v : 'auto'; }
+  clockMode() { let v = null; try { v = localStorage.getItem('sheeps-world:clock'); } catch {} return ['12','24'].includes(v) ? v : 'auto'; }
   hour12() {
     const m = this.clockMode(), ha = String(this._hass?.locale?.time_format || '');
     if (m !== 'auto') return m === '12';
@@ -4063,7 +4063,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- wspólne klocki ---------- */
   pageHeroSize(key) {
     let saved = this.pageHeroSizes?.[key];
-    if (saved == null) try { saved = localStorage.getItem(`aura-domu:hero-size:${key}`); } catch {}
+    if (saved == null) try { saved = localStorage.getItem(`sheeps-world:hero-size:${key}`); } catch {}
     // Osoby: `persons_header: none` chowa obrazek domyślnie (wybór z koła zębatego na ekranie dalej wygrywa)
     return Object.hasOwn(heroSizes,saved) ? saved : key === 'persons' && this.config?.persons_header === 'none' ? 'hidden' : 'large';
   }
@@ -4071,7 +4071,7 @@ class AuraDomu extends HTMLElement {
   setPageHeroSize(key,size) {
     if (!resizableHeroTabs.includes(key) || !Object.hasOwn(heroSizes,size)) return;
     (this.pageHeroSizes ??= {})[key] = size;
-    try { localStorage.setItem(`aura-domu:hero-size:${key}`,size); } catch {}
+    try { localStorage.setItem(`sheeps-world:hero-size:${key}`,size); } catch {}
     this.applyPageHeroSize(key);
   }
 
@@ -4639,7 +4639,7 @@ class AuraDomu extends HTMLElement {
     this.invalidate(); this.queue();
   }
   // źródła energii: z panelu HA, a `energy_page` (grid_power, solar_power, battery_power, battery_soc, home_power) i
-  // ustawienia Aura (energy) nadpisują czujniki mocy. Moc wg konwencji HA: sieć + = pobór, magazyn + = rozładowanie.
+  // ustawienia Sheep’s World (energy) nadpisują czujniki mocy. Moc wg konwencji HA: sieć + = pobór, magazyn + = rozładowanie.
   detectedEnergySensors() {
     return this.memo('detectedEnergySensors',()=>{
       const roles = {
@@ -4754,7 +4754,7 @@ class AuraDomu extends HTMLElement {
 
   energyCostConfig() {
     let local = null;
-    try { local = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
+    try { local = JSON.parse(localStorage.getItem('sheeps-world:energy-costs') || 'null'); } catch {}
     const raw = {...this.config?.energy_page?.costs,...(isObj(local) ? local : {})};
     const price = costNumber(raw.price);
     // bez panelu Energia HA i bez własnego wyboru: statystyki wykryte automatycznie
@@ -4770,10 +4770,10 @@ class AuraDomu extends HTMLElement {
   // reset: zapisujemy tylko chwilę startu, a koszty i zużycie od tej chwili liczy HA ze swoich statystyk
   setCostSince(value) {
     let cur = null;
-    try { cur = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
+    try { cur = JSON.parse(localStorage.getItem('sheeps-world:energy-costs') || 'null'); } catch {}
     const next = {...(isObj(cur) ? cur : {})};
     if (value) next.since = value; else delete next.since;
-    try { localStorage.setItem('aura-domu:energy-costs',JSON.stringify(next)); } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
+    try { localStorage.setItem('sheeps-world:energy-costs',JSON.stringify(next)); } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
     this.energyCostData = null;
     this.toast(T(value ? 'Koszty liczone od teraz.' : 'Przywrócono pełne okresy kosztów.'));
     this.queue();
@@ -4782,14 +4782,14 @@ class AuraDomu extends HTMLElement {
   setCostStat(key,val) {
     if (!['grid','home','cost'].includes(key) || val && val !== 'none' && !costStat(val)) return;
     let cur = null;
-    try { cur = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
+    try { cur = JSON.parse(localStorage.getItem('sheeps-world:energy-costs') || 'null'); } catch {}
     const next = {...(isObj(cur) ? cur : {}),[key]:val === 'none' ? '' : val || null};
-    try { localStorage.setItem('aura-domu:energy-costs',JSON.stringify(next)); } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
+    try { localStorage.setItem('sheeps-world:energy-costs',JSON.stringify(next)); } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
     this.queue();
   }
   saveEnergyCostConfig(data) {
     let saved = null;
-    try { saved = JSON.parse(localStorage.getItem('aura-domu:energy-costs') || 'null'); } catch {}
+    try { saved = JSON.parse(localStorage.getItem('sheeps-world:energy-costs') || 'null'); } catch {}
     const keep = k => isObj(saved) && typeof saved[k] === 'string' ? (saved[k] === '' ? 'none' : saved[k]) : '';
     const input = Object.fromEntries(['price','currency','grid','home','cost'].map(key=>[key,data.has(key) ? String(data.get(key) ?? '').trim() : keep(key)]));
     const fields = ['grid','home','cost'];
@@ -4802,7 +4802,7 @@ class AuraDomu extends HTMLElement {
       return;
     }
     try {
-      localStorage.setItem('aura-domu:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
+      localStorage.setItem('sheeps-world:energy-costs',JSON.stringify({price,currency,...Object.fromEntries(fields.map(key=>[key,input[key] === 'none' ? '' : input[key] || null])),...(isObj(saved) && saved.since ? {since:saved.since} : {})}));
     } catch {
       this.toast(T('Nie udało się zapisać ustawień kosztów.'));
       return;
@@ -4963,7 +4963,7 @@ class AuraDomu extends HTMLElement {
     this.setHTML('#energy-cost-settings',`<details class="tile wide-tile"${costOpen ? ' open' : ''}><summary>${T('Ustawienia kosztów energii')}</summary>
       <p class="note-line">${T('Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.')}</p>
       <div class="cost-sensors">${Object.entries(COST_SENSORS).map(([key,label])=>`<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${this.pickButton('cost',`cost-pick`,key)}</div>`).join('')}</div>
-      <p class="note-line">${T('Bez czujników Aura liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.')}</p>
+      <p class="note-line">${T('Bez czujników Sheep’s World liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.')}</p>
       <form class="energy-cost-form">${input('price','Stała cena za kWh','number','min="0" step="any"')}
       ${input('currency','Waluta (puste = z Home Assistant)','text',`maxlength="3" placeholder="${escapeHTML(this._hass?.config?.currency || 'EUR')}"`)}
       ${pickStat('grid','Statystyka poboru z sieci',cand.energy)}
@@ -5038,7 +5038,7 @@ class AuraDomu extends HTMLElement {
     const w = this.watts(p.rate);
     return w == null ? null : p.inv ? -w : w;
   }
-  // samochody elektryczne: `energy_page.ev` (lista {name, soc, power, range, charging}), ustawienia Aura (energy.ev),
+  // samochody elektryczne: `energy_page.ev` (lista {name, soc, power, range, charging}), ustawienia Sheep’s World (energy.ev),
   // a domyślnie rozpoznane auta (czujnik baterii %, moc ładowania, zasięg, stan ładowania) i ładowarki znanych integracji.
   // `ev: false` wyłącza. Auto bez czujnika baterii (np. tylko lokalizacja) nie jest pokazywane.
   evList() {
@@ -5408,7 +5408,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- zakładka Ochrona ---------- */
   secPrefs() {
     let v = null;
-    try { v = JSON.parse(localStorage.getItem('aura-domu:secsections') || 'null'); } catch {}
+    try { v = JSON.parse(localStorage.getItem('sheeps-world:secsections') || 'null'); } catch {}
     return {order:isObj(v) && Array.isArray(v.order) ? v.order : [],off:isObj(v) && isObj(v.off) ? v.off : {}};
   }
   secSections() {
@@ -5421,16 +5421,16 @@ class AuraDomu extends HTMLElement {
     if (act === 'sec-toggle') list[i].on = !list[i].on;
     else if (j < 0 || j >= list.length) return;
     else [list[i],list[j]] = [list[j],list[i]];
-    try { localStorage.setItem('aura-domu:secsections',JSON.stringify({order:list.map(c=>c.key),off:Object.fromEntries(list.filter(c=>!c.on).map(c=>[c.key,true]))})); } catch {}
+    try { localStorage.setItem('sheeps-world:secsections',JSON.stringify({order:list.map(c=>c.key),off:Object.fromEntries(list.filter(c=>!c.on).map(c=>[c.key,true]))})); } catch {}
     this.queue();
   }
-  secHero() { try { const v = localStorage.getItem('aura-domu:sechero'); return ['large','small','hidden'].includes(v) ? v : 'large'; } catch { return 'large'; } }
+  secHero() { try { const v = localStorage.getItem('sheeps-world:sechero'); return ['large','small','hidden'].includes(v) ? v : 'large'; } catch { return 'large'; } }
   secJump(key) {
     const el = this.shadowRoot.querySelector(`#security [data-sec="${key}"]`);
     if (el) el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
     else if (key !== 'guard') this.toast(T('Ta sekcja jest ukryta. Pokażesz ją w „Dostosuj”.'));
   }
-  camLive() { try { return localStorage.getItem('aura-domu:camlive') === 'on'; } catch { return false; } }
+  camLive() { try { return localStorage.getItem('sheeps-world:camlive') === 'on'; } catch { return false; } }
   renderSecurity() {
     const cfg = this.securityConfig() || {};
     const groupOf = key => listOf(cfg[key]).map(item=>({item,row:this.row(item.entity)}));
@@ -5701,7 +5701,7 @@ class AuraDomu extends HTMLElement {
   }
   hideCalendarDetails() {
     if (this.calendarDetailsHidden == null) {
-      try { this.calendarDetailsHidden = localStorage.getItem('aura-domu:calendar-details-hidden') === 'true'; }
+      try { this.calendarDetailsHidden = localStorage.getItem('sheeps-world:calendar-details-hidden') === 'true'; }
       catch { this.calendarDetailsHidden = false; }
     }
     return this.calendarDetailsHidden;
@@ -6103,7 +6103,7 @@ class AuraDomu extends HTMLElement {
     const navNow = this.navMode();
     const navBtn = (key,label,glyph) => `<button class="preset" data-act="nav-mode" data-mode="${key}" aria-pressed="${navNow === key}">${icon(glyph)}${T(label)}</button>`;
     const animNow = this.animMode();
-    this.renderPageScene('settings','Wygląd Aury',T('Ten ekran'),'',[
+    this.renderPageScene('settings','Wygląd Sheep’s World',T('Ten ekran'),'',[
       ['sun',T({light:'Jasny',dark:'Ciemny',auto:'Jak w systemie'}[this.themeMode] || 'Jak w systemie')],
       ['rooms',T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])]
     ]);
@@ -6168,7 +6168,7 @@ class AuraDomu extends HTMLElement {
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
       ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[false,'Ukryty'],[true,'Widoczny']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
-      ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
+      ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Sheep’s World.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
       ${line('Kalendarz koszy','',pickBtn('bins_calendar',single('bins_calendar')))}
       ${line('Temperatura na zewnątrz','',pickBtn('outdoor_temp',single('outdoor_temp')))}</div></article>`;
     // czujniki energii: własne z Ustawień, a bez nich te z panelu Energia HA (do odwrócenia kierunku)
@@ -6183,7 +6183,7 @@ class AuraDomu extends HTMLElement {
         return `<span class="energy-pick"><span>${name}<small>${escapeHTML(val)}${own.length || detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}</small></span>${def.soc || def.kwh ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.length ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}</span>`;
       }).join('');
       const sum = def.kwh ? this.usageEnergy() : null;
-      const note = def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : '';
+      const note = def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Sheep’s World szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : '';
       return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || `<small>—</small>`}${note}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
     const rateOptions = ['pln','gbp'].map(currency=>{
@@ -6211,7 +6211,7 @@ class AuraDomu extends HTMLElement {
     const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}</div></div></article>` : '';
     // gotowa konfiguracja: to, co karta teraz pokazuje, jako YAML do skopiowania (karta nie zapisuje pulpitu sama)
     const eff = this.effective(), m = this.getModel();
-    const yaml = `type: custom:aura-domu\n${toYaml(eff)}`;
+    const yaml = `type: custom:sheeps-world\n${toYaml(eff)}`;
     const autoParts = [m.autoRooms && T('pokoje'), !this.config?.security_page && !this.config?.security && eff.security_page && T('ochrona'), !this.config?.heating_page && eff.heating_page && T('ogrzewanie')].filter(Boolean);
     const count = eff.rooms.reduce((n,r)=>n + ['lights','climate','media','sensors','cameras','covers'].reduce((k,key)=>k + listOf(r[key]).length,0),0);
     const gen = `<article class="tile wide-tile"><span class="label">${icon('spark')}${T('Gotowa konfiguracja')}</span><div class="card-body">
@@ -6222,16 +6222,16 @@ class AuraDomu extends HTMLElement {
     const store = this.ensureStore(), own = prefsCount(store.user), home = prefsCount(store.system);
     const exportText = JSON.stringify(store.user,null,2);
     this.prefsExport = exportText;
-    const aura = `<article class="tile wide-tile"><span class="label">${icon('settings')}${T('Ustawienia Aura domu')}</span><div class="card-body">
+    const aura = `<article class="tile wide-tile"><span class="label">${icon('settings')}${T('Ustawienia Sheep’s World')}</span><div class="card-body">
       <div class="device-rows">${row('Zapis',T(store.status === 'synced' ? 'Twoje konto HA · wszystkie Twoje urządzenia' : 'Tylko ta przeglądarka'))}${row('Twoje zmiany',String(own))}${home ? row('Domyślne dla domu',String(home)) : ''}</div>
       <p class="note-line">${T('Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.')}</p>
-      <p class="note-line">${T('Aktualizacja Aura domu zachowuje ustawienia z tej karty i konfigurację YAML pulpitu. Nadpisuje tylko plik aura-domu.js, więc nie zmieniaj go ręcznie.')}</p>
+      <p class="note-line">${T('Aktualizacja Sheep’s World zachowuje ustawienia z tej karty i konfigurację YAML pulpitu. Nadpisuje tylko plik sheeps-world.js, więc nie zmieniaj go ręcznie.')}</p>
       <div class="device-actions"><button class="mini" data-act="prefs-export" aria-pressed="${this.prefsPanel === 'export'}">${icon('arrow')}${T('Kopia ustawień')}</button><button class="mini" data-act="prefs-import" aria-pressed="${this.prefsPanel === 'import'}">${icon('arrow')}${T('Wczytaj kopię')}</button>${this.prefsUndo ? `<button class="mini" data-act="prefs-undo">${icon('arrow')}${T('Cofnij wczytanie')}</button>` : ''}</div>
       ${this.prefsPanel === 'export' ? `<pre class="gen-yaml">${escapeHTML(exportText)}</pre>` : ''}
       ${this.prefsPanel === 'import' ? `<textarea class="prefs-in gen-yaml" rows="6" spellcheck="false" aria-label="${escapeHTML(T('Wklej kopię ustawień'))}" placeholder="{ &quot;v&quot;: 1, … }"></textarea><div class="device-actions"><button class="mini" data-act="prefs-apply">${icon('spark')}${T('Wczytaj')}</button></div>` : ''}
     </div></article>`;
     const devMode = this.devFilter || 'changed';
-    const devs = `<article class="tile wide-tile"><span class="label">${icon('device')}${T('Urządzenia w Aura')}</span><div class="card-body">
+    const devs = `<article class="tile wide-tile"><span class="label">${icon('device')}${T('Urządzenia w Sheep’s World')}</span><div class="card-body">
       <p class="note-line">${T('Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.')}</p>
       <div class="dev-tools"><input class="ed-input dev-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">
       <div class="modes">${[['changed','Zmienione'],['hidden','Ukryte'],['check','Do sprawdzenia']].map(([k,l])=>`<button class="preset" data-act="dev-filter" data-mode="${k}" aria-pressed="${devMode === k}">${T(l)}</button>`).join('')}</div></div>
@@ -6242,7 +6242,7 @@ class AuraDomu extends HTMLElement {
     const section = (key,body) => `<section data-settings-section="${key}" tabindex="-1">${body}</section>`;
     this.setHTML('#settings-body',`<div class="cards settings-layout">
       <nav class="settings-links" aria-label="${escapeHTML(T('Ustawienia'))}">
-        ${jump('screen','Ten ekran','sun')}${jump('home','Karty na Domu','home')}${jump('tabs','Zakładki w menu','rooms')}${jump('devices','Urządzenia w Aura','device')}
+        ${jump('screen','Ten ekran','sun')}${jump('home','Karty na Domu','home')}${jump('tabs','Zakładki w menu','rooms')}${jump('devices','Urządzenia w Sheep’s World','device')}
       </nav>
       <div class="settings-top">${section('screen',screen)}<div class="settings-side">${dash}${ha}${calendarTile}</div></div>
       ${section('home',homeTile + homeData)}${section('tabs',tabs)}${roomTile}${this.houseTempTile()}${energyTile}${aura}${section('devices',devs)}${gen}
@@ -6261,9 +6261,9 @@ class AuraDomu extends HTMLElement {
     }
   }
 
-  /* ---------- ustawienia Aura: konto HA (wszystkie urządzenia użytkownika) + kopia w przeglądarce ---------- */
+  /* ---------- ustawienia Sheep’s World: konto HA (wszystkie urządzenia użytkownika) + kopia w przeglądarce ---------- */
   // klucz osobny dla każdego pulpitu, żeby dwa pulpity z kartą nie mieszały ustawień
-  prefsKey() { return `aura-domu.${String(location.pathname.split('/')[1] || 'lovelace').replace(/[^\w-]/g,'') || 'lovelace'}`; }
+  prefsKey() { return `sheeps-world.${String(location.pathname.split('/')[1] || 'lovelace').replace(/[^\w-]/g,'') || 'lovelace'}`; }
   // kopia w przeglądarce osobno dla pulpitu i konta HA (dwa konta w jednej przeglądarce się nie mieszają)
   localKey() { return `${this.prefsKey()}:${String(this._hass?.user?.id || 'anon').replace(/[^\w-]/g,'')}`; }
   localPrefs() {
@@ -6462,7 +6462,7 @@ class AuraDomu extends HTMLElement {
     if (String(text || '').length > 512e3) { this.toast(T('Kopia ustawień jest za duża.')); return false; }
     let parsed;
     try { parsed = JSON.parse(String(text || '')); } catch { parsed = null; }
-    if (!isObj(parsed) || !PREF_SECTIONS.some(k=>k in parsed) || PREF_SECTIONS.some(k=>k in parsed && !isObj(parsed[k]))) { this.toast(T('To nie jest kopia ustawień Aura domu.')); return false; }
+    if (!isObj(parsed) || !PREF_SECTIONS.some(k=>k in parsed) || PREF_SECTIONS.some(k=>k in parsed && !isObj(parsed[k]))) { this.toast(T('To nie jest kopia ustawień Sheep’s World.')); return false; }
     const given = PREF_SECTIONS.reduce((n,k)=>n + Object.keys(parsed[k] || {}).length,0), next = normPrefs(parsed), kept = prefsCount(next);
     if (given && !kept) { this.toast(T('Kopia nie zawiera poprawnych ustawień.')); return false; }
     const now = prefsCount(this.ensureStore().user);
@@ -6493,10 +6493,10 @@ class AuraDomu extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','anim','tabs','taborder','header','scale','cards','roommenu','mediapins']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
+    for (const k of ['theme','lang','nav','anim','tabs','taborder','header','scale','cards','roommenu','mediapins']) try { localStorage.removeItem(`sheeps-world:${k}`); } catch {}
     this.pageHeroSizes = undefined;
     for (const page of resizableHeroTabs) {
-      try { localStorage.removeItem(`aura-domu:hero-size:${page}`); } catch {}
+      try { localStorage.removeItem(`sheeps-world:hero-size:${page}`); } catch {}
       this.applyPageHeroSize(page);
     }
     this.themeMode = 'auto';
@@ -6558,7 +6558,7 @@ class AuraDomu extends HTMLElement {
     // kliknięcie po puszczeniu przytrzymanego przycisku nie przełącza świateł
     if (this.ringSkip) { this.ringSkip = false; ev.preventDefault(); return; }
     if (this.navOpen && !ev.target.closest?.('.nav')) { ev.preventDefault(); ev.stopPropagation(); this.navOpen = false; this.queue(); return; }
-    // tryb „Dostosuj” w pokoju: stuknięcie w urządzenie otwiera ustawienia Aura zamiast go przełączać
+    // tryb „Dostosuj” w pokoju: stuknięcie w urządzenie otwiera ustawienia Sheep’s World zamiast go przełączać
     // cel ustalamy tak samo jak dalej (także przycisk trafiony w trakcie animacji wejścia), dopiero potem blokujemy
     if (this.editMode && this.ui.page === 'room') {
       const btn = ev.target.closest?.('button') || this.hitDuringEnter(ev);
@@ -6585,7 +6585,7 @@ class AuraDomu extends HTMLElement {
     if (go) this.navigate(go);
     if (act === 'calendar-details') {
       this.calendarDetailsHidden = !this.hideCalendarDetails();
-      try { localStorage.setItem('aura-domu:calendar-details-hidden',String(this.calendarDetailsHidden)); } catch {}
+      try { localStorage.setItem('sheeps-world:calendar-details-hidden',String(this.calendarDetailsHidden)); } catch {}
       button.setAttribute('aria-pressed',String(this.calendarDetailsHidden));
       return;
     }
@@ -6600,19 +6600,19 @@ class AuraDomu extends HTMLElement {
     if (index != null && this.events[index]) this.showEvent(this.events[index]);
     if (act === 'theme' || act === 'theme-mode') {
       this.themeMode = act === 'theme' ? (this.theme === 'dark' ? 'light' : 'dark') : button.dataset.mode;
-      try { localStorage.setItem('aura-domu:theme',this.themeMode); } catch {}
+      try { localStorage.setItem('sheeps-world:theme',this.themeMode); } catch {}
       this.queue();
     }
     if (act === 'nav-more') { this.navOpen = !this.navOpen; this.queue(); }
-    if (act === 'clock-mode') { try { localStorage.setItem('aura-domu:clock',button.dataset.mode); } catch {} this.tick?.(); this.queue(); }
+    if (act === 'clock-mode') { try { localStorage.setItem('sheeps-world:clock',button.dataset.mode); } catch {} this.tick?.(); this.queue(); }
     if (act === 'nav-mode') {
-      try { localStorage.setItem('aura-domu:nav',button.dataset.mode); } catch {}
+      try { localStorage.setItem('sheeps-world:nav',button.dataset.mode); } catch {}
       this.revealedTab = null;
       this.queue();
     }
     if (act === 'screen-reset') { if (this.armTap('screen-reset')) this.resetScreen(); else this.toast(T('Stuknij ponownie, aby przywrócić domyślne ustawienia tego ekranu.')); }
     if (act === 'anim-mode') {
-      try { localStorage.setItem('aura-domu:anim',button.dataset.mode); } catch {}
+      try { localStorage.setItem('sheeps-world:anim',button.dataset.mode); } catch {}
       this.wake();
       this.queue();
     }
@@ -6635,7 +6635,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'media-show') this.mediaShow(id);
     if (act === 'ring-run') this.ringRun(button.dataset.val);
     if (act === 'ring-close' && this.ring?.ready) this.closeRing();
-    if (act === 'room-menu') { try { localStorage.setItem('aura-domu:roommenu',button.dataset.mode); } catch {} this.queue(); }
+    if (act === 'room-menu') { try { localStorage.setItem('sheeps-world:roommenu',button.dataset.mode); } catch {} this.queue(); }
     if (act === 'pick') this.openPicker(button.dataset.pick,button.dataset.id);
     if (act === 'pick-set') this.choosePicked(button.dataset.val,button);
     if (act === 'pick-save') this.savePowerSelection();
@@ -6646,7 +6646,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'tab-toggle') this.toggleTab(button.dataset.tab);
     if (act === 'tab-up' || act === 'tab-down') this.moveTab(act,button.dataset.val);
     if (act === 'header-mode' || act === 'screen-scale') {
-      try { localStorage.setItem(act === 'header-mode' ? 'aura-domu:header' : 'aura-domu:scale',button.dataset.mode); } catch {}
+      try { localStorage.setItem(act === 'header-mode' ? 'sheeps-world:header' : 'sheeps-world:scale',button.dataset.mode); } catch {}
       this.queue();
     }
     if (['card-up','card-down','card-toggle'].includes(act)) this.editCards(act,button.dataset.val);
@@ -6669,9 +6669,9 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'sec-edit') { this.secEdit = !this.secEdit; this.queue(); }
     if (act === 'sec-jump') this.secJump(button.dataset.val);
-    if (act === 'sec-hero') { try { localStorage.setItem('aura-domu:sechero',button.dataset.mode); } catch {} this.queue(); }
+    if (act === 'sec-hero') { try { localStorage.setItem('sheeps-world:sechero',button.dataset.mode); } catch {} this.queue(); }
     if (act === 'bat-all') { this.batAll = !this.batAll; this.queue(); }
-    if (act === 'cam-live') { try { localStorage.setItem('aura-domu:camlive',button.dataset.mode); } catch {} this.queue(); }
+    if (act === 'cam-live') { try { localStorage.setItem('sheeps-world:camlive',button.dataset.mode); } catch {} this.queue(); }
     if (act === 'room-up' || act === 'room-down') this.moveRoom(act,button.dataset.val);
     if (act === 'clim-mode' && ['thermostat','room','all','selected'].includes(button.dataset.mode)) this.setPrefs(p=>{ const o = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {})}; if (button.dataset.mode === 'thermostat') delete o.mode; else o.mode = button.dataset.mode; if (Object.keys(o).length) p.rooms['@climate'] = o; else delete p.rooms['@climate']; });
     if (act === 'clim-room' && button.dataset.val) this.setPrefs(p=>{ p.rooms['@climate'] = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {}),mode:'room',room:button.dataset.val.slice(0,64)}; });
@@ -6773,8 +6773,8 @@ class AuraDomu extends HTMLElement {
   async call(key,domain,service,data,error) {
     // tryb „Dostosuj”: żadnych poleceń do urządzeń, niezależnie od ścieżki, którą przyszło kliknięcie
     if (this.editMode && this.ui.page === 'room') return false;
-    // encja tylko do podglądu (wybór w oknie urządzenia): Aura nie wysyła do niej poleceń
-    if (strList(data?.entity_id).some(id=>this.readOnly(id))) { this.toast(T('To urządzenie jest w Aurze tylko do podglądu.')); return false; }
+    // encja tylko do podglądu (wybór w oknie urządzenia): Sheep’s World nie wysyła do niej poleceń
+    if (strList(data?.entity_id).some(id=>this.readOnly(id))) { this.toast(T('To urządzenie jest w Sheep’s World tylko do podglądu.')); return false; }
     this.pending.add(key);
     this.queue();
     try { await this._hass.callService(domain,service,data); return true; }
@@ -6907,9 +6907,9 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.3 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
-if (!customElements.get('aura-domu')) {
-  customElements.define('aura-domu',AuraDomu);
+console.info('%c SHEEP’S WORLD %c v1.0.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+if (!customElements.get('sheeps-world')) {
+  customElements.define('sheeps-world',SheepsWorld);
   window.customCards = window.customCards || [];
-  window.customCards.push({type:'aura-domu',name:'Aura domu',description:'Full-screen dashboard: rooms, climate, heating, weather, energy, security, bins and F1.'});
+  window.customCards.push({type:'sheeps-world',name:'Sheep’s World',description:'Full-screen dashboard: rooms, climate, heating, weather, energy, security, bins and F1.'});
 }

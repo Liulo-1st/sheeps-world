@@ -1,4 +1,4 @@
-# Translating Aura domu
+# Translating Sheep’s World
 
 Polish and English are built into the card. Every other language is one JSON file in this folder,
 merged into the single card file at build time. A text that is not translated yet shows in English.

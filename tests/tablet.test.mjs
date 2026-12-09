@@ -6,8 +6,8 @@ import {makeHass} from './fixtures.mjs';
 
 function card(config = {}, stored = {}) {
   const k = loadCard();
-  for (const [key, v] of Object.entries(stored)) k.storage.set(`aura-domu:${key}`, v);
-  const c = new k.AuraDomu();
+  for (const [key, v] of Object.entries(stored)) k.storage.set(`sheeps-world:${key}`, v);
+  const c = new k.SheepsWorld();
   c.config = config; c._hass = makeHass({}); c.queue = () => {}; c.toast = () => {}; c.render = () => {};
   return {...k, c};
 }
@@ -39,11 +39,11 @@ test('kolejność i ukrywanie kart zapisują się na tym ekranie, skrajne przesu
   c.editCards('card-up','lights');
   c.editCards('card-down','bins');
   c.editCards('card-up','nieznana');
-  assert.equal(storage.has('aura-domu:cards'), false);
+  assert.equal(storage.has('sheeps-world:cards'), false);
   c.editCards('card-down','lights');
   c.editCards('card-toggle','covers');
   assert.equal(shown(c), 'climate,lights,energy,security');
-  assert.equal(JSON.parse(storage.get('aura-domu:cards')).on.covers, false);
+  assert.equal(JSON.parse(storage.get('sheeps-world:cards')).on.covers, false);
 });
 
 test('uszkodzony zapis kart nie psuje Domu', () => {
@@ -55,7 +55,7 @@ test('uszkodzony zapis kart nie psuje Domu', () => {
 test('reset ekranu przywraca też górną część, skalę i karty', () => {
   const {c, storage} = card({},{header:'hidden', scale:'80', cards:'{"order":[],"on":{"lights":false}}'});
   c.resetScreen();
-  for (const key of ['header','scale','cards']) assert.equal(storage.has(`aura-domu:${key}`), false, key);
+  for (const key of ['header','scale','cards']) assert.equal(storage.has(`sheeps-world:${key}`), false, key);
   assert.equal(c.headerMode(), 'auto');
   assert.equal(c.screenScale(), 1);
   clearTimeout(c.idleTimer);

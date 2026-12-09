@@ -5,8 +5,8 @@ import {loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const setup = () => {
-  const {AuraDomu, storage} = loadCard();
-  const c = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const c = new SheepsWorld();
   c._hass = makeHass({entities:[
     {id:'sensor.koszt_miesiac', name:'Koszt miesiąca (opust 1:0,8)', state:'312.40', attrs:{device_class:'monetary', unit_of_measurement:'zł'}},
     {id:'sensor.prognoza_rachunku', name:'Prognoza rachunku', state:'640', attrs:{device_class:'monetary', unit_of_measurement:'PLN'}},
@@ -45,7 +45,7 @@ test('koszt miesiąca i prognoza z czujników zamiast wyliczenia; karta kosztów
 test('cena bez waluty: waluta z Home Assistant zamiast błędu', () => {
   const {c, storage} = setup();
   c.saveEnergyCostConfig(new Map([['price', '0.9'], ['currency', '']]));
-  const saved = JSON.parse(storage.get('aura-domu:energy-costs'));
+  const saved = JSON.parse(storage.get('sheeps-world:energy-costs'));
   assert.equal(saved.price, 0.9);
   assert.equal(saved.currency, 'PLN');
 });

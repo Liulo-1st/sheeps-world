@@ -4,8 +4,8 @@ import {loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 test('Kosze na Domu są opcjonalne, korzystają z harmonogramu i otwierają zakładkę', () => {
-  const {AuraDomu, storage} = loadCard();
-  const c = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const c = new SheepsWorld();
   c._hass = makeHass();
   c.config = {bins:{schedule:[{name:'Recycling <test>', color:'#48a260', dates:['2099-06-06']}]}};
   c.dayKey = () => '2099-06-05';
@@ -19,7 +19,7 @@ test('Kosze na Domu są opcjonalne, korzystają z harmonogramu i otwierają zak�
   assert.match(html, /data-card="bins".*data-group="bins"/);
   assert.match(html, /bin-dot.*--bin:#48a260/);
   assert.match(html, /Jutro.*Recycling &lt;test&gt;/);
-  assert.equal(JSON.parse(storage.get('aura-domu:cards')).on.bins,true);
+  assert.equal(JSON.parse(storage.get('sheeps-world:cards')).on.bins,true);
 
   c.navigate = page => assert.equal(page,'bins');
   c.openGroup('bins');
@@ -36,10 +36,10 @@ test('Kosze na Domu są opcjonalne, korzystają z harmonogramu i otwierają zak�
 });
 
 test('preferences saved by 0.17.10 preserve optional Bins and the order across instances', () => {
-  const {AuraDomu, storage} = loadCard();
+  const {SheepsWorld, storage} = loadCard();
   const cfg = {bins:{schedule:[{name:'Recycling', dates:['2099-06-06']}]}};
-  storage.set('aura-domu:cards', '{"order":["bins","energy","lights"],"on":{"bins":true,"lights":false}}');
-  const card = new AuraDomu();
+  storage.set('sheeps-world:cards', '{"order":["bins","energy","lights"],"on":{"bins":true,"lights":false}}');
+  const card = new SheepsWorld();
   card._hass = makeHass();
   card.setConfig(cfg);
   card.dayKey = () => '2099-06-05';

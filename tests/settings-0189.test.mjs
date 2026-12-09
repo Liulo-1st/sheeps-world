@@ -89,7 +89,7 @@ test('Ochrona: czujnik wykluczony z oceny nie psuje stanu, ale zostaje w pokoju'
   c.setPrefs(p => { p.entities['binary_sensor.okno_garaz'] = {nosec:true}; });
   c.invalidate();
   assert.ok(!c.securityRows(c.getModel().rows).some(r => r.id === 'binary_sensor.okno_garaz'));
-  assert.ok(c.row('binary_sensor.okno_garaz'), 'nadal widoczny w Aurze');
+  assert.ok(c.row('binary_sensor.okno_garaz'), 'nadal widoczny w Sheep’s World');
   assert.equal(c.prefs().entities['binary_sensor.okno_garaz'].nosec, true);
 });
 

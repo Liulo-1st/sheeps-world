@@ -31,8 +31,8 @@ function fakeHA(order) {
   return ha;
 }
 function device(ha, name) {
-  const {AuraDomu} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld} = loadCard();
+  const card = new SheepsWorld();
   Object.defineProperty(card, 'isConnected', {value:true});
   card.toast = () => {}; card.queue = () => {}; card.config = {};
   card._hass = {...makeHass({}), ...ha.connect(name)};

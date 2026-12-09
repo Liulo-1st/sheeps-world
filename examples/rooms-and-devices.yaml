@@ -1,4 +1,4 @@
-# Aura domu — pokoje i urządzenia (fragment karty custom:aura-domu)
+# Sheep’s World — pokoje i urządzenia (fragment karty custom:sheeps-world)
 # Każdy pokój ma sekcje: lights, climate, media, sensors, cameras, devices. Wszystkie są opcjonalne.
 
 rooms:

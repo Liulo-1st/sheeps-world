@@ -49,8 +49,8 @@ test('P2-04 termostat z current_temperature: null to brak odczytu, a jawne 0 to 
 });
 
 test('P2-08 pola auta w ustawieniach konta: tablica odrzucona; YAML ma pierwszeństwo także z `ev: false`', () => {
-  const {AuraDomu} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld} = loadCard();
+  const card = new SheepsWorld();
   card.toast = () => {}; card.queue = () => {};
   card._hass = {...makeHass({}), callWS:async () => null};
   // jedyna pozycja kopii jest błędna (tablica zamiast identyfikatora) — kopia odrzucona w całości

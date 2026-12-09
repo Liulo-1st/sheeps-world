@@ -1,4 +1,4 @@
-// Etap 5: ustawienia Aura w danych użytkownika HA (wszystkie urządzenia) + kopia w przeglądarce
+// Etap 5: ustawienia Sheep’s World w danych użytkownika HA (wszystkie urządzenia) + kopia w przeglądarce
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadCard} from './harness.mjs';
@@ -7,8 +7,8 @@ const plain = x => JSON.parse(JSON.stringify(x));
 const tick = ms => new Promise(r=>setTimeout(r, ms));
 
 function setup({fail = false, slow = 0} = {}) {
-  const {AuraDomu, storage} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const card = new SheepsWorld();
   Object.defineProperty(card, 'isConnected', {value:true});
   const subs = [], writes = [], toasts = [];
   const hass = makeHass({});
@@ -28,8 +28,8 @@ test('subskrypcja danych użytkownika i domu, klucz osobny dla pulpitu', async (
   const {card, subs} = setup();
   await tick(0);
   assert.deepEqual(plain(subs.map(s=>s.msg)), [
-    {type:'frontend/subscribe_user_data', key:'aura-domu.aura-domu'},
-    {type:'frontend/subscribe_system_data', key:'aura-domu.aura-domu'},
+    {type:'frontend/subscribe_user_data', key:'sheeps-world.sheeps-world'},
+    {type:'frontend/subscribe_system_data', key:'sheeps-world.sheeps-world'},
   ]);
   assert.equal(card.store.status, 'synced');
 });
@@ -48,7 +48,7 @@ test('seria zmian to jeden zapis do HA, od razu kopia w przeglądarce', async ()
   card.setPrefs(p=>{ p.entities['light.a'] = {hidden:true}; });
   card.setPrefs(p=>{ p.entities['light.b'] = {name:'B'}; });
   assert.equal(writes.length, 0);
-  assert.match(storage.get('aura-domu.aura-domu:u1:prefs'), /light\.b/);
+  assert.match(storage.get('sheeps-world.sheeps-world:u1:prefs'), /light\.b/);
   await tick(700);
   assert.equal(writes.length, 1);
   assert.equal(writes[0].type, 'frontend/set_user_data');
@@ -65,7 +65,7 @@ test('starsza wersja z HA nie nadpisuje zmiany, która czeka na zapis', async ()
 
 test('pierwsze połączenie: ustawienia z przeglądarki trafiają na konto HA', async () => {
   const a = setup();
-  a.storage.set('aura-domu.aura-domu:u1:prefs', JSON.stringify({v:1, entities:{'light.x':{hidden:true}}}));
+  a.storage.set('sheeps-world.sheeps-world:u1:prefs', JSON.stringify({v:1, entities:{'light.x':{hidden:true}}}));
   a.card.store = null;
   a.card.ensureStore();
   a.push('frontend/subscribe_user_data', null);
@@ -80,7 +80,7 @@ test('błąd zapisu: ustawienia zostają w przeglądarce, użytkownik dostaje ko
   await tick(700);
   assert.equal(card.store.status, 'local');
   assert.equal(toasts.length, 1);
-  assert.match(storage.get('aura-domu.aura-domu:u1:prefs'), /light\.a/);
+  assert.match(storage.get('sheeps-world.sheeps-world:u1:prefs'), /light\.a/);
 });
 
 test('wczytanie kopii: zła treść odrzucona, dobra zapisana z nieznanymi polami', async () => {

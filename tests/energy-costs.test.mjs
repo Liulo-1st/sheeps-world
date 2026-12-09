@@ -3,8 +3,8 @@ import test from 'node:test';
 import {loadCard} from './harness.mjs';
 
 function setup(config = {}, prefs = [], answers = {}, metadata = {}, sensors = {}) {
-  const {AuraDomu,storage} = loadCard();
-  const c = new AuraDomu();
+  const {SheepsWorld,storage} = loadCard();
+  const c = new SheepsWorld();
   const calls = [];
   c._hass = {language:'en',config:{currency:'EUR'}, states:{},callWS:async msg=>{
     calls.push(msg);
@@ -29,7 +29,7 @@ test('form saves a fixed tariff without YAML and values historical grid kWh, nev
     {'sensor.grid':'Wh','sensor.home':'kWh'});
   c.toast = ()=>{};
   c.saveEnergyCostConfig(new Map([['price','0.25'],['currency','eur'],['grid','sensor.grid'],['home','sensor.home']]));
-  assert.equal(JSON.parse(storage.get('aura-domu:energy-costs')).currency,'EUR');
+  assert.equal(JSON.parse(storage.get('sheeps-world:energy-costs')).currency,'EUR');
   const out = await evaluate();
   assert.equal(out.today.value,1);
   assert.equal(out.month.value,10);

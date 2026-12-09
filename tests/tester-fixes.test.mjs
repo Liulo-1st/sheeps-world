@@ -77,7 +77,7 @@ test('zamek: odblokowanie nadal wymaga drugiego stuknięcia, a zablokowanie dzia
 
 /* ---------- kolejność zakładek ---------- */
 test('kolejność zakładek: przesuwanie, `tab_order` z konfiguracji, wybór ekranu wygrywa, reset przywraca', () => {
-  const {AuraDomu, storage} = loadCard(), c = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard(), c = new SheepsWorld();
   for (const m of ['queue', 'render', 'toast', 'wake']) c[m] = () => {};
   c.config = {tab_order:['energy', 'xyz', 'rooms']}; c._hass = makeHass({});
   assert.deepEqual(plain(c.tabOrder()).slice(0, 3), ['energy', 'rooms', 'climate']);
@@ -87,12 +87,12 @@ test('kolejność zakładek: przesuwanie, `tab_order` z konfiguracji, wybór ekr
   c.moveTab('tab-up', 'rooms');
   assert.deepEqual(plain(c.tabOrder()).slice(0, 2), ['rooms', 'energy']);
   c.moveTab('tab-up', 'nieznana');
-  storage.set('aura-domu:taborder', '{"zepsute"');
+  storage.set('sheeps-world:taborder', '{"zepsute"');
   assert.deepEqual(plain(c.tabOrder()).slice(0, 3), ['energy', 'rooms', 'climate']);
-  storage.set('aura-domu:taborder', JSON.stringify(['bins']));
+  storage.set('sheeps-world:taborder', JSON.stringify(['bins']));
   assert.equal(c.tabOrder()[0], 'bins');
   c.resetScreen();
-  assert.equal(storage.has('aura-domu:taborder'), false);
+  assert.equal(storage.has('sheeps-world:taborder'), false);
   clearTimeout(c.lockArmTimer); clearTimeout(c.idleTimer);
 });
 
@@ -117,7 +117,7 @@ function energy(entities, sources, config = {}) {
 }
 const gridNoPower = {type:'grid', stat_energy_from:'s.in', stat_energy_to:'s.out', cost_adjustment_day:0};
 
-test('znane zużycie domu (Huawei EMMA) bez czujnika sieci: Aura liczy moc sieci', () => {
+test('znane zużycie domu (Huawei EMMA) bez czujnika sieci: Sheep’s World liczy moc sieci', () => {
   const c = energy([pw('sensor.emma', 641), pw('sensor.pv', 0), pw('sensor.luna', 644)], [gridNoPower, {type:'solar', stat_energy_from:'s.pv', stat_rate:'sensor.pv'}, {type:'battery', stat_energy_from:'s.bd', stat_energy_to:'s.bc', stat_rate:'sensor.luna'}], {energy_page:{home_power:'sensor.emma'}});
   const n = c.energyNow();
   assert.equal(n.home, 641);

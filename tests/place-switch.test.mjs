@@ -99,7 +99,7 @@ test('okno urządzenia i „Do sprawdzenia” pokazują, czego brakuje', () => {
   assert.match(html['.aura-dialog'], /Bez niego to urządzenie nie pojawi się/);
   c.editing = {type:'entity', id:'switch.czajnik'};
   c.renderEditor();
-  assert.match(html['.aura-dialog'], /Aura nie wie, czym jest to urządzenie/);
+  assert.match(html['.aura-dialog'], /Sheep’s World nie wie, czym jest to urządzenie/);
   assert.doesNotMatch(html['.aura-dialog'], /ed-room need/);
   c.editing = {type:'entity', id:'light.lampa'};
   c.renderEditor();

@@ -1,4 +1,4 @@
-# Aura domu — przykładowa konfiguracja pulpitu (tryb YAML pulpitu → wklej całość)
+# Sheep’s World — przykładowa konfiguracja pulpitu (tryb YAML pulpitu → wklej całość)
 # Encje są przykładowe: podmień je na swoje (Narzędzia deweloperskie → Stany).
 # Każda sekcja jest opcjonalna. Zakładka bez danych sama znika z menu.
 
@@ -9,8 +9,8 @@ views:
     path: dom
     type: panel
     cards:
-      - type: custom:aura-domu
-        title: Aura domu                     # nazwa w lewym górnym rogu
+      - type: custom:sheeps-world
+        title: Sheep’s World                     # nazwa w lewym górnym rogu
         weather_entity: weather.home
         climate_entity: climate.salon        # termostat na kafelku „Klimat” na stronie Dom
         power_entity: sensor.dom_moc         # chwilowy pobór mocy (W lub kW)
@@ -18,7 +18,7 @@ views:
         # price_cheap: 15                    # progi ceny (p/kWh, gr/kWh…) dla kolorów „tanio/średnio/drogo”
         # price_expensive: 25
         # scenes: [scene.wieczor, scene.film]
-        # hidden_tabs: [f1, bins]           # ukryte zakładki (można też w Ustawieniach na pulpicie)
+        # hidden_tabs: [bins]               # ukryte zakładki (można też w Ustawieniach na pulpicie)
 
         rooms:
           - id: salon
@@ -104,5 +104,3 @@ views:
         #   calendar: calendar.waste_collection_schedule
         #   types: {czarny: odpady zmieszane, zielony: recykling}
 
-        # f1:                       # zakładka F1 — sama znajduje encje integracji F1 Sensor
-        #   led: automation.flagi_f1_na_led   # opcjonalnie: automatyzacja pokazywana w trakcie wyścigu

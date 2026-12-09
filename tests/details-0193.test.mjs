@@ -1,4 +1,4 @@
-// 0.19.3: data z czujnika bez klasy timestamp czytelnie, ikona Aury dla urządzenia, rysunek kafelka Piłki na Domu
+// 0.19.3: data z czujnika bez klasy timestamp czytelnie, ikona Sheep’s World dla urządzenia, rysunek kafelka Piłki na Domu
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cardWith, loadCard} from './harness.mjs';
@@ -13,7 +13,7 @@ test('tekst z datą i godziną (bez klasy timestamp) pokazany jako czytelna data
   assert.match(txt, /15 paź.* · 14:36/);
 });
 
-test('ikona Aury wybrana w oknie urządzenia zmienia ikonę kafelka; „Automatycznie” wraca', () => {
+test('ikona Sheep’s World wybrana w oknie urządzenia zmienia ikonę kafelka; „Automatycznie” wraca', () => {
   const c = cardWith(makeHass({entities:[{id:'sensor.water_level', name:'Water level', state:'40', attrs:{unit_of_measurement:'%'}}]}), {});
   c.queue = () => {}; c.toast = () => {};
   const before = c.entityTile(c.row('sensor.water_level'));

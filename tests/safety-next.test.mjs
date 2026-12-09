@@ -1,4 +1,4 @@
-// Bezpieczeństwo: funkcje, których nie ma w 0.17.x (kategorie z Ustawień, przenoszenie, samochody, ukrywanie w Aurze)
+// Bezpieczeństwo: funkcje, których nie ma w 0.17.x (kategorie z Ustawień, przenoszenie, samochody, ukrywanie w Sheep’s World)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cardWith} from './harness.mjs';
@@ -101,7 +101,7 @@ test('okno urządzenia wyjaśnia, dlaczego wybór „Roleta” nie zadziałał',
     card.setHTML = (sel, value) => { html = value; };
     card.editing = {type:'entity', id:'cover.x'};
     card.renderEditor();
-    assert.equal(/Dla bezpieczeństwa Aura nadal chroni/.test(html), expected, JSON.stringify(attrs));
+    assert.equal(/Dla bezpieczeństwa Sheep’s World nadal chroni/.test(html), expected, JSON.stringify(attrs));
   }
 });
 
@@ -149,7 +149,7 @@ test('okno urządzenia wyjaśnia ochronę części samochodu', () => {
   assert.match(html, /To nie jest samochód/);
 });
 
-test('czujnik ukryty w Aurze nie wywołuje alarmu, a po pokazaniu tak', () => {
+test('czujnik ukryty w Sheep’s World nie wywołuje alarmu, a po pokazaniu tak', () => {
   for (const [prefs, mood] of [[{hidden:true}, false], [{}, true]]) {
     const hass = makeHass({areas:[{id:'g', name:'Dom'}], entities:[{id:'binary_sensor.dym', name:'Dym', state:'on', area:'g', attrs:{device_class:'smoke'}}]});
     const {card} = withPrefs(hass,{'binary_sensor.dym':prefs},{security_page:{windows:[]}});

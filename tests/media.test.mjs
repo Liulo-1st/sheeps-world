@@ -35,7 +35,7 @@ const entities = [
   {id:'light.k', name:'Kitchen light', state:'off', area:'kitchen'},
 ];
 function card({config = {}, own = {}, storage = {}} = {}) {
-  const k = loadCard(), c = new k.AuraDomu(), sent = [];
+  const k = loadCard(), c = new k.SheepsWorld(), sent = [];
   for (const [key, v] of Object.entries(storage)) k.storage.set(key, v);
   for (const m of ['queue', 'render', 'toast', 'stopSectionEnter', 'navigate']) c[m] = (...a) => { if (m === 'navigate') sent.push(['navigate', ...a]); };
   c.config = {language:'en', ...config};
@@ -61,7 +61,7 @@ test('ręczny wybór rodzaju i schowanie z okienka; „Automatycznie” przywrac
   const {c} = card(), dlg = {open:false, innerHTML:'', dataset:{}, showModal() { this.open = true; }, close() { this.open = false; }, querySelector:() => null};
   c.$ = sel => sel === '.pick-dialog' ? dlg : null;
   c.openPicker('media', 'media_player.beam');
-  assert.match(text(dlg.innerHTML), /Device type .*Automatic \(Soundbar\).*TV.*Speaker.*Hide in Aura domu/);
+  assert.match(text(dlg.innerHTML), /Device type .*Automatic \(Soundbar\).*TV.*Speaker.*Hide in Sheep’s World/);
   c.choosePicked('speaker');
   assert.equal(kinds(c)['media_player.beam'], 'speaker');
   assert.equal(c.mediaRows().find(m => m.row.id === 'media_player.beam').manual, true);
@@ -90,7 +90,7 @@ test('przypinanie: najwyżej 3, tylko widoczne odtwarzacze, domyślnie z `media_
   c.toggleMediaPin('media_player.fire_tv');
   assert.deepEqual(plain(c.mediaPins()), ['media_player.beam', 'media_player.kitchen_radio']);
   c.wake = () => {}; c.resetScreen();
-  assert.equal(storage.has('aura-domu:mediapins'), false);
+  assert.equal(storage.has('sheeps-world:mediapins'), false);
   clearTimeout(c.lockArmTimer); clearTimeout(c.idleTimer);
 });
 
@@ -118,7 +118,7 @@ test('okrągłe menu: przyciski zależne od urządzenia, zawsze „Multimedia”
 });
 
 test('przyciski na Domu: stan, ikona rodzaju i otwieranie menu przytrzymaniem', () => {
-  const {c} = card({storage:{'aura-domu:mediapins':JSON.stringify(['media_player.fire_tv', 'media_player.kitchen_radio'])}});
+  const {c} = card({storage:{'sheeps-world:mediapins':JSON.stringify(['media_player.fire_tv', 'media_player.kitchen_radio'])}});
   const html = c.mediaChips();
   assert.equal((html.match(/class="state-chip media-chip"/g) || []).length, 2);
   assert.match(html, /data-act="media-quick" data-ring="media" data-id="media_player.fire_tv" data-playing="true"/);

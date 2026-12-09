@@ -29,8 +29,8 @@ function fakeHA({setDelay = 0, order = 'before'} = {}) {
   return ha;
 }
 function device(ha) {
-  const {AuraDomu, storage} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const card = new SheepsWorld();
   Object.defineProperty(card, 'isConnected', {value:true});
   card.toast = () => {}; card.queue = () => {}; card.config = {};
   card._hass = {...makeHass({}), ...ha.connect()};
@@ -62,15 +62,15 @@ test('P1-01 zmiana w trakcie zapisu: obie zmiany oznaczone jako oczekujące w pr
   await tick(650);
   assert.equal(d.card.prefsSaving, true);
   d.card.setPrefs(p=>{ p.entities['light.b'] = {hidden:true}; });
-  const marked = JSON.parse(d.storage.get('aura-domu.aura-domu:u1:dirty')).map(([k])=>k.split('\u0000')[1]).sort();
+  const marked = JSON.parse(d.storage.get('sheeps-world.sheeps-world:u1:dirty')).map(([k])=>k.split('\u0000')[1]).sort();
   assert.deepEqual(marked, ['light.a','light.b']);
   await tick(1200);
   assert.deepEqual(ha.value.entities, {'light.a':{hidden:true}, 'light.b':{hidden:true}});
 });
 
 function importer() {
-  const {AuraDomu} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld} = loadCard();
+  const card = new SheepsWorld();
   const toasts = [];
   card.toast = m => toasts.push(m); card.queue = () => {};
   card._hass = {...makeHass({}), callWS:async () => null};

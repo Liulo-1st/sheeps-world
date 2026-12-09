@@ -28,8 +28,8 @@ function fakeHA({setDelay = 40, order = 'before'} = {}) {
   return ha;
 }
 function device(ha) {
-  const {AuraDomu} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld} = loadCard();
+  const card = new SheepsWorld();
   Object.defineProperty(card, 'isConnected', {value:true});
   card.toast = () => {}; card.queue = () => {}; card.config = {};
   card._hass = {...makeHass({}), ...ha.connect()};
@@ -92,10 +92,10 @@ for (const order of ['before', 'after']) {
 test('zmiany z poprzedniej wersji (klucz bez pola) nadal działają po przeładowaniu', async () => {
   const ha = fakeHA();
   ha.value = {v:1, entities:{'light.inna':{name:'Z telefonu'}}, rooms:{}, cameras:{}, energy:{}, _rev:3};
-  const {AuraDomu, storage} = loadCard();
-  storage.set('aura-domu.aura-domu:u1:prefs', JSON.stringify({v:1, entities:{'light.a':{hidden:true}}, rooms:{}, cameras:{}, energy:{}}));
-  storage.set('aura-domu.aura-domu:u1:dirty', JSON.stringify([['entities\u0000light.a', {hidden:true}]]));
-  const card = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  storage.set('sheeps-world.sheeps-world:u1:prefs', JSON.stringify({v:1, entities:{'light.a':{hidden:true}}, rooms:{}, cameras:{}, energy:{}}));
+  storage.set('sheeps-world.sheeps-world:u1:dirty', JSON.stringify([['entities\u0000light.a', {hidden:true}]]));
+  const card = new SheepsWorld();
   Object.defineProperty(card, 'isConnected', {value:true});
   card.toast = () => {}; card.queue = () => {}; card.config = {};
   card._hass = {...makeHass({}), ...ha.connect()};

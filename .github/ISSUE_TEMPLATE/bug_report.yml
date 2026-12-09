@@ -12,8 +12,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Wersja Aura domu
-      placeholder: "0.9.0 (widać w konsoli przeglądarki: AURA-DOMU v…)"
+      label: Wersja Sheep’s World
+      placeholder: "0.9.0 (widać w konsoli przeglądarki: SHEEP’S WORLD v…)"
     validations:
       required: true
   - type: input

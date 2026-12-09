@@ -158,7 +158,7 @@ const inverterSensors = [
 ];
 
 test('minimal card detects inverter power and SOC, using signed grid and battery power', () => {
-  const c = card(inverterSensors, null, {type:'custom:aura-domu'});
+  const c = card(inverterSensors, null, {type:'custom:sheeps-world'});
   assert.equal(c.tabAvailable('energy'), true);
   const n = c.energyNow();
   assert.deepEqual([n.grid,n.solar,n.battery,n.home,n.soc],[-300,2500,-700,1500,65]);

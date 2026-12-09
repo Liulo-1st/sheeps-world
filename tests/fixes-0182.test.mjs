@@ -52,8 +52,8 @@ test('Klimat: klimatyzator spoza list pokoi (np. Rotenso) pojawia się w zakład
 });
 
 test('Koszty: bez panelu Energia HA statystyki poboru, domu i kosztu są wykrywane; „Brak” wyłącza wykrytą', () => {
-  const {AuraDomu, storage} = loadCard();
-  const c = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const c = new SheepsWorld();
   const e = (id, unit, dc) => ({id, name:id, state:'10', attrs:{unit_of_measurement:unit, device_class:dc, state_class:'total_increasing'}});
   c._hass = makeHass({entities:[e('sensor.grid_import_energy','kWh','energy'), e('sensor.pv_energy','kWh','energy'), e('sensor.home_consumption_energy','kWh','energy'), e('sensor.energy_cost','PLN','monetary')]});
   c.config = {}; c.applyLang();
@@ -66,7 +66,7 @@ test('Koszty: bez panelu Energia HA statystyki poboru, domu i kosztu są wykrywa
   c.setCostStat('home', 'none');
   c.invalidate();
   assert.equal(c.energyCostConfig().home, null);
-  assert.equal(JSON.parse(storage.get('aura-domu:energy-costs')).home, '');
+  assert.equal(JSON.parse(storage.get('sheeps-world:energy-costs')).home, '');
 });
 
 test('Ustawienia: pokoje pogrupowane według pięter, ▲▼ przesuwa w obrębie piętra', () => {

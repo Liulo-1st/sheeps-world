@@ -1,5 +1,5 @@
-# Aura domu — zakładki Ogrzewanie, Energia, Ochrona, Kosze, F1 (fragment karty custom:aura-domu)
-# Bez tych sekcji Ochrona i Ogrzewanie budują się same z obszarów HA, a Kosze i F1 z integracji.
+# Sheep’s World — zakładki Ogrzewanie, Energia, Ochrona, Kosze (fragment karty custom:sheeps-world)
+# Bez tych sekcji Ochrona i Ogrzewanie budują się same z obszarów HA, a Kosze z integracji.
 
 heating_page:
   source: climate.salon            # główny termostat: hvac_action „heating” = kocioł grzeje
@@ -16,7 +16,7 @@ heating_page:
   rooms:
     - {name: Salon, climate: climate.salon, sub: Termostat, humidity: sensor.salon_wilgotnosc, floor_climate: climate.salon_podloga, floor: sensor.salon_podloga_temperatura}
     - {name: Sypialnia, climate: climate.sypialnia_glowica}
-    # valve: encja otwarcia zaworu w %, gdy głowica podaje je osobno (bez tego Aura szuka jej sama w urządzeniu głowicy)
+    # valve: encja otwarcia zaworu w %, gdy głowica podaje je osobno (bez tego Sheep’s World szuka jej sama w urządzeniu głowicy)
     - {name: Łazienka, climate: climate.lazienka_glowica, valve: number.lazienka_glowica_valve_position}
 
 energy_page:
@@ -70,8 +70,6 @@ bins:                                       # Waste Collection Schedule — wykr
     zielony: recykling
     brązowy: bio
 
-f1:                                         # F1 Sensor — encje wykrywane same
-  led: automation.flagi_f1_na_led           # opcjonalnie: automatyzacja pokazywana w trakcie wyścigu
 
 calendar:                                   # zakładka Kalendarz (bez tej sekcji: wszystkie calendar.*)
   days: 14
@@ -81,4 +79,4 @@ calendar:                                   # zakładka Kalendarz (bez tej sekcj
 
 people: [person.ania, person.tomek]         # domownicy (bez tego: wszystkie person.*; false = ukryj)
 
-hidden_tabs: []                             # np. [f1, bins] — albo przełączniki w Ustawieniach
+hidden_tabs: []                             # np. [bins, weather] — albo przełączniki w Ustawieniach

@@ -58,8 +58,8 @@ test('stan domu: słabe baterie i czujniki bez odczytu (bez telefonów)', () => 
 });
 
 function security(extra = {}) {
-  const {AuraDomu, storage} = loadCard();
-  const c = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const c = new SheepsWorld();
   c._hass = makeHass({entities:[{id:'person.a', state:'home'}, {id:'camera.front', state:'idle', attrs:{entity_picture:'/api/camera_proxy/camera.front?token=abc'}},
     pct('sensor.b1', 9), pct('sensor.b2', 90), pct('sensor.b3', 95)]});
   c.config = {security_page:{cameras:[{entity:'camera.front'}], batteries:['sensor.b1','sensor.b2','sensor.b3'], ...extra}};
@@ -100,7 +100,7 @@ test('kamery na żywo: strumień z HA tylko po włączeniu, ze stałym adresem',
   const {c, html, storage} = security();
   c.renderSecurity();
   assert.match(html['#security-cams'], /camera_proxy\/camera\.front\?token=abc&amp;t=\d+/);
-  storage.set('aura-domu:camlive', 'on');
+  storage.set('sheeps-world:camlive', 'on');
   c.renderSecurity();
   assert.match(html['#security-cams'], /camera_proxy_stream\/camera\.front\?token=abc"/);
 });
@@ -174,8 +174,8 @@ test('termostat (głowica, podłogówka): przyciski trybu, także włączenie wy
 });
 
 test('Ochrona: rysunek domu na górze pokazuje okna, drzwi i domowników; wielkość Duży / Mały / Ukryty', () => {
-  const {AuraDomu, storage} = loadCard();
-  const c = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const c = new SheepsWorld();
   c._hass = makeHass({entities:[{id:'person.a', state:'home'}, {id:'person.b', state:'not_home'}, {id:'lock.front', state:'unlocked'}, {id:'cover.gate', state:'closed', attrs:{device_class:'gate'}},
     {id:'binary_sensor.w1', state:'on', attrs:{device_class:'window'}}, {id:'binary_sensor.w2', state:'off', attrs:{device_class:'window'}}]});
   c.config = {security_page:{locks:['lock.front','cover.gate'], windows:['binary_sensor.w1','binary_sensor.w2']}};
@@ -191,9 +191,9 @@ test('Ochrona: rysunek domu na górze pokazuje okna, drzwi i domowników; wielko
   assert.equal((body.match(/class="sperson"/g) || []).length, 1);
   assert.match(body, /data-act="sec-jump" data-val="windows"/);
   assert.match(html['#security-rest'] + body, /<section class="block" data-sec="windows">/);
-  storage.set('aura-domu:sechero', 'small'); c.renderSecurity();
+  storage.set('sheeps-world:sechero', 'small'); c.renderSecurity();
   assert.match(html['#security-body'], /data-size="small"/);
-  storage.set('aura-domu:sechero', 'hidden'); c.renderSecurity();
+  storage.set('sheeps-world:sechero', 'hidden'); c.renderSecurity();
   assert.doesNotMatch(html['#security-body'], /sec-hero/);
   assert.match(html['#security-body'], /class="status-banner"/);
 });

@@ -29,15 +29,15 @@ test('Pobór domu: każde stuknięcie od razu zapisuje, kolejne dodają, a ponow
 });
 
 test('reset kosztów: zapis chwili startu bez kasowania cen i czujników; okres od resetu w zapytaniu do HA', async () => {
-  const {AuraDomu, storage} = loadCard();
-  const c = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const c = new SheepsWorld();
   c._hass = makeHass({entities:[{id:'sensor.grid_in', name:'g', state:'10', attrs:{device_class:'energy', unit_of_measurement:'kWh', state_class:'total_increasing'}}]});
   c.config = {}; c.applyLang(); c.queue = () => {}; c.toast = () => {};
   c.energyPrefs = {energy_sources:[], device_consumption:[]};
-  storage.set('aura-domu:energy-costs', JSON.stringify({price:0.3, currency:'EUR', grid:'sensor.grid_in'}));
+  storage.set('sheeps-world:energy-costs', JSON.stringify({price:0.3, currency:'EUR', grid:'sensor.grid_in'}));
   const before = Date.now();
   c.setCostSince(Date.now());
-  const saved = JSON.parse(storage.get('aura-domu:energy-costs'));
+  const saved = JSON.parse(storage.get('sheeps-world:energy-costs'));
   assert.equal(saved.price, 0.3);
   assert.equal(saved.grid, 'sensor.grid_in');
   assert.ok(saved.since >= before);
@@ -49,26 +49,26 @@ test('reset kosztów: zapis chwili startu bez kasowania cen i czujników; okres 
   const periods = msgs.filter(m => m.type === 'recorder/statistic_during_period');
   assert.ok(periods.length >= 2);
   for (const m of periods) assert.equal(m.fixed_period.start_time, new Date(saved.since).toISOString());
-  assert.ok(!msgs.some(m => /delete|clear|import|adjust/.test(m.type)), 'Aura nie zmienia statystyk HA');
+  assert.ok(!msgs.some(m => /delete|clear|import|adjust/.test(m.type)), 'Sheep’s World nie zmienia statystyk HA');
   c.setCostSince(null);
-  assert.equal(JSON.parse(storage.get('aura-domu:energy-costs')).since, undefined);
-  assert.equal(JSON.parse(storage.get('aura-domu:energy-costs')).price, 0.3);
+  assert.equal(JSON.parse(storage.get('sheeps-world:energy-costs')).since, undefined);
+  assert.equal(JSON.parse(storage.get('sheeps-world:energy-costs')).price, 0.3);
 });
 
 test('reset wymaga drugiego stuknięcia', () => {
-  const {AuraDomu, storage} = loadCard();
-  const c = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const c = new SheepsWorld();
   c._hass = makeHass({entities:[]}); c.config = {}; c.applyLang(); c.queue = () => {}; c.toast = () => {};
   const btn = {dataset:{act:'cost-reset'}, closest:() => btn};
   c.click({target:btn, composedPath:() => [btn], preventDefault(){}, stopPropagation(){}});
-  assert.equal(storage.get('aura-domu:energy-costs'), undefined);
+  assert.equal(storage.get('sheeps-world:energy-costs'), undefined);
   c.click({target:btn, composedPath:() => [btn], preventDefault(){}, stopPropagation(){}});
-  assert.ok(JSON.parse(storage.get('aura-domu:energy-costs')).since > 0);
+  assert.ok(JSON.parse(storage.get('sheeps-world:energy-costs')).since > 0);
 });
 
 test('po zerowaniu: koszt liczony od resetu, widoczna data startu, zapis formularza jej nie gubi', async () => {
-  const {AuraDomu, storage} = loadCard();
-  const c = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const c = new SheepsWorld();
   const calls = [];
   c._hass = {language:'en', config:{currency:'EUR'}, states:{}, callWS:async m => {
     calls.push(m);
@@ -95,7 +95,7 @@ test('po zerowaniu: koszt liczony od resetu, widoczna data startu, zapis formula
   assert.match(html['#energy-cost-settings'], /data-act="cost-reset-undo"/);
   assert.match(html['#energy-cost-results'], /cost-since/);
   c.saveEnergyCostConfig(new Map([['price','0.6'],['currency','eur'],['grid','sensor.grid']]));
-  const saved = JSON.parse(storage.get('aura-domu:energy-costs'));
+  const saved = JSON.parse(storage.get('sheeps-world:energy-costs'));
   assert.equal(saved.since, since);
   assert.equal(saved.price, 0.6);
 });

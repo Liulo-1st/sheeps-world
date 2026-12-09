@@ -14,12 +14,12 @@ test('profil HA: 12 h, 24 h i „jak w języku”', () => {
 });
 
 test('wybór na urządzeniu wygrywa z profilem HA', () => {
-  const {AuraDomu, storage} = loadCard();
-  const c = new AuraDomu(); const h = makeHass({language:'en'}); h.locale = {language:'en', time_format:'24'}; h.config.time_zone = 'UTC';
+  const {SheepsWorld, storage} = loadCard();
+  const c = new SheepsWorld(); const h = makeHass({language:'en'}); h.locale = {language:'en', time_format:'24'}; h.config.time_zone = 'UTC';
   c._hass = h; c.config = {}; c.applyLang();
-  storage.set('aura-domu:clock', '12');
+  storage.set('sheeps-world:clock', '12');
   assert.match(c.time(at), /PM/i);
-  storage.set('aura-domu:clock', 'auto');
+  storage.set('sheeps-world:clock', 'auto');
   assert.equal(c.time(at), '15:05');
 });
 

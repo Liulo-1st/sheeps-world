@@ -22,8 +22,8 @@ function fakeHA({setDelay = 0} = {}) {
   return ha;
 }
 function device(ha, {user = 'u1', storage} = {}) {
-  const {AuraDomu, storage: own} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld, storage: own} = loadCard();
+  const card = new SheepsWorld();
   Object.defineProperty(card, 'isConnected', {value:true});
   card.toast = () => {}; card.queue = () => {}; card.config = {};
   const hass = {...makeHass({}), ...ha.connect(user)};
@@ -59,15 +59,15 @@ test('błąd odczytu z HA: nic nie jest zapisywane (HA nie zostaje nadpisany lok
 });
 
 test('kopia w przeglądarce osobno dla konta HA', () => {
-  const {AuraDomu, storage} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld, storage} = loadCard();
+  const card = new SheepsWorld();
   card.toast = () => {}; card.queue = () => {};
   card._hass = {...makeHass({}), user:{id:'anna'}};
   card.setPrefs(p=>{ p.entities['light.a'] = {hidden:true}; });
   clearTimeout(card.prefsTimer);
   card._hass = {...makeHass({}), user:{id:'jan'}};
   assert.deepEqual(plain(card.prefs().entities), {});
-  assert.ok(storage.has('aura-domu.aura-domu:anna:prefs'));
+  assert.ok(storage.has('sheeps-world.sheeps-world:anna:prefs'));
 });
 
 test('niezapisana zmiana przeżywa przeładowanie strony i trafia do HA (HA ma już inne ustawienia)', async () => {
@@ -78,9 +78,9 @@ test('niezapisana zmiana przeżywa przeładowanie strony i trafia do HA (HA ma j
   first.card.setPrefs(p=>{ p.entities['light.a'] = {hidden:true}; });
   clearTimeout(first.card.prefsTimer); // strona zamknięta przed zapisem
   // ponowne otwarcie w tej samej przeglądarce: nowa karta z tą samą zawartością localStorage
-  const {AuraDomu, storage} = loadCard();
+  const {SheepsWorld, storage} = loadCard();
   for (const [k, v] of first.storage) storage.set(k, v);
-  const re = new AuraDomu();
+  const re = new SheepsWorld();
   Object.defineProperty(re, 'isConnected', {value:true});
   re.toast = () => {}; re.queue = () => {}; re.config = {};
   re._hass = {...makeHass({}), ...ha.connect()};
@@ -137,8 +137,8 @@ test('energia dziś: magazyn bez statystyki oddawania przy drugim z nią = „�
 });
 
 test('import: złe pola i encje odrzucone, nieznane proste pola zostają, za duży plik odrzucony', async () => {
-  const {AuraDomu} = loadCard();
-  const card = new AuraDomu();
+  const {SheepsWorld} = loadCard();
+  const card = new SheepsWorld();
   const toasts = [];
   card.toast = m => toasts.push(m); card.queue = () => {};
   card._hass = {...makeHass({}), callWS:async () => null};
