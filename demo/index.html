@@ -14,7 +14,7 @@ const q = new URLSearchParams(location.search);
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
 if ((forcedTheme || localStorage.getItem('sheeps-world:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || '../dist/sheeps-world.js?v=1.2.0');
+await import(q.get('src') || '../dist/sheeps-world.js?v=1.3.0');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
 const iso = t => new Date(t).toISOString();

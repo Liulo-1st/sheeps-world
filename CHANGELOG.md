@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- **Neue Karte „Kalender“ auf Zuhause** (Einstellungen → Karten auf der Startseite), aufgebaut wie die Kalenderkarte der Bubble Card: die nächsten 3 Tage, an denen Termine stehen, jeweils mit allen Terminen des Tages. Vergangene Termine von heute sind blass, laufende zeigen einen Fortschrittsbalken. Die Karte ist standardmäßig aus.
+- Neue Einstellung **Kalender auf Zuhause** (Einstellungen → Dom i domownicy): Welche Kalender die Karte zeigt. Ohne Auswahl dieselben wie im Kalender-Tab.
+- Der nächste Termin steht nicht mehr im oberen Bereich von Zuhause (Uhr und Kugel).
+
 ## 1.2.0
 
 - **Kalender: Monatsansicht** (Aufbau nach [HausPanel](https://github.com/alpacalabs-de/hauspanel), MIT): links der Monat mit farbigen Punkten je Termin, rechts die Termine des gewählten Tages. „Heute“, ‹ und › zum Blättern; ein Tag aus dem Nachbarmonat blättert dorthin. Mehrtägige Termine stehen an jedem ihrer Tage. Darunter wie bisher die nächsten Tage als Liste.

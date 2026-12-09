@@ -17,6 +17,7 @@ Sheep’s World ist eine eigene Version von [Aura domu](https://github.com/kryst
 | Auswahlmenüs als Schnellaktion | nein | ja (`input_select`, `select`) |
 | Einstellungen für alle Geräte | nein | ja, „Als Standard für alle Geräte speichern“ |
 | Kalender-Tab | Liste der nächsten Tage | zusätzlich Monatsansicht mit Tagesliste (Aufbau nach HausPanel) |
+| Kalender auf Zuhause | nächster Termin im oberen Bereich | eigene Karte „Kalender“: die nächsten 3 Tage mit Terminen, Kalender wählbar |
 
 Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert seine Einstellungen unter eigenen Schlüsseln (`sheeps-world:…` im Browser, `sheeps-world.<pulpit>` im HA-Benutzerkonto) und übernimmt nichts von Aura.
 
@@ -28,7 +29,7 @@ Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert se
 
 ### Manuell
 1. `dist/sheeps-world.js` nach `/config/www/sheeps-world.js` kopieren.
-2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.2.0`, Typ **JavaScript-Modul**.
+2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.3.0`, Typ **JavaScript-Modul**.
 
 ### Dashboard anlegen
 1. **Einstellungen → Dashboards → Dashboard hinzufügen → Neues Dashboard von Grund auf**, Namen vergeben.

@@ -1,8 +1,8 @@
-// Sheep’s World — karta Home Assistanta · v1.2.0
+// Sheep’s World — karta Home Assistanta · v1.3.0
 // https://github.com/Liulo-1st/sheeps-world · Basiert auf Aura domu von krystianokris (https://github.com/krystianokris/aura-domu) · Lizenz MIT
 // Instalacja: HACS (benutzerdefiniertes Repository, Kategorie Dashboard) albo ręcznie:
 //   1) skopiuj dist/sheeps-world.js do /config/www/sheeps-world.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.2.0 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.3.0 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:sheeps-world`
 // Pełny przykład konfiguracji: examples/sheeps-world.yaml i README.
 const AURA_CSS = `
@@ -702,6 +702,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .bin-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .cal-time{display:grid;justify-items:end;min-width:52px;flex:none}.cal-time b{font-size:15px;font-weight:500;letter-spacing:-.02em}.cal-time small{margin:0}.cal-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent)}.bin-row .when{font-size:12.5px;font-weight:550;color:var(--accent);white-space:nowrap}
 .bin-date{display:grid;place-items:center;width:46px;flex:none;line-height:1.05}
+.overview .tile.home-cal{grid-column:1 / -1;min-height:0}.hcal{display:grid;gap:12px;width:100%;margin-top:6px}.hcal-day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:start;padding:10px 12px;border-radius:18px;background:var(--low);box-shadow:var(--sunken-sm)}.hcal-date{display:grid;justify-items:center;gap:1px;padding:6px 0;border-radius:14px;text-transform:uppercase;line-height:1.1}.hcal-date b{font-size:22px;font-weight:600}.hcal-date small{font-size:10.5px;color:var(--muted);letter-spacing:.04em}.hcal-day.today .hcal-date{background:var(--accent);color:#fff}.hcal-day.today .hcal-date small{color:inherit;opacity:.85}.hcal-evs{display:grid;gap:8px;min-width:0}.hcal-rel{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}.hcal-ev{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;align-items:start}.hcal-dot{width:10px;height:10px;margin-top:4px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}.hcal-txt{display:grid;gap:2px;min-width:0}.hcal-txt b{font-weight:550;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hcal-txt small{font-size:12px;color:var(--muted)}.hcal-ev.past{opacity:.5}.hcal-bar{display:block;height:4px;margin-top:4px;border-radius:4px;background:color-mix(in srgb,var(--c) 18%,transparent);overflow:hidden}.hcal-bar i{display:block;height:100%;border-radius:inherit;background:var(--c)}@media(min-width:951px){.hcal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Monatsansicht im Kalender (Aufbau wie HausPanel): Monat links, Tag rechts; auf schmalen Bildschirmen untereinander */
 .cal-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:17px;align-items:start;margin:4px 0 26px}
 .cal-layout > .tile{justify-content:flex-start;min-height:0}
@@ -1235,6 +1236,8 @@ const EN = {
   'Następny miesiąc':'Next month',
   'Brak wydarzeń tego dnia.':'No events on this day.',
   'Najbliższe dni':'Coming days',
+  // Sheep’s World: Kalender auf Zuhause
+  'Kalendarze na Domu':'Calendars on Home','Jak w zakładce Kalendarz':'Same as the Calendar tab','Karta „Kalendarz” na Domu: 3 najbliższe dni z wydarzeniami.':'“Calendar” card on Home: the next 3 days with events.',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -1270,7 +1273,7 @@ const acValueLabels = {auto:'Auto',low:'Niski',medium:'Średni',high:'Wysoki','m
   swing_upper:'Ruch: góra',swing_upper_middle:'Ruch: wyżej',swing_middle:'Ruch: środek',swing_lower_middle:'Ruch: niżej',swing_lower:'Ruch: dół',
   left:'Lewo',left_center:'Lewo-środek',center:'Środek',right_center:'Prawo-środek',right:'Prawo',
   boost:'Turbo',eco:'Eco',comfort:'Komfort',away:'Poza domem',none:'Normalny',sleep:'Sen',home:'W domu',activity:'Aktywność'};
-const groups = {lights:{label:'Światła',glyph:'light'},covers:{label:'Rolety',glyph:'blinds'}, climate:{label:'Klimat',glyph:'thermo'}, energy:{label:'Energia',glyph:'bolt'}, security:{label:'Ochrona',glyph:'shield'}, bins:{label:'Kosze',glyph:'bin'}, };
+const groups = {lights:{label:'Światła',glyph:'light'},covers:{label:'Rolety',glyph:'blinds'}, climate:{label:'Klimat',glyph:'thermo'}, energy:{label:'Energia',glyph:'bolt'}, security:{label:'Ochrona',glyph:'shield'}, bins:{label:'Kosze',glyph:'bin'}, calendar:{label:'Kalendarz',glyph:'calendar'}, };
 const securityClasses = new Set(['door','window','opening','garage_door','lock','moisture','smoke','gas','carbon_monoxide','safety','tamper','motion','occupancy']);
 // słowa wykryć kamery (UniFi Protect, Reolink, Nest, Frigate, Dahua): takie encje nie są naciśnięciem dzwonka
 const DOORBELL_NOT = ['motion','person','people','human','vehicle','car','animal','pet','dog','cat','package','parcel','face','license','licence','plate','smart','sound','audio','noise','speaking','speech','baby','cry','crossline','intrusion','linger','loitering','fence','object','occupancy','presence','detection','detected','detect','glass','ruch','osoba','osoby','pojazd','samochod','zwierze','paczka','dzwiek'];
@@ -1324,7 +1327,7 @@ const PREF_CLEAN = {
     : id === 'ev' ? (v === false ? v : Array.isArray(v) && v.length <= 10 && v.every(x=>isObj(x) && ['soc','power','range','charging'].every(k=>x[k] == null || typeof x[k] === 'string' && ENTITY_REF.test(x[k])) && (x.name == null || typeof x.name === 'string' && x.name.length <= 60)) ? v : undefined)
     : prim(v) ? v : undefined,
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
-  ui:(id,v)=>['people','calendars','quick'].includes(id) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
+  ui:(id,v)=>['people','calendars','home_calendars','quick'].includes(id) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
     : id === 'home_rooms' ? (Array.isArray(v) && v.length <= 60 && v.every(x=>typeof x === 'string' && x.length <= 64) ? v : undefined)
     : ['bins_calendar','outdoor_temp'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
@@ -1809,7 +1812,7 @@ const DEVICE_ICONS = [...QUICK_ICONS,['sensor','Czujnik'],['water','Woda'],['doo
 const QUICK_GLYPH = {light:'light',switch:'power',input_boolean:'power',fan:'fan',button:'spark',input_button:'spark',script:'play',scene:'spark',input_select:'tune',select:'tune'};
 const SEC_LISTS = ['windows','motion','leaks','co','batteries','locks','cameras'];
 const SEC_SECTIONS = {guard:['shield','Tryb ochrony'],cameras:['shield','Kamery'],locks:['lock','Zamki i bramy'],windows:['door','Okna'],leaks:['water','Wycieki i czad'],motion:['sensor','Ruch i obecność'],people:['person','Domownicy'],batteries:['bolt','Baterie czujników']};
-const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],security:['shield','Ochrona'],covers:['blinds','Rolety'],bins:['bin','Kosze']};
+const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],security:['shield','Ochrona'],covers:['blinds','Rolety'],bins:['bin','Kosze'],calendar:['calendar','Kalendarz']};
 const deviceSkip = new Set(['type','name','switches','problems','camera','image','style']);
 const costNumber = value => (typeof value === 'number' || typeof value === 'string' && value.trim()) && Number.isFinite(Number(value)) ? Number(value) : null;
 const costCurrency = value => {
@@ -2018,7 +2021,7 @@ class SheepsWorld extends HTMLElement {
   }
   homeCards() {
     const known = Object.keys(HOME_CARDS), prefs = this.cardPrefs();
-    const base = Array.isArray(this.config?.overview) ? this.config.overview.filter(k=>known.includes(k)) : known.filter(k=>k !== 'bins');
+    const base = Array.isArray(this.config?.overview) ? this.config.overview.filter(k=>known.includes(k)) : known.filter(k=>!['bins','calendar'].includes(k));
     const order = [...new Set([...prefs.order.filter(k=>known.includes(k)),...base,...known])];
     return order.map(key=>({key,on:Object.prototype.hasOwnProperty.call(prefs.on,key) && typeof prefs.on[key] === 'boolean' ? prefs.on[key] : base.includes(key)}));
   }
@@ -2481,6 +2484,7 @@ class SheepsWorld extends HTMLElement {
       }
       if (id === 'people') return multi('Domownicy',ents(r=>r.domain === 'person').map(r=>[r.id,this.labelFor(r)]));
       if (id === 'calendars') return multi('Kalendarze',ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)]));
+      if (id === 'home_calendars') return multi('Kalendarze na Domu',ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)]));
       if (id === 'quick') return multi('Szybkie akcje',ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)).map(r=>[r.id,`${this.labelFor(r)} · ${this.displayText(r.roomName)}`]),12);
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
       if (id === 'bins_calendar') return {title:T('Kalendarz koszy'),value:U.bins_calendar || '',options:[['',T('Automatycznie')],...ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)])]};
@@ -3673,13 +3677,11 @@ class SheepsWorld extends HTMLElement {
     if (houseT.mode === 'thermostat') { if (temperature != null) chips.push(['thermo',`${format(temperature,unit)}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]); }
     else if (houseT.value != null) chips.push(['thermo',`${format(houseT.value,unit)} · ${houseT.mode === 'room' ? houseT.room.name : T('średnia')}${mainHeats ? ` · ${T('grzeje')}` : roomsCall ? ` · ${T('pokoje proszą o ciepło')}` : ''}`]);
     if (power) chips.push(['bolt',power]);
-    const calNext = this.tabVisible('calendar') ? (this.calEventsSorted() || []).find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
     const people = this.peopleRows();
     if (people.length) chips.push(['person',T('W domu {n}/{m}',{n:people.filter(r=>r.state === 'home').length,m:people.length})]);
     const cs = this.coverSummary();
     const overviewKeys = this.homeCards().filter(c=>c.on).map(c=>c.key);
     if (cs && !overviewKeys.includes('covers')) chips.push(['blinds',cs.text]);
-    if (calNext) chips.push(['calendar',`${calNext.t <= Date.now() ? T('Teraz') : this.time(calNext.t)} · ${calNext.summary || ''}`]);
     const binsVisible = this.tabVisible('bins');
     const binNext = binsVisible ? this.binCollections()[0] : null;
     if (binNext && binNext.n <= 1) chips.push(['bin',`${T(binNext.n === 0 ? 'Kosze dziś' : 'Kosze jutro')}: ${andList(binNext.bins.map(b=>b.adj))}`]);
@@ -3738,9 +3740,11 @@ class SheepsWorld extends HTMLElement {
       security:this.card('security',urgent.length > 0 || open.length > 0 || missing.length > 0 || openingsMissing > 0 || entrancesMissing || unlocked.length > 0,securityBody,drawing('shield'),true),
       covers:cs ? this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true) : '',
       bins:binsVisible && overviewKeys.includes('bins') ? this.binHomeCard(binNext) : '',
+      calendar:overviewKeys.includes('calendar') ? this.calHomeCard() : '',
     };
     const list = overviewKeys.map(k=>cards[k]).filter(Boolean);
-    this.overviewCount = list.length;
+    this.overviewCount = list.length - (cards.calendar ? 1 : 0);
+    this.overviewAny = list.length > 0;
     return list.join('');
   }
 
@@ -4008,7 +4012,7 @@ class SheepsWorld extends HTMLElement {
     if (page === 'home') {
       this.setHTML('.overview',this.overview(rows,named));
       this.$('.overview').dataset.n = String(this.overviewCount || 4);
-      this.$('.overview').parentElement.hidden = !this.overviewCount;
+      this.$('.overview').parentElement.hidden = !this.overviewAny;
       const presets = this.presets(rows);
       this.$('#presets').hidden = !presets;
       this.setHTML('#presets',presets);
@@ -5792,7 +5796,7 @@ class SheepsWorld extends HTMLElement {
   }
   // Kalenderfarben aus der Entitätsregistrierung (options.calendar.color); braucht keine Administratorrechte
   async loadCalColors() {
-    const ids = this.calIds().map(x=>x.entity), key = ids.join(',');
+    const ids = this.calAllIds(), key = ids.join(',');
     if (!ids.length || !this._hass?.callWS || this.calColorsFor === key) return;
     this.calColorsFor = key;
     try {
@@ -5825,14 +5829,9 @@ class SheepsWorld extends HTMLElement {
     this.queue();
   }
   // Termine je Tag (YYYY-MM-DD in der Zeitzone von HA); mehrtägige Termine stehen an jedem ihrer Tage
-  calByDay() {
-    void this.loadCalMonth();
-    const key = `${this.calIds().map(x=>x.entity).join(',')}|${this.calMonthKey()}`;
-    if (this.calMonthFor !== key) return null;
-    const hideWords = String(this.uiPrefs().cal_hide || ''), memo = `${key}|${this.calMonthAt}|${hideWords}`;
-    if (this.calDayMap?.memo === memo) return this.calDayMap.map;
-    const hide = hideWords.split(',').map(w=>fold(w)).filter(w=>w.length >= 2), map = new Map();
-    for (const ev of this.calMonthEvents || []) {
+  calSpread(events,hideWords = '') {
+    const hide = String(hideWords || '').split(',').map(w=>fold(w)).filter(w=>w.length >= 2), map = new Map();
+    for (const ev of events || []) {
       if (hide.some(w=>fold(ev.summary || '').includes(w))) continue;
       const allDay = Boolean(ev.start?.date && !ev.start?.dateTime);
       let k, ke, t = null, te = null;
@@ -5852,6 +5851,15 @@ class SheepsWorld extends HTMLElement {
       }
     }
     for (const list of map.values()) list.sort((a,b)=>(b.allDay - a.allDay) || (a.t ?? 0) - (b.t ?? 0) || String(a.summary || '').localeCompare(String(b.summary || '')));
+    return map;
+  }
+  calByDay() {
+    void this.loadCalMonth();
+    const key = `${this.calIds().map(x=>x.entity).join(',')}|${this.calMonthKey()}`;
+    if (this.calMonthFor !== key) return null;
+    const hideWords = String(this.uiPrefs().cal_hide || ''), memo = `${key}|${this.calMonthAt}|${hideWords}`;
+    if (this.calDayMap?.memo === memo) return this.calDayMap.map;
+    const map = this.calSpread(this.calMonthEvents,hideWords);
     this.calDayMap = {memo,map};
     return map;
   }
@@ -5894,6 +5902,61 @@ class SheepsWorld extends HTMLElement {
       this.calMonth = next; this.calSel = today.slice(0,7) === next ? today : `${next}-01`;
     }
     this.queue();
+  }
+
+  /* ---------- Karte „Kalender“ auf Zuhause: die nächsten 3 Tage mit Terminen, jeweils vollständig (Aufbau wie die Kalenderkarte der Bubble Card) ---------- */
+  // Auswahl aus den Einstellungen, sonst dieselben Kalender wie im Kalender-Tab
+  homeCalIds() {
+    const S = this._hass?.states || {}, own = strList(this.uiPrefs().home_calendars).filter(id=>S[id]);
+    return own.length ? own : this.calIds().map(x=>x.entity);
+  }
+  calAllIds() { return [...new Set([...this.calIds().map(x=>x.entity),...this.homeCalIds()])]; }
+  async loadHomeCal() {
+    const ids = this.homeCalIds(), key = ids.join(',');
+    if (!ids.length || !this._hass?.callApi || this.homeCalBusy === key || (this.homeCalFor === key && Date.now() - this.homeCalAt < 10 * 60e3)) return;
+    this.homeCalBusy = key;
+    void this.loadCalColors();
+    // ab gestern (Zeitzone von HA) bis 60 Tage voraus, damit sich auch bei seltenen Terminen 3 Tage finden
+    const a = new Date(Date.now() - 864e5), b = new Date(Date.now() + 61 * 864e5), all = this.calAllIds();
+    const cfg = new Map(this.calIds().map(x=>[x.entity,x]));
+    let failed = 0;
+    const res = await Promise.all(ids.map(id=>Promise.resolve(this._hass.callApi('GET',`calendars/${id}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
+      .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:cfg.get(id) || {entity:id},ci:all.indexOf(id)}))).catch(()=>{ failed++; return []; })));
+    if (this.homeCalBusy !== key) return;
+    this.homeCalEvents = res.flat(); this.homeCalFailed = failed; this.homeCalFor = key; this.homeCalAt = Date.now(); this.homeCalBusy = null;
+    this.queue();
+  }
+  // die nächsten 3 Tage mit Terminen; heute zählt, solange noch ein Termin läuft oder kommt, und zeigt dann auch die vergangenen
+  homeCalDays() {
+    void this.loadHomeCal();
+    if (this.homeCalFor !== this.homeCalIds().join(',')) return null;
+    const hideWords = String(this.uiPrefs().cal_hide || ''), memo = `${this.homeCalFor}|${this.homeCalAt}|${hideWords}`;
+    if (this.homeCalMap?.memo !== memo) this.homeCalMap = {memo,map:this.calSpread(this.homeCalEvents,hideWords)};
+    const map = this.homeCalMap.map, today = this.dayKey(Date.now()), now = Date.now();
+    return [...map.keys()].filter(k=>k > today || k === today && map.get(k).some(ev=>ev.allDay || (ev.te ?? ev.t) > now)).sort().slice(0,3).map(k=>[k,map.get(k)]);
+  }
+  calHomeRow(ev,hidden,day) {
+    const now = Date.now(), whole = ev.allDay || ev.k < day && ev.ke > day;
+    const start = ev.k < day ? '…' : this.time(ev.t), end = ev.ke > day ? '…' : this.time(ev.te ?? ev.t);
+    const time = whole ? T('cały dzień') : `${start} – ${end}`;
+    const live = !ev.allDay && ev.t <= now && (ev.te ?? ev.t) > now, past = !ev.allDay && (ev.te ?? ev.t) <= now;
+    const pct = live && ev.te > ev.t ? Math.round((now - ev.t) / (ev.te - ev.t) * 100) : 0;
+    const c = hidden ? 'var(--muted)' : this.calColor(ev.cal,ev.ci);
+    return `<div class="hcal-ev${live ? ' live' : ''}${past ? ' past' : ''}" style="--c:${c}"><i class="hcal-dot"></i><div class="hcal-txt"><b>${escapeHTML(ev.summary || '—')}</b><small>${escapeHTML(time)}${live ? ` · ${escapeHTML(T('teraz'))}` : ''}</small>${live ? `<span class="hcal-bar"><i style="width:${pct}%"></i></span>` : ''}</div></div>`;
+  }
+  calHomeCard() {
+    const ids = this.homeCalIds();
+    if (!ids.length) return '';
+    const days = this.homeCalDays(), hidden = this.hideCalendarDetails(), today = this.dayKey(Date.now());
+    let body;
+    if (!days) body = `<small>${escapeHTML(T('Wczytuję kalendarz.'))}</small>`;
+    else if (!days.length) body = `<small>${escapeHTML(T(this.homeCalFailed && this.homeCalFailed === ids.length ? 'Brak odczytu kalendarza z Home Assistant.' : 'Brak wydarzeń w najbliższych {d} dniach.',{d:60}))}</small>`;
+    else body = `<div class="hcal">${days.map(([k,evs])=>{
+      const n = this.dayDiff(k), rel = n === 0 ? T('Dziś') : n === 1 ? T('Jutro') : '';
+      return `<div class="hcal-day${k === today ? ' today' : ''}"><div class="hcal-date"><small>${escapeHTML(this.binDate(k,{weekday:'short'}).replace('.',''))}</small><b>${Number(k.slice(8))}</b><small>${escapeHTML(this.binDate(k,{month:'short'}).replace('.',''))}</small></div>
+        <div class="hcal-evs">${rel ? `<span class="hcal-rel">${escapeHTML(rel)}</span>` : ''}${evs.map(ev=>this.calHomeRow(ev,hidden,k)).join('')}</div></div>`;
+    }).join('')}</div>`;
+    return this.card('calendar',Boolean(days?.[0] && days[0][0] === today),body,'',this.tabVisible('calendar')).replace('class="tile card','class="tile card home-cal');
   }
 
   renderCalendar() {
@@ -6321,10 +6384,10 @@ class SheepsWorld extends HTMLElement {
         <button class="toggle" data-act="tab-toggle" data-tab="${key}" aria-pressed="${on}" aria-label="${T(on ? 'Ukryj zakładkę {n}' : 'Pokaż zakładkę {n}',{n:escapeHTML(T(name))})}" ${!avail ? 'disabled' : ''}>${icon('power')}</button></div>`;
     }).join('');
     const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T('Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Dla wszystkich urządzeń ustawisz to w konfiguracji karty (<code>hidden_tabs</code>). Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div></div></article>`;
-    const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
+    const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins'), noCal = !this.homeCalIds().length;
     const homeRows = homeList.map(({key,on},i)=>{
       const [glyph,label] = HOME_CARDS[key], name = escapeHTML(T(label));
-      const empty = (key === 'covers' && noCovers) || (key === 'bins' && noBins);
+      const empty = (key === 'covers' && noCovers) || (key === 'bins' && noBins) || (key === 'calendar' && noCal);
       const note = empty ? T('Brak danych, karta się nie pokaże') : key === 'bins' && this.hiddenTabs().includes('bins') ? T('Pokaż zakładkę {n}',{n:T('Kosze')}) : '';
       const btn = (act,text,sign,off) => `<button class="round" data-act="${act}" data-val="${key}" aria-label="${escapeHTML(T(text,{n:T(label)}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
       return `<div class="f1-row${on ? '' : ' done'}">${icon(glyph)}<div><b>${name}</b>${note ? `<small>${escapeHTML(note)}</small>` : ''}</div>
@@ -6350,6 +6413,7 @@ class SheepsWorld extends HTMLElement {
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
       ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[false,'Ukryty'],[true,'Widoczny']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
+      ${line('Kalendarze na Domu',`${names(strList(U.home_calendars),entLabel,'Jak w zakładce Kalendarz')} · ${T('Karta „Kalendarz” na Domu: 3 najbliższe dni z wydarzeniami.')}`,pickBtn('home_calendars',T('Wybierz kalendarze')))}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Sheep’s World.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
       ${line('Kalendarz koszy','',pickBtn('bins_calendar',single('bins_calendar')))}
       ${line('Temperatura na zewnątrz','',pickBtn('outdoor_temp',single('outdoor_temp')))}</div></article>`;
@@ -7009,7 +7073,7 @@ class SheepsWorld extends HTMLElement {
     await this.call(`${id}:${cmd}`,'lock',cmd,{entity_id:id},'Zamek nie przyjął polecenia.');
   }
 
-  openGroup(group) { this.navigate({lights:'rooms',climate:'climate',energy:'energy',security:'security',covers:'covers',bins:'bins'}[group] || 'home'); }
+  openGroup(group) { this.navigate({lights:'rooms',climate:'climate',energy:'energy',security:'security',covers:'covers',bins:'bins',calendar:'calendar'}[group] || 'home'); }
 
   details(id) {
     if (this.config?.demo) {
@@ -7160,7 +7224,7 @@ class SheepsWorld extends HTMLElement {
   }
 }
 
-console.info('%c SHEEP’S WORLD %c v1.2.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c SHEEP’S WORLD %c v1.3.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('sheeps-world')) {
   customElements.define('sheeps-world',SheepsWorld);
   window.customCards = window.customCards || [];
