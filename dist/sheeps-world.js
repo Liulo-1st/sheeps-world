@@ -1,5 +1,5 @@
 // Sheep’s World — karta Home Assistanta · v1.0.0
-// Basiert auf Aura domu von krystianokris (https://github.com/krystianokris/aura-domu) · Lizenz MIT
+// https://github.com/Liulo-1st/sheeps-world · Basiert auf Aura domu von krystianokris (https://github.com/krystianokris/aura-domu) · Lizenz MIT
 // Instalacja: HACS (benutzerdefiniertes Repository, Kategorie Dashboard) albo ręcznie:
 //   1) skopiuj dist/sheeps-world.js do /config/www/sheeps-world.js
 //   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.0.0 (Moduł JavaScript)

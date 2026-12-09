@@ -21,7 +21,7 @@ Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert se
 ## Installation
 
 ### Über Marketplace / HACS (benutzerdefiniertes Repository)
-1. HACS → ⋮ → **Benutzerdefinierte Repositories** → die Adresse dieses Repositorys eintragen, Kategorie **Dashboard**.
+1. HACS → ⋮ → **Benutzerdefinierte Repositories** → `https://github.com/Liulo-1st/sheeps-world` eintragen, Kategorie **Dashboard**.
 2. **Sheep’s World** installieren und den Browser neu laden.
 
 ### Manuell
