@@ -1,0 +1,88 @@
+# Sheep’s World
+
+Vollbild-Dashboard-Karte für Home Assistant: Zuhause, Räume, Raumklima, Heizung, Rollläden, Medien, Wetter, Kalender, Energie, Sicherheit, Personen und Müllabfuhr. Alles steckt in einer Karte, die sich selbst aus den Bereichen, Geräten und Entitäten in Home Assistant aufbaut.
+
+Sheep’s World ist eine eigene Version von [Aura domu](https://github.com/krystianokris/aura-domu) von krystianokris (MIT-Lizenz). Optik, Aufteilung und Animationen stammen aus dem Original. Siehe [Herkunft und Lizenz](#herkunft-und-lizenz).
+
+![Startseite](docs/screenshots/home.webp)
+
+## Unterschiede zum Original
+
+| | Aura domu 0.19.3 | Sheep’s World 1.0.0 |
+|---|---|---|
+| Kartentyp | `custom:aura-domu` | `custom:sheeps-world` |
+| Datei | `aura-domu.js` | `sheeps-world.js` |
+| Sport (Formel 1, Fußball) | ja | entfernt |
+| Sprachen | 11 | Polnisch (Original), Deutsch, Englisch |
+| Auswahlmenüs als Schnellaktion | nein | ja (`input_select`, `select`) |
+
+Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert seine Einstellungen unter eigenen Schlüsseln (`sheeps-world:…` im Browser, `sheeps-world.<pulpit>` im HA-Benutzerkonto) und übernimmt nichts von Aura.
+
+## Installation
+
+### Über Marketplace / HACS (benutzerdefiniertes Repository)
+1. HACS → ⋮ → **Benutzerdefinierte Repositories** → die Adresse dieses Repositorys eintragen, Kategorie **Dashboard**.
+2. **Sheep’s World** installieren und den Browser neu laden.
+
+### Manuell
+1. `dist/sheeps-world.js` nach `/config/www/sheeps-world.js` kopieren.
+2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.0.0`, Typ **JavaScript-Modul**.
+
+### Dashboard anlegen
+Neues Dashboard, Ansicht vom Typ **Panel** (eine Karte), dann:
+
+```yaml
+type: custom:sheeps-world
+```
+
+Ohne weitere Angaben baut sich die Karte aus den Bereichen und Etagen von Home Assistant auf. Ein vollständiges Beispiel steht in [`examples/sheeps-world.yaml`](examples/sheeps-world.yaml).
+
+## Schnellaktionen auf der Startseite
+
+Unter der Begrüßung stehen bis zu 12 Schnellaktionen. Erlaubt sind Szenen, Skripte, Lichter, Schalter, `input_boolean`, Lüfter, Buttons und **Auswahlmenüs** (`input_select` und `select`).
+
+Ein Auswahlmenü zeigt seinen Namen und die aktuelle Option. Ein Tipp öffnet die Liste aller Optionen, ein Tipp auf eine Option stellt sie ein (`select_option`).
+
+Festlegen lassen sich die Schnellaktionen in **Einstellungen → Schnellaktionen** auf dem Dashboard selbst, oder in YAML:
+
+```yaml
+type: custom:sheeps-world
+scenes:
+  - scene.licht_essen
+  - entity: input_select.musik_modus
+    name: Musik
+  - entity: input_select.radio_quelle
+    name: Sender
+    icon: radio
+```
+
+## Konfiguration
+
+Die Optionen sind dieselben wie im Original, ohne `f1` und `football`. Die vollständige Liste steht in [docs/AURA-DOMU-README.md](docs/AURA-DOMU-README.md#all-options); `aura-domu` wird dort einfach als `sheeps-world` gelesen.
+
+Die wichtigsten Optionen:
+
+| Option | Bedeutung |
+|---|---|
+| `title` | Name oben links (Standard „Sheep’s World“). |
+| `scenes` | Schnellaktionen, siehe oben. |
+| `rooms` | Eigene Raumliste; ohne sie kommen die Räume aus den HA-Bereichen. |
+| `hidden_tabs` | Versteckte Tabs: `rooms`, `climate`, `heating`, `covers`, `media`, `weather`, `calendar`, `energy`, `security`, `persons`, `bins`. |
+| `tab_order` | Reihenfolge der Tabs. |
+| `language` | `de`, `en` oder `pl`. Standard: Sprache des HA-Profils. |
+
+## Entwicklung
+
+```bash
+node scripts/build.mjs                 # src/sheeps-world.js + i18n/de.json → dist/sheeps-world.js
+node --test "tests/**/*.test.mjs"      # Logiktests
+node scripts/i18n.mjs check de         # fehlende deutsche Texte finden
+```
+
+Die Quelltexte im Code sind polnisch (wie im Original). Die englischen Texte stehen in `src/sheeps-world.js` (`const EN`), die deutschen in `i18n/de.json`. Neue Texte brauchen einen Eintrag in beiden.
+
+Die Demo (`demo/index.html`) läuft ohne Home Assistant mit Beispieldaten.
+
+## Herkunft und Lizenz
+
+Sheep’s World basiert auf **Aura domu** v0.19.3 von **krystianokris**, <https://github.com/krystianokris/aura-domu>, veröffentlicht unter der MIT-Lizenz. Der Lizenztext mit dem ursprünglichen Copyright-Vermerk steht unverändert in [LICENSE](LICENSE). Die Versionsgeschichte des Originals ist in [docs/AURA-DOMU-CHANGELOG.md](docs/AURA-DOMU-CHANGELOG.md) erhalten.

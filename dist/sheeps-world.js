@@ -191,6 +191,8 @@ button svg{flex:none}
 .preset{display:inline-flex;align-items:center;gap:9px;padding:11px 17px 11px 13px;border-radius:17px;font-weight:500;color:var(--ink);transition:box-shadow .25s,background .25s,color .25s}
 .preset svg{width:18px;height:18px;color:var(--muted);transition:color .25s}
 .preset[aria-pressed=true] svg{color:var(--accent)}
+.preset-select{padding-top:7px;padding-bottom:7px;text-align:left}.preset-select span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.preset-select small{font-size:11px;font-weight:400;color:var(--muted)}.preset-select svg{color:var(--accent)}.preset-select:disabled{opacity:.55}
 
 /* ---------- kafle ---------- */
 .section{margin-top:26px}
@@ -1743,12 +1745,14 @@ const ENERGY_KEYS = {grid_power:{label:'Sieć – moc',glyph:'pylon',max:10},sol
 const METER_PERIOD = {daily:'dziś',weekly:'w tym tygodniu',monthly:'w tym miesiącu',bimonthly:'w tym okresie',quarterly:'w tym kwartale',yearly:'w tym roku'};
 // sekcje zakładki Ochrona: kolejność i ukrycie zapamiętuje urządzenie (jak karty na Domu)
 // szybkie akcje na Domu: sceny i skrypty uruchamiane, światła i przełączniki przełączane, przyciski naciskane
-const QUICK_DOMAINS = ['scene','script','light','switch','input_boolean','fan','button','input_button'];
+const QUICK_DOMAINS = ['scene','script','light','switch','input_boolean','fan','button','input_button','input_select','select'];
+// Auswahlmenüs als Schnellaktion: Tippen öffnet die Optionsliste, der Knopf zeigt die aktuelle Option
+const QUICK_SELECT = ['input_select','select'];
 // ikony do wyboru dla szybkich akcji (nazwa ikony, podpis w okienku wyboru)
 const QUICK_ICONS = [['spark','Scena'],['light','Światło'],['sofa','Relaks'],['film','Film'],['moon','Noc'],['sun','Dzień'],['bed','Sen'],['out','Wyjście'],['home','Dom'],['power','Zasilanie'],['fan','Wentylator'],['blinds','Rolety'],['thermo','Ciepło'],['tree','Ogród'],['bell','Dzwonek'],['play','Start']];
 // ikony do wyboru w oknie urządzenia (zamiast ikony z rodzaju urządzenia); ikony z HA (mdi) nie są używane – Sheep’s World ma jeden styl
 const DEVICE_ICONS = [...QUICK_ICONS,['sensor','Czujnik'],['water','Woda'],['door','Drzwi'],['lock','Zamek'],['plug','Gniazdko'],['bolt','Energia'],['tv','Telewizor'],['speaker','Głośnik'],['car','Samochód'],['battery','Bateria'],['wind','Wiatr'],['fire','Ogień'],['kitchen','Gotowanie'],['bath','Kąpiel'],['wash','Pranie'],['clock','Zegar'],['calendar','Kalendarz'],['shield','Ochrona'],['person','Osoba'],['rain','Deszcz']];
-const QUICK_GLYPH = {light:'light',switch:'power',input_boolean:'power',fan:'fan',button:'spark',input_button:'spark',script:'play',scene:'spark'};
+const QUICK_GLYPH = {light:'light',switch:'power',input_boolean:'power',fan:'fan',button:'spark',input_button:'spark',script:'play',scene:'spark',input_select:'tune',select:'tune'};
 const SEC_LISTS = ['windows','motion','leaks','co','batteries','locks','cameras'];
 const SEC_SECTIONS = {guard:['shield','Tryb ochrony'],cameras:['shield','Kamery'],locks:['lock','Zamki i bramy'],windows:['door','Okna'],leaks:['water','Wycieki i czad'],motion:['sensor','Ruch i obecność'],people:['person','Domownicy'],batteries:['bolt','Baterie czujników']};
 const HOME_CARDS = {lights:['light','Światła'],climate:['thermo','Klimat'],energy:['bolt','Energia'],security:['shield','Ochrona'],covers:['blinds','Rolety'],bins:['bin','Kosze']};
@@ -2398,6 +2402,11 @@ class SheepsWorld extends HTMLElement {
       return {title:T('Rodzaj urządzenia'),value:isObj(own) && own.hidden === true ? 'hide' : m.manual ? m.type : '',
         options:[['',`${T('Automatycznie')} (${T(MEDIA_LABEL[m.auto])})`],...MEDIA_KINDS.map(k=>[k,T(MEDIA_LABEL[k])]),['hide',T('Schowaj w Sheep’s World')]]};
     }
+    if (kind === 'select') {
+      const row = this.row(id);
+      if (!row || !QUICK_SELECT.includes(row.domain) || !Array.isArray(row.attrs.options)) return null;
+      return {title:this.labelFor(row),value:row.state,options:row.attrs.options.map(o=>[String(o),String(this.displayText(String(o)))])};
+    }
     if (kind === 'devicon') {
       const own = this.prefs().entities[id]?.icon;
       return {title:T('Ikona'),value:typeof own === 'string' ? own : '',options:[['',T('Automatycznie')],...DEVICE_ICONS.map(([g,l])=>[g,T(l)])]};
@@ -2468,7 +2477,7 @@ class SheepsWorld extends HTMLElement {
     const p = this.pickOptions(kind,id), dlg = this.$('.pick-dialog');
     if (!p || !dlg || dlg.open) return;
     this.picking = {kind,id,selected:p.multi ? new Set(p.selected) : null};
-    if (dlg.dataset) dlg.dataset.back = kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : '.ed-room';
+    if (dlg.dataset) dlg.dataset.back = kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : kind === 'select' ? `[data-pick=select][data-id="${id.replace(/["\\]/g,'')}"]` : '.ed-room';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
       <div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
@@ -2527,6 +2536,7 @@ class SheepsWorld extends HTMLElement {
       if (val === 'hide' && this.mediaPins().includes(pick.id)) this.toggleMediaPin(pick.id);
     }
     if (pick.kind === 'devicon') this.editEntity(pick.id,o=>{ if (val) o.icon = val; else delete o.icon; });
+    if (pick.kind === 'select') void this.call(pick.id,pick.id.split('.')[0],'select_option',{entity_id:pick.id,option:val},'Urządzenie nie przyjęło polecenia.');
     if (pick.kind === 'sockpow') this.editEntity(pick.id,o=>{ if (val) o.power = val; else delete o.power; });
     if (pick.kind === 'ui' && pick.id.startsWith('icon:')) this.setPrefs(q=>{ const m = {...(isObj(q.ui.quick_icons) ? q.ui.quick_icons : {})}, e = pick.id.slice(5); if (val) m[e] = val; else delete m[e]; if (Object.keys(m).length) q.ui.quick_icons = m; else delete q.ui.quick_icons; });
     else if (pick.kind === 'ui') this.setPrefs(q=>{ if (val) q.ui[pick.id] = val; else delete q.ui[pick.id]; });
@@ -3751,7 +3761,14 @@ class SheepsWorld extends HTMLElement {
     }).filter(Boolean);
     const recent = list.filter(item=>Date.now() - item.at < 4 * 3600e3).sort((a,b)=>b.at - a.at)[0];
     const active = this.lastPreset && Date.now() - this.lastPreset.at < 5000 ? this.lastPreset.id : recent?.id;
-    return list.map(item=>`<button class="preset" data-act="scene" data-id="${escapeHTML(item.id)}" aria-pressed="${item.id === active || item.on}">${icon(item.glyph)}${escapeHTML(this.displayText(item.name))}</button>`).join('');
+    return list.map(item=>QUICK_SELECT.includes(item.id.split('.')[0]) ? this.selectPreset(item) : `<button class="preset" data-act="scene" data-id="${escapeHTML(item.id)}" aria-pressed="${item.id === active || item.on}">${icon(item.glyph)}${escapeHTML(this.displayText(item.name))}</button>`).join('');
+  }
+
+  // Schnellaktion für input_select/select: Name und aktuelle Option, Tippen öffnet die Liste (Picker „select”)
+  selectPreset(item) {
+    const row = this.row(item.id), off = !row || !available(row) || !Array.isArray(row.attrs.options) || !row.attrs.options.length;
+    const now = row && available(row) ? this.displayText(row.state) : T('Brak odczytu');
+    return `<button class="preset preset-select" data-act="pick" data-pick="select" data-id="${escapeHTML(item.id)}" aria-haspopup="dialog" aria-pressed="false"${off ? ' disabled' : ''} aria-label="${escapeHTML(`${this.displayText(item.name)}: ${now}`)}">${icon(item.glyph)}<span><small>${escapeHTML(this.displayText(item.name))}</small>${escapeHTML(now)}</span></button>`;
   }
 
   // temperatura zadana włączonego termostatu pokoju (zwykły termostat przed klimatyzacją); null, gdy nie ma jednej wartości
