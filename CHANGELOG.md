@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- **Kalender: Monatsansicht** (Aufbau nach [HausPanel](https://github.com/alpacalabs-de/hauspanel), MIT): links der Monat mit farbigen Punkten je Termin, rechts die Termine des gewählten Tages. „Heute“, ‹ und › zum Blättern; ein Tag aus dem Nachbarmonat blättert dorthin. Mehrtägige Termine stehen an jedem ihrer Tage. Darunter wie bisher die nächsten Tage als Liste.
+- Kalenderfarben kommen jetzt aus Home Assistant (Kalender-Entität → Einstellungen → Farbe), sonst aus `color` in der YAML oder der Reihenfolge.
+- Erster Wochentag aus dem HA-Profil (Montag, Sonntag oder Samstag).
+
 ## 1.1.1
 
 - Schnellaktionen: Wer alle abwählt, hat jetzt keine mehr. Vorher kamen der Standard bzw. die YAML-Szenen automatisch zurück.

@@ -16,6 +16,7 @@ Sheep’s World ist eine eigene Version von [Aura domu](https://github.com/kryst
 | Sprachen | 11 | Polnisch (Original), Deutsch, Englisch |
 | Auswahlmenüs als Schnellaktion | nein | ja (`input_select`, `select`) |
 | Einstellungen für alle Geräte | nein | ja, „Als Standard für alle Geräte speichern“ |
+| Kalender-Tab | Liste der nächsten Tage | zusätzlich Monatsansicht mit Tagesliste (Aufbau nach HausPanel) |
 
 Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert seine Einstellungen unter eigenen Schlüsseln (`sheeps-world:…` im Browser, `sheeps-world.<pulpit>` im HA-Benutzerkonto) und übernimmt nichts von Aura.
 
@@ -27,7 +28,7 @@ Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert se
 
 ### Manuell
 1. `dist/sheeps-world.js` nach `/config/www/sheeps-world.js` kopieren.
-2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.1.1`, Typ **JavaScript-Modul**.
+2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.2.0`, Typ **JavaScript-Modul**.
 
 ### Dashboard anlegen
 1. **Einstellungen → Dashboards → Dashboard hinzufügen → Neues Dashboard von Grund auf**, Namen vergeben.
@@ -114,5 +115,7 @@ Die Quelltexte im Code sind polnisch (wie im Original). Die englischen Texte ste
 Die Demo (`demo/index.html`) läuft ohne Home Assistant mit Beispieldaten.
 
 ## Herkunft und Lizenz
+
+Die Monatsansicht im Kalender-Tab folgt dem Aufbau des Kalenders aus [HausPanel](https://github.com/alpacalabs-de/hauspanel) von Alpaca Labs (MIT-Lizenz): Monatsraster mit farbigen Punkten, Termine des gewählten Tages daneben, Kalenderfarben aus Home Assistant. Umgesetzt ist sie neu im Stil von Sheep’s World.
 
 Sheep’s World basiert auf **Aura domu** v0.19.3 von **krystianokris**, <https://github.com/krystianokris/aura-domu>, veröffentlicht unter der MIT-Lizenz. Der Lizenztext mit dem ursprünglichen Copyright-Vermerk steht unverändert in [LICENSE](LICENSE). Die Versionsgeschichte des Originals ist in [docs/AURA-DOMU-CHANGELOG.md](docs/AURA-DOMU-CHANGELOG.md) erhalten.

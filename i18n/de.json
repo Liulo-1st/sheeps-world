@@ -919,7 +919,11 @@
     "Każde urządzenie raz porzuca swoje ustawienia i przejmuje standard.": "Jedes Gerät verwirft einmalig seine eigenen Einstellungen und übernimmt den Standard.",
     "Zapisz jako standard dla wszystkich urządzeń": "Als Standard für alle Geräte speichern",
     "Przywróć standard": "Auf Standard zurücksetzen",
-    "Stuknij ponownie, aby przywrócić standard na tym urządzeniu.": "Erneut tippen, um dieses Gerät auf den Standard zurückzusetzen."
+    "Stuknij ponownie, aby przywrócić standard na tym urządzeniu.": "Erneut tippen, um dieses Gerät auf den Standard zurückzusetzen.",
+    "Poprzedni miesiąc": "Vorheriger Monat",
+    "Następny miesiąc": "Nächster Monat",
+    "Brak wydarzeń tego dnia.": "Keine Termine an diesem Tag.",
+    "Najbliższe dni": "Nächste Tage"
   },
   "Wszystkie światła zgaszone": "Alle Lichter aus",
   "Średnia temperatura": "Durchschnittstemperatur",

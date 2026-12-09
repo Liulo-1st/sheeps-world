@@ -927,6 +927,10 @@
     "Każde urządzenie raz porzuca swoje ustawienia i przejmuje standard.": "Every device drops its own settings once and takes over the default.",
     "Zapisz jako standard dla wszystkich urządzeń": "Save as default for all devices",
     "Przywróć standard": "Restore default",
-    "Stuknij ponownie, aby przywrócić standard na tym urządzeniu.": "Tap again to restore the default on this device."
+    "Stuknij ponownie, aby przywrócić standard na tym urządzeniu.": "Tap again to restore the default on this device.",
+    "Poprzedni miesiąc": "Previous month",
+    "Następny miesiąc": "Next month",
+    "Brak wydarzeń tego dnia.": "No events on this day.",
+    "Najbliższe dni": "Coming days"
   }
 }
