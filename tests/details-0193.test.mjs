@@ -28,7 +28,3 @@ test('ikona Aury wybrana w oknie urządzenia zmienia ikonę kafelka; „Automaty
   assert.equal(c.prefs().entities['sensor.water_level']?.icon, undefined);
 });
 
-test('kafelek Piłki na Domu ma rysunek', () => {
-  const {run} = loadCard();
-  assert.ok(run('art.ball').length > 50);
-});

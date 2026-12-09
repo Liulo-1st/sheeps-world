@@ -142,13 +142,10 @@ test('budowanie zachowuje „$&” i podobne znaki dosłownie', () => {
   assert.equal(back.xx.strings.b, '</script>');
 });
 
-test('rumuńskie „de” tylko z przetłumaczonym słowem; kraj tylko z własnego klucza', () => {
+test('rumuńskie „de” tylko z przetłumaczonym słowem', () => {
   const {run} = card('ro');
   assert.equal(run(`plN(25,'x-jeden','x-dwa','x-wiele')`), '25 x-wiele');
   assert.match(run(`plN(25,'światło','światła','świateł')`), /^25 de /);
-  for (const key of ['constructor','__proto__','toString']) assert.equal(run(`country('${key}')`), key);
-  const pl = card('pl');
-  assert.equal(pl.run(`country('constructor')`), 'constructor');
 });
 
 /* ---------- znaczenie tłumaczeń ---------- */
@@ -161,7 +158,6 @@ test('niemiecki: wybór języka, liczba mnoga, spójnik, wiatr, liczby i data', 
   assert.equal(run(`windNames()[2]`), 'O');
   assert.equal(run(`decSep()`), ',');
   assert.equal(run(`new Date(2026,11,1).toLocaleDateString(loc(),{weekday:'long'})`), 'Dienstag');
-  assert.equal(c.f1Until(3 * 864e5 + 1000), 'noch 3 Tage');
 });
 
 test('w każdym języku ważne stany mają różne nazwy', () => {

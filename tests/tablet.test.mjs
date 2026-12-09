@@ -29,7 +29,7 @@ test('karty „Teraz”: domyślnie jak w `overview`, pozostałe można włączy
   assert.equal(shown(card().c), 'lights,climate,energy,security,covers');
   const {c} = card({overview:['security','lights','nieznana','security']});
   assert.equal(shown(c), 'security,lights');
-  assert.equal(c.homeCards().length, 7);
+  assert.equal(c.homeCards().length, 6);
   c.editCards('card-toggle','energy');
   assert.equal(shown(c), 'security,lights,energy');
 });

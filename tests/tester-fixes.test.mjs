@@ -81,7 +81,7 @@ test('kolejność zakładek: przesuwanie, `tab_order` z konfiguracji, wybór ekr
   for (const m of ['queue', 'render', 'toast', 'wake']) c[m] = () => {};
   c.config = {tab_order:['energy', 'xyz', 'rooms']}; c._hass = makeHass({});
   assert.deepEqual(plain(c.tabOrder()).slice(0, 3), ['energy', 'rooms', 'climate']);
-  assert.equal(c.tabOrder().length, 13);
+  assert.equal(c.tabOrder().length, 11);
   c.moveTab('tab-down', 'energy');
   assert.deepEqual(plain(c.tabOrder()).slice(0, 2), ['rooms', 'energy']);
   c.moveTab('tab-up', 'rooms');
@@ -89,8 +89,8 @@ test('kolejność zakładek: przesuwanie, `tab_order` z konfiguracji, wybór ekr
   c.moveTab('tab-up', 'nieznana');
   storage.set('aura-domu:taborder', '{"zepsute"');
   assert.deepEqual(plain(c.tabOrder()).slice(0, 3), ['energy', 'rooms', 'climate']);
-  storage.set('aura-domu:taborder', JSON.stringify(['f1']));
-  assert.equal(c.tabOrder()[0], 'f1');
+  storage.set('aura-domu:taborder', JSON.stringify(['bins']));
+  assert.equal(c.tabOrder()[0], 'bins');
   c.resetScreen();
   assert.equal(storage.has('aura-domu:taborder'), false);
   clearTimeout(c.lockArmTimer); clearTimeout(c.idleTimer);
