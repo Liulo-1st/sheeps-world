@@ -134,3 +134,54 @@ test('#reset entfernt alle Geräte-Einstellungen, der Standard bleibt', async ()
   assert.equal(c.ownDeviceKeys().length, 0);
   assert.equal(c.tabOrder()[0], 'energy');
 });
+
+// Schnellaktionen: alle abwählen ergibt „keine“, auch wenn ein Standard oder YAML-Szenen eine Liste vorgeben
+const ids = c => [...c.presets(c.getModel().rows).matchAll(/data-id="([^"]+)"/g)].map(m => m[1]);
+const press = (c, act, val, dir) => {
+  const b = {dataset:{act, key:'quick', val, dir}}; b.closest = () => b;
+  c.click({target:{closest:sel => sel === 'button' ? b : null}, composedPath:() => [b], preventDefault(){}, stopPropagation(){}});
+};
+
+test('Schnellaktionen aus dem Standard: verschieben, entfernen, zuletzt alle abwählen', async () => {
+  const ha = {calls:[]}, admin = device(ha);
+  admin.c.setPrefs(p => { p.ui.quick = ['scene.abend', 'input_select.musik_modus']; });
+  await tapTwice(admin.c);
+  const {c} = device(ha, {admin:false, user:'u2'});
+  c.gotPrefs('system', plain(ha.system));
+  assert.deepEqual(ids(c), ['scene.abend', 'input_select.musik_modus']);
+  press(c, 'ui-move', 'input_select.musik_modus', '-1');
+  assert.deepEqual(ids(c), ['input_select.musik_modus', 'scene.abend']);
+  press(c, 'ui-del', 'scene.abend');
+  assert.deepEqual(ids(c), ['input_select.musik_modus']);
+  press(c, 'ui-del', 'input_select.musik_modus');
+  assert.deepEqual(ids(c), [], 'der Standard kommt nicht zurück');
+  // auch über die Auswahlliste: alles abwählen bleibt leer
+  c.picking = {kind:'ui', id:'quick', selected:new Set(['scene.abend'])};
+  c.choosePicked('scene.abend');
+  assert.deepEqual(ids(c), []);
+  // „Auf Standard zurücksetzen“ bringt den Standard zurück
+  c.dropOwn(null);
+  assert.deepEqual(ids(c), ['scene.abend', 'input_select.musik_modus']);
+});
+
+test('ohne Standard: alle Schnellaktionen abwählen ergibt keine (nicht die YAML-Szenen)', () => {
+  const {c} = device({calls:[]});
+  c.config = {scenes:['scene.abend']};
+  assert.deepEqual(ids(c), ['scene.abend']);
+  c.setPrefs(p => { p.ui.quick = ['input_select.musik_modus']; });
+  press(c, 'ui-del', 'input_select.musik_modus');
+  assert.deepEqual(ids(c), []);
+});
+
+test('Domownicy/Kalender: alle abwählen heißt „alle“, auch wenn der Standard eine Auswahl vorgibt', async () => {
+  const ha = {calls:[]}, admin = device(ha);
+  admin.c.setPrefs(p => { p.ui.calendars = ['calendar.familie']; });
+  await tapTwice(admin.c);
+  const {c} = device(ha, {admin:false, user:'u2'});
+  c.gotPrefs('system', plain(ha.system));
+  c.picking = {kind:'ui', id:'calendars', selected:new Set(['calendar.familie'])};
+  c.pickOptions = () => ({multi:true, options:[['calendar.familie','Familie']], max:30, save:list => c.setPrefs(q => c.saveUiList(q, 'calendars', list))});
+  c.choosePicked('calendar.familie');
+  assert.deepEqual(plain(c.ensureStore().user.ui.calendars), []);
+  assert.deepEqual(plain(c.uiPrefs().calendars), []);
+});

@@ -27,7 +27,7 @@ Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert se
 
 ### Manuell
 1. `dist/sheeps-world.js` nach `/config/www/sheeps-world.js` kopieren.
-2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.1.0`, Typ **JavaScript-Modul**.
+2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.1.1`, Typ **JavaScript-Modul**.
 
 ### Dashboard anlegen
 1. **Einstellungen → Dashboards → Dashboard hinzufügen → Neues Dashboard von Grund auf**, Namen vergeben.

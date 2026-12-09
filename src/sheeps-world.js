@@ -1,8 +1,8 @@
-// Sheep’s World — karta Home Assistanta · v1.1.0
+// Sheep’s World — karta Home Assistanta · v1.1.1
 // https://github.com/Liulo-1st/sheeps-world · Basiert auf Aura domu von krystianokris (https://github.com/krystianokris/aura-domu) · Lizenz MIT
 // Instalacja: HACS (benutzerdefiniertes Repository, Kategorie Dashboard) albo ręcznie:
 //   1) skopiuj dist/sheeps-world.js do /config/www/sheeps-world.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.1.0 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.1.1 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:sheeps-world`
 // Pełny przykład konfiguracji: examples/sheeps-world.yaml i README.
 const AURA_CSS = `
@@ -2443,7 +2443,7 @@ class SheepsWorld extends HTMLElement {
     }
     if (kind === 'ui') {
       const U = this.uiPrefs(), rows = this.getModel().rows.filter(r=>!r.hidden), byName = (a,b)=>collator.compare(this.labelFor(a),this.labelFor(b));
-      const save = list => this.setPrefs(q=>{ if (list.length) q.ui[id] = list; else delete q.ui[id]; });
+      const save = list => this.setPrefs(q=>this.saveUiList(q,id,list));
       const multi = (title,options,max = 30) => ({title:T(title),multi:true,selected:strList(U[id]).filter(v=>options.some(([o])=>o === v)),options,max,save});
       const ents = test => rows.filter(test).sort(byName).slice(0,300);
       const entLabelOf = e => { const r = this.row(e); return r ? this.labelFor(r) : e; };
@@ -3776,9 +3776,15 @@ class SheepsWorld extends HTMLElement {
     const id = escapeHTML(row.id), busy = this.pending.has(`${row.id}:set_hvac_mode`);
     return `<div class="modes hvac-modes">${modes.map(m=>`<button class="preset" data-act="hvac" data-val="${escapeHTML(m)}" data-id="${id}" aria-pressed="${row.state === m}" ${busy || row.state === m ? 'disabled' : ''}>${icon(m === 'off' ? 'power' : acModeGlyph[m] || 'thermo')}${escapeHTML(stateLabels[m] ? stl(m) : cap(m.replace(/_/g,' ')))}</button>`).join('')}</div>`;
   }
+  // leere Liste speichern: Schnellaktionen bedeuten dann „keine“ (nicht die YAML-Szenen oder der Standard), die anderen
+  // Listen „alle“ — als [] nur dann, wenn sonst die Liste aus dem Standard für alle Geräte gelten würde
+  saveUiList(q,key,list) {
+    if (list.length || key === 'quick' || strList(this.ensureStore().system.ui?.[key]).length) q.ui[key] = list;
+    else delete q.ui[key];
+  }
   presets(rows) {
-    const quick = strList(this.uiPrefs().quick);
-    const configured = quick.length ? quick.map(entity=>({entity})) : Array.isArray(this.config?.scenes) ? this.config.scenes.map(item=>typeof item === 'string' ? {entity:item} : item) : rows.filter(row=>row.domain === 'scene').slice(0,6).map(row=>({entity:row.id}));
+    const own = this.uiPrefs().quick, quick = strList(own);
+    const configured = Array.isArray(own) ? quick.map(entity=>({entity})) : Array.isArray(this.config?.scenes) ? this.config.scenes.map(item=>typeof item === 'string' ? {entity:item} : item) : rows.filter(row=>row.domain === 'scene').slice(0,6).map(row=>({entity:row.id}));
     const list = configured.map(item=>{
       const row = this.row(item.entity);
       if (!row) return null;
@@ -6765,10 +6771,11 @@ class SheepsWorld extends HTMLElement {
     if (act === 'cal-hide-save') { const v = String(this.$('.cal-hide')?.value || '').trim().slice(0,200); this.setPrefs(q=>{ if (v) q.ui.cal_hide = v; else delete q.ui.cal_hide; }); this.toast(T('Zapisano')); }
     if (act === 'ui-flag' && ['persons_address'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if (act === 'ui-move' || act === 'ui-del') this.setPrefs(q=>{
-      const key = button.dataset.key, list = strList(q.ui[key]), i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
+      // Ausgangspunkt ist die sichtbare Liste (eigene oder aus dem Standard), nicht nur die eigene
+      const key = button.dataset.key, list = strList(this.uiPrefs()[key]), i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
       if (act === 'ui-del') list.splice(i,1); else if (j >= 0 && j < list.length) [list[i],list[j]] = [list[j],list[i]];
-      if (list.length) q.ui[key] = list; else delete q.ui[key];
+      this.saveUiList(q,key,list);
     });
     if (['sec-up','sec-down','sec-toggle'].includes(act)) this.editSec(act,button.dataset.val);
     if (act === 'page-hero-size') {
@@ -7019,7 +7026,7 @@ class SheepsWorld extends HTMLElement {
   }
 }
 
-console.info('%c SHEEP’S WORLD %c v1.1.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c SHEEP’S WORLD %c v1.1.1 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('sheeps-world')) {
   customElements.define('sheeps-world',SheepsWorld);
   window.customCards = window.customCards || [];
