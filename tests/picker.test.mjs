@@ -32,13 +32,13 @@ test('język: przycisk pokazuje wybór, okienko ma wszystkie języki, a wybór s
   assert.match(c.pickButton('lang','lang-pick'), /Jak w Home Assistant/);
   c.openPicker('lang');
   assert.equal(dlg.open, true);
-  assert.equal((dlg.innerHTML.match(/data-act="pick-set"/g) || []).length, 12);
+  assert.equal((dlg.innerHTML.match(/data-act="pick-set"/g) || []).length, 4);
   assert.match(dlg.innerHTML, /data-val="auto" aria-pressed="true"/);
   assert.equal((dlg.innerHTML.match(/aria-pressed="true"/g) || []).length, 1);
-  c.choosePicked('ro');
+  c.choosePicked('de');
   assert.equal(dlg.open, false);
-  assert.equal(storage.get('aura-domu:lang'), 'ro');
-  assert.match(c.pickButton('lang','lang-pick'), /Română/);
+  assert.equal(storage.get('aura-domu:lang'), 'de');
+  assert.match(c.pickButton('lang','lang-pick'), /Deutsch/);
   c.openPicker('lang');
   c.choosePicked('auto');
   assert.equal(storage.has('aura-domu:lang'), false);
@@ -77,7 +77,7 @@ test('ten sam wybór, wartość spoza listy i usunięty pokój niczego nie zapis
   c.choosePicked('b');
   c.openPicker('lang');
   c.choosePicked('xx');
-  c.choosePicked('ro');
+  c.choosePicked('de');
   assert.deepEqual(saved, []);
   assert.equal(storage.has('aura-domu:lang'), false);
 });

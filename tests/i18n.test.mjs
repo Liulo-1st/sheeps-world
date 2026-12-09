@@ -18,51 +18,32 @@ function card(language, stored) {
 }
 
 test('kod języka HA trafia do dostępnego języka karty, nieznany do angielskiego', () => {
-  for (const [ha, want] of [['ro','ro'],['ro_RO','ro'],['ro-RO','ro'],['pl','pl'],['en-US','en'],['nl-BE','nl'],['nl','nl'],['da','da'],['da-DK','da'],['de','de'],['de-AT','de'],['de_DE','de'],['fr','fr'],['fr-CA','fr'],['fr_FR','fr'],['cs','cs'],['cs-CZ','cs'],['sv','sv'],['sv-SE','sv'],['sv_SE','sv'],['it','it'],['it-IT','it'],['it_CH','it'],['el','el'],['el-GR','el'],['sk','en']]) {
+  for (const [ha, want] of [['pl','pl'],['en-US','en'],['de','de'],['de-AT','de'],['de_DE','de'],['de-CH','de'],['nl','en'],['ro','en'],['sk','en']]) {
     assert.equal(card(ha).c.lang, want, ha);
   }
 });
 
 test('ręcznie wybrany język ma pierwszeństwo, nieznany zapisany wraca do „jak w HA”', () => {
-  assert.equal(card('pl', 'ro').c.lang, 'ro');
+  assert.equal(card('pl', 'de').c.lang, 'de');
   const {c} = card('pl', 'xx');
   assert.equal(c.langPref(), 'auto');
   assert.equal(c.lang, 'pl');
 });
 
-test('po rumuńsku: własne tłumaczenie, a brakujący tekst po angielsku (nigdy po polsku)', () => {
-  const {run} = card('ro');
-  const ro = languages().ro.strings, en = englishStrings();
-  const [have, missing] = Object.keys(ro).filter(k => ro[k] !== en[k] && !/\{/.test(k));
-  assert.equal(run(`T(${JSON.stringify(have)})`), ro[have]);
+test('po niemiecku: własne tłumaczenie, a brakujący tekst po angielsku (nigdy po polsku)', () => {
+  const {run} = card('de');
+  const de = languages().de.strings, en = englishStrings();
+  const [have, missing] = Object.keys(de).filter(k => de[k] !== en[k] && !/\{/.test(k));
+  assert.equal(run(`T(${JSON.stringify(have)})`), de[have]);
   // brak jednego tekstu (pełny plik nie ma już żadnych braków, więc usuwamy go w tym teście)
-  run(`delete I18N.ro.strings[${JSON.stringify(missing)}]`);
+  run(`delete I18N.de.strings[${JSON.stringify(missing)}]`);
   assert.equal(run(`T(${JSON.stringify(missing)})`), en[missing]);
-});
-
-test('rumuńska liczba mnoga („de” od 20), spójnik „și”, kierunki wiatru i daty po rumuńsku', () => {
-  const {run} = card('ro');
-  assert.doesNotMatch(run(`plN(3,'światło','światła','świateł')`), / de /);
-  assert.match(run(`plN(25,'światło','światła','świateł')`), /^25 de /);
-  assert.doesNotMatch(run(`plN(105,'światło','światła','świateł')`), / de /);
-  assert.match(run(`andList(['A','B','C'])`), /^A, B și C$/);
-  assert.equal(run(`windNames()[6]`), 'V');
-  assert.equal(run(`loc()`), 'ro-RO');
-  assert.equal(run(`decSep()`), ',');
-});
-
-test('szwedzki: locale, separator dziesiętny i kierunki wiatru', () => {
-  const {run, c} = card('sv-SE');
-  assert.equal(c.lang, 'sv');
-  assert.equal(run('loc()'), 'sv-SE');
-  assert.equal(run('decSep()'), ',');
-  assert.equal(run('windNames().join()'), 'N,NO,O,SO,S,SV,V,NV');
 });
 
 test('Ustawienia pokazują przycisk każdego dostępnego języka', () => {
   const {run} = card('pl');
   assert.equal(run(`langCodes().join()`), ['pl','en',...Object.keys(languages())].join());
-  assert.equal(run(`langName('ro')`), 'Română');
+  assert.equal(run(`langName('de')`), 'Deutsch');
 });
 
 test('pliki języków: zmienne {…} zgodne z oryginałem, plik karty bez znacznika po wklejeniu', () => {
@@ -78,9 +59,9 @@ test('pliki języków: zmienne {…} zgodne z oryginałem, plik karty bez znaczn
 test('wybór języka z listy: zapis na tym ekranie, „jak w HA” czyści wybór, nieznany kod nie jest zapisywany', () => {
   const {c, storage} = card('pl');
   c.queue = () => {};
-  c.setLangPref('ro');
-  assert.equal(storage.get('aura-domu:lang'), 'ro');
-  assert.equal(c.lang, 'ro');
+  c.setLangPref('de');
+  assert.equal(storage.get('aura-domu:lang'), 'de');
+  assert.equal(c.lang, 'de');
   c.setLangPref('xx');
   assert.equal(storage.has('aura-domu:lang'), false);
   c.setLangPref('auto');
@@ -142,12 +123,6 @@ test('budowanie zachowuje „$&” i podobne znaki dosłownie', () => {
   assert.equal(back.xx.strings.b, '</script>');
 });
 
-test('rumuńskie „de” tylko z przetłumaczonym słowem', () => {
-  const {run} = card('ro');
-  assert.equal(run(`plN(25,'x-jeden','x-dwa','x-wiele')`), '25 x-wiele');
-  assert.match(run(`plN(25,'światło','światła','świateł')`), /^25 de /);
-});
-
 /* ---------- znaczenie tłumaczeń ---------- */
 test('niemiecki: wybór języka, liczba mnoga, spójnik, wiatr, liczby i data', () => {
   const {c, run} = card('de-DE');
@@ -195,12 +170,12 @@ test('żaden tekst nie ma dwóch różnych tłumaczeń angielskich', () => {
   assert.ok(seen.size > 700);
 });
 
-test('holenderski (nl): kompletny słownik, nazwa, format dat i liczb, nowe ustawienia Klimatu', async () => {
+test('niemiecki (de): kompletny słownik, nazwa, format liczb, nowe ustawienia Klimatu', async () => {
   const fs = await import('node:fs');
-  const nl = JSON.parse(fs.readFileSync(new URL('../i18n/nl.json', import.meta.url), 'utf8'));
+  const nl = JSON.parse(fs.readFileSync(new URL('../i18n/de.json', import.meta.url), 'utf8'));
   const tpl = JSON.parse(fs.readFileSync(new URL('../i18n/TEMPLATE.json', import.meta.url), 'utf8'));
-  assert.equal(nl.name, 'Nederlands');
-  assert.equal(nl.locale, 'nl-NL');
+  assert.equal(nl.name, 'Deutsch');
+  assert.equal(nl.locale, 'de-DE');
   assert.deepEqual(Object.keys(nl.strings).sort(), Object.keys(tpl.strings).sort());
   assert.equal(Object.values(nl.strings).filter(v => !v).length, 0);
   for (const k of ['Temperatura domu','Średnia wybranych','Pomiń w średniej: {n}']) assert.ok(nl.strings[k], k);
@@ -213,16 +188,3 @@ test('każdy tekst T(\'…\') w kodzie ma tłumaczenie EN (inaczej po angielsku 
   assert.match(out, /^OK/);
 });
 
-test('fr, cs, sv, it: kompletne słowniki, nazwy, format liczb', async () => {
-  const fs = await import('node:fs');
-  const tpl = JSON.parse(fs.readFileSync(new URL('../i18n/TEMPLATE.json', import.meta.url), 'utf8'));
-  for (const [code, name, locale] of [['fr','Français','fr-CA'],['cs','Čeština','cs-CZ'],['sv','Svenska','sv-SE'],['it','Italiano','it-IT'],['el','Ελληνικά','el-GR'],['da','Dansk','da-DK']]) {
-    const l = JSON.parse(fs.readFileSync(new URL(`../i18n/${code}.json`, import.meta.url), 'utf8'));
-    assert.equal(l.name, name);
-    assert.equal(l.locale, locale);
-    assert.deepEqual(Object.keys(l.strings).sort(), Object.keys(tpl.strings).sort(), code);
-    assert.equal(Object.values(l.strings).filter(v => !v).length, 0, code);
-    assert.deepEqual(Object.keys(l).filter(k => !['name','locale','and','wind','countries','strings'].includes(k)), [], code);
-    assert.equal(new Intl.NumberFormat(l.locale).format(21.5), '21,5');
-  }
-});

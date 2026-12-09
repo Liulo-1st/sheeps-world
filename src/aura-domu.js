@@ -1196,7 +1196,7 @@ const EN = {
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
-// countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
+// strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
 const I18N = {/*I18N*/};
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => ['pl','en',...Object.keys(I18N)];

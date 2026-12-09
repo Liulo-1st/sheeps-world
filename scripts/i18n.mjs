@@ -115,7 +115,7 @@ function template() {
       'In "strings", replace each English value with your translation. Keep {placeholders} exactly as they are.',
       'Keys are the Polish originals and must not be changed. Leave a value empty to fall back to English.',
       'Do not add HTML. If the English text has tags such as <b>, keep exactly the same tags. Straight double quotes become typographic ones.',
-      'Optional: "plural": "ro" for Romanian number forms; "countries": {"Netherlands": "Nederland", ...} for the F1 tab.',
+      'Optional: "plural": "ro" for Romanian number forms;',
     ],
     name: '', locale: '', and: '', wind: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],
     strings: en,

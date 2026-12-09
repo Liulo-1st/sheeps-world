@@ -197,7 +197,7 @@ test('przytrzymanie przerywa tylko ten wskaźnik, który je zaczął', () => {
 });
 
 test('menu jest przetłumaczone, a nazwy urządzeń są kodowane', () => {
-  for (const [lang, text] of [['en','Warmer'],['de','Wärmer'],['ro','Mai cald']]) {
+  for (const [lang, text] of [['en','Warmer'],['de','Wärmer']]) {
     const {c, room} = setup({language:lang});
     assert.equal(c.ringOptions('climate', room('dim'))[0].cap, text);
   }
