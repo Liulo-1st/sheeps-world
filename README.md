@@ -29,13 +29,24 @@ Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert se
 2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.0.0`, Typ **JavaScript-Modul**.
 
 ### Dashboard anlegen
-Neues Dashboard, Ansicht vom Typ **Panel** (eine Karte), dann:
+1. **Einstellungen → Dashboards → Dashboard hinzufügen → Neues Dashboard von Grund auf**, Namen vergeben.
+2. Dashboard öffnen → **✎ Bearbeiten** (bzw. **⋮ → Dashboard bearbeiten**) → **⋮ → Raw-Konfigurationseditor**.
+3. Den gesamten Inhalt durch Folgendes ersetzen und speichern:
 
 ```yaml
-type: custom:sheeps-world
+views:
+  - title: Zuhause
+    path: zuhause
+    type: panel
+    cards:
+      - type: custom:sheeps-world
 ```
 
-Ohne weitere Angaben baut sich die Karte aus den Bereichen und Etagen von Home Assistant auf. Ein vollständiges Beispiel steht in [`examples/sheeps-world.yaml`](examples/sheeps-world.yaml).
+Wichtig ist `type: panel`: Die Karte füllt dann die ganze Ansicht. `type: custom:sheeps-world` allein ist nur die Karte, kein Dashboard.
+
+Ohne weitere Angaben baut sich die Karte aus den Bereichen und Etagen von Home Assistant auf. Weitere Optionen stehen unter `cards:` direkt bei der Karte, siehe [`examples/sheeps-world.yaml`](examples/sheeps-world.yaml).
+
+Für eine Vollbild-Ansicht ohne HA-Kopfzeile und Seitenleiste eignet sich [kiosk-mode](https://github.com/NemesisRE/kiosk-mode).
 
 ## Schnellaktionen auf der Startseite
 
@@ -46,14 +57,15 @@ Ein Auswahlmenü zeigt seinen Namen und die aktuelle Option. Ein Tipp öffnet di
 Festlegen lassen sich die Schnellaktionen in **Einstellungen → Schnellaktionen** auf dem Dashboard selbst, oder in YAML:
 
 ```yaml
-type: custom:sheeps-world
-scenes:
-  - scene.licht_essen
-  - entity: input_select.musik_modus
-    name: Musik
-  - entity: input_select.radio_quelle
-    name: Sender
-    icon: radio
+# Ausschnitt: die Karte unter views → cards
+- type: custom:sheeps-world
+  scenes:
+    - scene.licht_essen
+    - entity: input_select.musik_modus
+      name: Musik
+    - entity: input_select.radio_quelle
+      name: Sender
+      icon: radio
 ```
 
 ## Konfiguration

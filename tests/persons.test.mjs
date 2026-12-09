@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cardWith} from './harness.mjs';
 
-const st = (entity_id, state, attributes = {}, last_changed = '2026-12-08T06:00:00Z') => ({entity_id, state, attributes, last_changed});
+// Zeitpunkt immer heute (Mitte zwischen Mitternacht und jetzt), damit „seit HH:MM“ nicht vom Testdatum abhängt
+const today = (() => { const n = new Date(), m = new Date(n); m.setHours(0, 0, 0, 0); return new Date((+m + +n) / 2).toISOString(); })();
+const st = (entity_id, state, attributes = {}, last_changed = today) => ({entity_id, state, attributes, last_changed});
 const phone = () => {
   const states = {
     'person.anna': st('person.anna','home',{friendly_name:'Anna',device_trackers:['device_tracker.router_anna','device_tracker.pixel_8'],source:'device_tracker.pixel_8'}),
