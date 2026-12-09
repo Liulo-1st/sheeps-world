@@ -52,7 +52,7 @@ const atT = (days, h, m = 0) => { const t = new Date(); t.setDate(t.getDate() + 
 const dayD = n => new Date(Date.now() + n * D).toLocaleDateString('en-CA');
 const cal = {
   'calendar.rodzina': [
-    {summary: L('Trening piłki', 'Football practice'), start: {dateTime: atT(0, 18)}, end: {dateTime: atT(0, 19, 30)}, location: L('Hala sportowa', 'Sports hall')},
+    {summary: L('Trening', 'Training'), start: {dateTime: atT(0, 18)}, end: {dateTime: atT(0, 19, 30)}, location: L('Hala sportowa', 'Sports hall')},
     {summary: L('Urodziny babci', "Grandma's birthday"), start: {date: dayD(1)}, end: {date: dayD(2)}},
     {summary: L('Dentysta', 'Dentist'), start: {dateTime: atT(2, 9, 30)}, end: {dateTime: atT(2, 10, 15)}, location: L('ul. Lipowa 4', '4 Lime Street')},
     {summary: L('Wyjazd w góry', 'Mountain trip'), start: {date: dayD(5)}, end: {date: dayD(8)}},
@@ -172,33 +172,6 @@ put('sensor.waste_collection_schedule_bin', 'Black jutro', {friendly_name: L('Od
 // --- sceny ---
 for (const [id, name] of [['wieczor', L('Wieczór', 'Evening')], ['film', L('Film', 'Movie')], ['dobranoc', L('Dobranoc', 'Good night')], ['wyjscie', L('Wyjście', 'Away')]]) put(`scene.${id}`, iso(now - (id === 'wieczor' ? 2 : 30) * H), {friendly_name: name});
 
-// --- piłka nożna (Team Tracker, ESPN) — przykładowe drużyny ---
-const fbAt = (days, h, m = 0) => { const t = new Date(); t.setDate(t.getDate() + days); t.setHours(h, m, 0, 0); return t.toISOString(); };
-const fbTeam = {sport: 'soccer', league: 'EPL', league_name: 'Premier League', team_abbr: 'NCL', team_name: 'Northfield', team_colors: ['#d4553f', '#ffffff'], team_homeaway: 'home'};
-put('sensor.team_tracker_northfield', 'PRE', {...fbTeam, friendly_name: 'Northfield', date: new Date(Date.now() + (1 * 3600 + 39 * 60 + 57) * 1000).toISOString(), kickoff_in: 'in 2 hours', venue: 'Riverside Park',
-  opponent_abbr: 'HBR', opponent_name: 'Harbour City', opponent_colors: ['#5b8fd6', '#ffffff']});
-put('sensor.football_standings', '20', {friendly_name: L('Tabela ligi', 'League table'), round: 15, standings: [
-  {rank: 1, team: 'Northfield', abbreviation: 'NCL', played: 15, points: 36}, {rank: 2, team: 'Harbour City', abbreviation: 'HBR', played: 15, points: 34},
-  {rank: 3, team: 'Kingsbridge', abbreviation: 'KBR', played: 15, points: 32}, {rank: 4, team: 'Ashford United', abbreviation: 'ASU', played: 15, points: 27}, {rank: 5, team: 'Millbrook', abbreviation: 'MIL', played: 15, points: 25}]});
-put('sensor.football_fixtures', '3', {friendly_name: L('Terminarz', 'Fixtures'), fixtures: [
-  {date: fbAt(7, 16), home: 'Northfield', away: 'Kingsbridge'}, {date: fbAt(14, 13, 30), home: 'Ashford United', away: 'Northfield'}, {date: fbAt(21, 16), home: 'Northfield', away: 'Millbrook'}]});
-window.fbHistory = [[-5, 2, 1, 'Kingsbridge'], [-12, 3, 0, 'Millbrook'], [-19, 1, 1, 'Ashford United'], [-26, 2, 0, 'Lakeside'], [-33, 0, 1, 'Harbour City']]
-  .map(([d, ts, os, opp]) => ({lu: Date.parse(fbAt(d, 21)) / 1000, s: 'POST', a: {...fbTeam, date: fbAt(d, 19), team_score: String(ts), opponent_score: String(os), opponent_name: opp, opponent_abbr: opp.slice(0, 3).toUpperCase()}}));
-
-// --- F1 (F1 Sensor) ---
-const at = (days, h, m = 0) => { const t = new Date(); t.setDate(t.getDate() + days); t.setHours(h, m, 0, 0); return t.getTime(); };
-const drv = (pos, code, family, team, teamId, pts) => ({position: String(pos), points: String(pts), Driver: {code, familyName: family}, Constructors: [{constructorId: teamId, name: team}]});
-put('sensor.f1_next_race', iso(at(2, 14)), {round: '23', race_name: 'Abu Dhabi Grand Prix', circuit_name: 'Yas Marina Circuit', circuit_locality: 'Yas Island', circuit_country: 'UAE', scheduled_laps: 58,
-  first_practice_start: iso(at(0, 10, 30)), second_practice_start: iso(at(0, 14)), third_practice_start: iso(at(1, 11, 30)), qualifying_start: iso(at(1, 15)), race_start: iso(at(2, 14)),
-  defending_winner: {driver_name: 'Lando Norris', constructor_name: 'McLaren', grid: '1'}, last_5_winners: [{season: '2025', driver_code: 'NOR'}, {season: '2024', driver_code: 'NOR'}, {season: '2023', driver_code: 'VER'}, {season: '2022', driver_code: 'VER'}, {season: '2021', driver_code: 'VER'}],
-  races_held_here: 17, circuit_outline_url: 'https://media.formula1.com/image/upload/f_auto,q_auto/common/f1/2026/track/2026trackyasmarinawhiteoutline.webp', pole_to_win_conversion_last_5: 80, dnf_rate_last_5: 12.5, friendly_name: 'F1 Next race'});
-put('binary_sensor.f1_race_week', 'on', {days_until_next_race: 2});
-put('switch.f1_no_spoiler_mode', 'off', {});
-put('sensor.f1_current_season', '24', {races: Array.from({length: 24}, (_, i) => ({round: i + 1}))});
-put('sensor.f1_driver_standings', '22', {round: '22', driver_standings: [drv(1, 'NOR', 'Norris', 'McLaren', 'mclaren', 391), drv(2, 'PIA', 'Piastri', 'McLaren', 'mclaren', 377), drv(3, 'VER', 'Verstappen', 'Red Bull', 'red_bull', 366), drv(4, 'RUS', 'Russell', 'Mercedes', 'mercedes', 294), drv(5, 'LEC', 'Leclerc', 'Ferrari', 'ferrari', 226)]});
-put('sensor.f1_constructor_standings', '22', {round: '22', constructor_standings: [['mclaren', 'McLaren', 768], ['mercedes', 'Mercedes', 441], ['red_bull', 'Red Bull', 410], ['ferrari', 'Ferrari', 378], ['williams', 'Williams', 121]].map(([id, name, pts], i) => ({position: String(i + 1), points: String(pts), Constructor: {constructorId: id, name}}))});
-put('sensor.f1_last_race_results', 'Verstappen', {round: '22', circuit_country: 'Qatar', results: [{position: '1', driver: {code: 'VER'}, constructor: {name: 'Red Bull'}, time: '1:24:38.241'}, {position: '2', driver: {code: 'PIA'}, constructor: {name: 'McLaren'}, time: '+7.995'}, {position: '3', driver: {code: 'SAI'}, constructor: {name: 'Williams'}, time: '+22.665'}]});
-put('sensor.f1_weather', '27', {circuit_locality: 'Yas Island', race_temperature: 27, race_weather_code: 1, race_precipitation_probability: 0, race_wind_speed: 4.2});
 
 const config = {
   type: 'custom:aura-domu', demo: true, language: q.get('lang') || 'auto', nav: q.get('nav') || 'top', title: 'Aura domu', weather_entity: 'weather.home', climate_entity: 'climate.salon', power_entity: 'sensor.dom_moc',
@@ -263,7 +236,6 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', i
       {type: 'battery', stat_energy_from: 'sensor.magazyn_oddane', stat_energy_to: 'sensor.magazyn_przyjete', stat_rate: 'sensor.magazyn_moc', stat_soc: 'sensor.magazyn_soc', capacity: 10}]};
     if (msg.type === 'recorder/statistic_during_period') return {change: {'sensor.prad_dzis': 4.1, 'sensor.oddane_dzis': 3.2, 'sensor.pv_dzis': 11.6, 'sensor.magazyn_oddane': 2.3, 'sensor.magazyn_przyjete': 4.0}[msg.statistic_id] ?? null};
     if (msg.type !== 'history/history_during_period') return {};
-    if (msg.entity_ids?.[0] === 'sensor.team_tracker_northfield') return {'sensor.team_tracker_northfield': window.fbHistory};
     // przykładowa historia poboru mocy z ostatnich 3 godzin (wykres na kafelku Energia)
     const pts = Array.from({length: 60}, (_, i) => ({lu: (now - (60 - i) * 3 * 60e3) / 1000, s: String(Math.round(700 + 450 * Math.sin(i / 7) + (i % 9 === 0 ? 900 : 0) + i * 6))}));
     return {[msg.entity_ids[0]]: pts};
