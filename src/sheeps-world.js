@@ -1,8 +1,8 @@
-// Sheep’s World — karta Home Assistanta · v1.0.0
+// Sheep’s World — karta Home Assistanta · v1.1.0
 // https://github.com/Liulo-1st/sheeps-world · Basiert auf Aura domu von krystianokris (https://github.com/krystianokris/aura-domu) · Lizenz MIT
 // Instalacja: HACS (benutzerdefiniertes Repository, Kategorie Dashboard) albo ręcznie:
 //   1) skopiuj dist/sheeps-world.js do /config/www/sheeps-world.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.0.0 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.1.0 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:sheeps-world`
 // Pełny przykład konfiguracji: examples/sheeps-world.yaml i README.
 const AURA_CSS = `
@@ -1196,6 +1196,23 @@ const EN = {
   'Czujnik mocy':'Power sensor',
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
+  // Sheep’s World: Standard für alle Geräte
+  'To urządzenie używa teraz standardu.':'This device now uses the default.',
+  'Stuknij ponownie, aby zapisać standard i zresetować odstępstwa na wszystkich urządzeniach.':'Tap again to save the default and reset deviations on all devices.',
+  'Stuknij ponownie, aby zapisać standard dla wszystkich urządzeń.':'Tap again to save the default for all devices.',
+  'Nie udało się zapisać standardu. Potrzebne są uprawnienia administratora.':'Could not save the default. Administrator rights are required.',
+  'Zapisano standard dla wszystkich urządzeń.':'Saved as the default for all devices.',
+  'Brak standardu':'No default yet',
+  'Standard dla wszystkich urządzeń':'Default for all devices',
+  'Zapisany':'Saved',
+  'Własne odstępstwa na tym urządzeniu':'Own deviations on this device',
+  'Zapisuje wszystkie ustawienia tego urządzenia (bez motywu i języka) jako standard dla każdego urządzenia i użytkownika. Własne zmiany na urządzeniu mają tam pierwszeństwo.':'Saves all settings of this device (except theme and language) as the default for every device and user. Changes made on a device take priority there.',
+  'Standard ustawia administrator. Własne zmiany na tym urządzeniu mają pierwszeństwo.':'An administrator sets the default. Changes made on this device take priority.',
+  'Zresetuj odstępstwa na wszystkich urządzeniach':'Reset deviations on all devices',
+  'Każde urządzenie raz porzuca swoje ustawienia i przejmuje standard.':'Every device drops its own settings once and takes over the default.',
+  'Zapisz jako standard dla wszystkich urządzeń':'Save as default for all devices',
+  'Przywróć standard':'Restore default',
+  'Stuknij ponownie, aby przywrócić standard na tym urządzeniu.':'Tap again to restore the default on this device.',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -1330,6 +1347,15 @@ const safePic = url => { const u = String(url || '').trim(); return /^\/(?!\/)/.
 // sekcje, których wpisy są obiektami: zmiany śledzone pole po polu (nazwa i ukrycie z dwóch urządzeń nie kolidują)
 const FIELD_SECTIONS = ['entities','rooms'];
 const prefsCount = p => PREF_SECTIONS.reduce((n,k)=>n + Object.keys(p?.[k] || {}).length,0);
+// Sheep’s World: Standard für alle Geräte (HA-Systemdaten, Schreiben nur Administrator). Neben den Abschnitten oben
+// enthält er unter `device` die Einstellungen, die sonst nur im Browser liegen; Design und Sprache bleiben pro Gerät.
+// Reihenfolge beim Lesen: eigene Einstellung im Browser → Standard → YAML des Dashboards → eingebauter Wert
+const DEVICE_KEYS = ['nav','header','scale','cards','mediapins','roommenu','tabs','taborder','clock','anim','energy-costs','secsections','sechero','camlive','calendar-details-hidden'];
+const isDeviceKey = k => typeof k === 'string' && (DEVICE_KEYS.some(x=>k === `sheeps-world:${x}`) || /^sheeps-world:hero-size:[a-z]+$/.test(k));
+let STD_DEVICE = {};
+const cleanDevice = v => isObj(v) ? Object.fromEntries(Object.entries(v).filter(([k,x])=>isDeviceKey(k) && typeof x === 'string' && x.length <= 4000).slice(0,60)) : {};
+const devGet = k => { let v = null; try { v = localStorage.getItem(k); } catch {} return v != null ? v : Object.hasOwn(STD_DEVICE,k) ? STD_DEVICE[k] : null; };
+const stdInfo = v => isObj(v?._std) && typeof v._std.id === 'string' && v._std.id ? {id:v._std.id.slice(0,60),at:Number(v._std.at) || 0,by:typeof v._std.by === 'string' ? v._std.by.slice(0,80) : '',force:v._std.force === true} : null;
 // pojazdy: integracje samochodowe i producenci aut; encje auta nie trafiają do pokoi, rolet, ochrony ani temperatury domu
 const VEHICLE_PLATFORMS = /^(tesla_fleet|teslemetry|tessie|tesla_custom|bmw_connected_drive|mercedes_me|mbapi2020|volvo|volvooncall|kia_uvo|hyundai_kia_connect|renault|myskoda|skodaconnect|volkswagencarnet|volkswagen_we_connect_id|audiconnect|polestar_api|fordpass|toyota|nissan_leaf|psa_car_controller|stellantis_vehicles|mg_saic|byd|rivian|smartcar|porscheconnect|jlrincontrol|subaru|mazda)$/;
 const CAR_MAKERS = /^(tesla|bmw|mini|mercedes|volvo|kia|hyundai|renault|dacia|skoda|volkswagen|vw|audi|seat|cupra|porsche|polestar|ford|toyota|lexus|nissan|peugeot|citroen|opel|fiat|jeep|mg|byd|rivian|lucid|subaru|mazda|honda|jaguar|land rover|genesis|zeekr|xpeng|nio)\b/;
@@ -1940,26 +1966,26 @@ class SheepsWorld extends HTMLElement {
   // animacje: `idle_animations` (sekundy bez dotyku, domyślnie 120; 0 = zawsze; false = bez pętli) albo wybór urządzenia w Ustawieniach
   navMode() {
     let v = null;
-    try { v = localStorage.getItem('sheeps-world:nav'); } catch {}
+    try { v = devGet('sheeps-world:nav'); } catch {}
     return ['top','side','bottom'].includes(v) ? v : ['side','bottom'].includes(this.config?.nav) ? this.config.nav : 'top';
   }
   // wielkość górnej części Domu: auto = zmniejsza się, żeby karty „Teraz” zmieściły się na niskim, szerokim ekranie
   headerMode() {
     let v = null;
-    try { v = localStorage.getItem('sheeps-world:header'); } catch {}
+    try { v = devGet('sheeps-world:header'); } catch {}
     return HEADER_MODES.includes(v) ? v : HEADER_MODES.includes(this.config?.home_header) ? this.config.home_header : 'auto';
   }
   // skala całej karty na tym ekranie w procentach (80–120)
   screenScale() {
     let v = null;
-    try { v = localStorage.getItem('sheeps-world:scale'); } catch {}
+    try { v = devGet('sheeps-world:scale'); } catch {}
     const ok = x => SCALES.includes(Number(x)) && x !== null && x !== '' && typeof x !== 'boolean';
     return (ok(v) ? Number(v) : ok(this.config?.scale) ? Number(this.config.scale) : 100) / 100;
   }
   // karty „Teraz”: `overview` z konfiguracji to ustawienie domyślne, kolejność i widoczność zapamiętuje to urządzenie
   cardPrefs() {
     let v = null;
-    try { v = JSON.parse(localStorage.getItem('sheeps-world:cards') || 'null'); } catch {}
+    try { v = JSON.parse(devGet('sheeps-world:cards') || 'null'); } catch {}
     return {order:isObj(v) && Array.isArray(v.order) ? v.order : [],on:isObj(v) && isObj(v.on) ? v.on : {}};
   }
   homeCards() {
@@ -2023,7 +2049,7 @@ class SheepsWorld extends HTMLElement {
     // długie powitanie albo dużo znaczników: treść nie mieści się w wyliczonej wysokości, więc bierzemy ciaśniejszy układ
     while (level < 2 && parseFloat(getComputedStyle(stage).height) > want + 1) set(want,++level);
   }
-  animPref() { try { const v = localStorage.getItem('sheeps-world:anim'); return ['on','idle','off'].includes(v) ? v : null; } catch { return null; } }
+  animPref() { try { const v = devGet('sheeps-world:anim'); return ['on','idle','off'].includes(v) ? v : null; } catch { return null; } }
   animMode() { const c = this.config?.idle_animations; return this.animPref() || (c === false ? 'off' : c === 0 ? 'on' : 'idle'); }
   idleDelay() { const c = Number(this.config?.idle_animations); return Number.isFinite(c) && c > 0 ? c * 1000 : 120000; }
   setIdle(still) {
@@ -2569,7 +2595,7 @@ class SheepsWorld extends HTMLElement {
   // przyciski na Domu: wybór tego ekranu, domyślnie `media_pins` z konfiguracji; tylko widoczne odtwarzacze, najwyżej 3
   mediaPins() {
     let v = null;
-    try { v = JSON.parse(localStorage.getItem('sheeps-world:mediapins') || 'null'); } catch {}
+    try { v = JSON.parse(devGet('sheeps-world:mediapins') || 'null'); } catch {}
     const ok = new Set(this.mediaRows().filter(m=>!m.hidden).map(m=>m.row.id));
     const list = Array.isArray(v) ? v : Array.isArray(this.config?.media_pins) ? this.config.media_pins : [];
     return [...new Set(list.filter(id=>typeof id === 'string' && ok.has(id)))].slice(0,MEDIA_PINS);
@@ -2647,7 +2673,7 @@ class SheepsWorld extends HTMLElement {
   // Nie ma tu bram, drzwi, zamków ani nierozpoznanych napędów. Opcje powstają od nowa przy każdym stuknięciu.
   roomMenu() {
     let v = null;
-    try { v = localStorage.getItem('sheeps-world:roommenu'); } catch {}
+    try { v = devGet('sheeps-world:roommenu'); } catch {}
     return v === 'on' || v === 'off' ? v === 'on' : this.config?.room_menu === true;
   }
   canDim(row) {
@@ -3861,12 +3887,12 @@ class SheepsWorld extends HTMLElement {
   }
   // ukryte zakładki: `hidden_tabs` z konfiguracji to ustawienie domyślne, a przełączniki w Ustawieniach
   // zapisują wybór tego urządzenia w localStorage (jak motyw) — karta nigdy nie zapisuje konfiguracji pulpitu
-  tabPrefs() { try { return JSON.parse(localStorage.getItem('sheeps-world:tabs') || '{}') || {}; } catch { return {}; } }
+  tabPrefs() { try { return JSON.parse(devGet('sheeps-world:tabs') || '{}') || {}; } catch { return {}; } }
   // kolejność zakładek: wybór tego ekranu, potem `tab_order` z konfiguracji; Dom zawsze pierwszy, Ustawienia ostatnie
   tabOrder() {
     const known = Object.keys(tabNames), list = v => Array.isArray(v) ? v.filter(k=>typeof k === 'string' && known.includes(k)) : [];
     let v = null;
-    try { v = JSON.parse(localStorage.getItem('sheeps-world:taborder') || 'null'); } catch {}
+    try { v = JSON.parse(devGet('sheeps-world:taborder') || 'null'); } catch {}
     return [...new Set([...list(v),...list(this.config?.tab_order),...known])];
   }
   moveTab(act,key) {
@@ -4032,7 +4058,7 @@ class SheepsWorld extends HTMLElement {
   }
 
   // format godzin: wybór na tym urządzeniu, a domyślnie profil użytkownika HA (12 h, 24 h, jak w języku / systemie)
-  clockMode() { let v = null; try { v = localStorage.getItem('sheeps-world:clock'); } catch {} return ['12','24'].includes(v) ? v : 'auto'; }
+  clockMode() { let v = null; try { v = devGet('sheeps-world:clock'); } catch {} return ['12','24'].includes(v) ? v : 'auto'; }
   hour12() {
     const m = this.clockMode(), ha = String(this._hass?.locale?.time_format || '');
     if (m !== 'auto') return m === '12';
@@ -4080,7 +4106,7 @@ class SheepsWorld extends HTMLElement {
   /* ---------- wspólne klocki ---------- */
   pageHeroSize(key) {
     let saved = this.pageHeroSizes?.[key];
-    if (saved == null) try { saved = localStorage.getItem(`sheeps-world:hero-size:${key}`); } catch {}
+    if (saved == null) try { saved = devGet(`sheeps-world:hero-size:${key}`); } catch {}
     // Osoby: `persons_header: none` chowa obrazek domyślnie (wybór z koła zębatego na ekranie dalej wygrywa)
     return Object.hasOwn(heroSizes,saved) ? saved : key === 'persons' && this.config?.persons_header === 'none' ? 'hidden' : 'large';
   }
@@ -4771,7 +4797,7 @@ class SheepsWorld extends HTMLElement {
 
   energyCostConfig() {
     let local = null;
-    try { local = JSON.parse(localStorage.getItem('sheeps-world:energy-costs') || 'null'); } catch {}
+    try { local = JSON.parse(devGet('sheeps-world:energy-costs') || 'null'); } catch {}
     const raw = {...this.config?.energy_page?.costs,...(isObj(local) ? local : {})};
     const price = costNumber(raw.price);
     // bez panelu Energia HA i bez własnego wyboru: statystyki wykryte automatycznie
@@ -4787,7 +4813,7 @@ class SheepsWorld extends HTMLElement {
   // reset: zapisujemy tylko chwilę startu, a koszty i zużycie od tej chwili liczy HA ze swoich statystyk
   setCostSince(value) {
     let cur = null;
-    try { cur = JSON.parse(localStorage.getItem('sheeps-world:energy-costs') || 'null'); } catch {}
+    try { cur = JSON.parse(devGet('sheeps-world:energy-costs') || 'null'); } catch {}
     const next = {...(isObj(cur) ? cur : {})};
     if (value) next.since = value; else delete next.since;
     try { localStorage.setItem('sheeps-world:energy-costs',JSON.stringify(next)); } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
@@ -4799,14 +4825,14 @@ class SheepsWorld extends HTMLElement {
   setCostStat(key,val) {
     if (!['grid','home','cost'].includes(key) || val && val !== 'none' && !costStat(val)) return;
     let cur = null;
-    try { cur = JSON.parse(localStorage.getItem('sheeps-world:energy-costs') || 'null'); } catch {}
+    try { cur = JSON.parse(devGet('sheeps-world:energy-costs') || 'null'); } catch {}
     const next = {...(isObj(cur) ? cur : {}),[key]:val === 'none' ? '' : val || null};
     try { localStorage.setItem('sheeps-world:energy-costs',JSON.stringify(next)); } catch { this.toast(T('Nie udało się zapisać ustawień kosztów.')); return; }
     this.queue();
   }
   saveEnergyCostConfig(data) {
     let saved = null;
-    try { saved = JSON.parse(localStorage.getItem('sheeps-world:energy-costs') || 'null'); } catch {}
+    try { saved = JSON.parse(devGet('sheeps-world:energy-costs') || 'null'); } catch {}
     const keep = k => isObj(saved) && typeof saved[k] === 'string' ? (saved[k] === '' ? 'none' : saved[k]) : '';
     const input = Object.fromEntries(['price','currency','grid','home','cost'].map(key=>[key,data.has(key) ? String(data.get(key) ?? '').trim() : keep(key)]));
     const fields = ['grid','home','cost'];
@@ -5425,7 +5451,7 @@ class SheepsWorld extends HTMLElement {
   /* ---------- zakładka Ochrona ---------- */
   secPrefs() {
     let v = null;
-    try { v = JSON.parse(localStorage.getItem('sheeps-world:secsections') || 'null'); } catch {}
+    try { v = JSON.parse(devGet('sheeps-world:secsections') || 'null'); } catch {}
     return {order:isObj(v) && Array.isArray(v.order) ? v.order : [],off:isObj(v) && isObj(v.off) ? v.off : {}};
   }
   secSections() {
@@ -5441,13 +5467,13 @@ class SheepsWorld extends HTMLElement {
     try { localStorage.setItem('sheeps-world:secsections',JSON.stringify({order:list.map(c=>c.key),off:Object.fromEntries(list.filter(c=>!c.on).map(c=>[c.key,true]))})); } catch {}
     this.queue();
   }
-  secHero() { try { const v = localStorage.getItem('sheeps-world:sechero'); return ['large','small','hidden'].includes(v) ? v : 'large'; } catch { return 'large'; } }
+  secHero() { try { const v = devGet('sheeps-world:sechero'); return ['large','small','hidden'].includes(v) ? v : 'large'; } catch { return 'large'; } }
   secJump(key) {
     const el = this.shadowRoot.querySelector(`#security [data-sec="${key}"]`);
     if (el) el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
     else if (key !== 'guard') this.toast(T('Ta sekcja jest ukryta. Pokażesz ją w „Dostosuj”.'));
   }
-  camLive() { try { return localStorage.getItem('sheeps-world:camlive') === 'on'; } catch { return false; } }
+  camLive() { try { return devGet('sheeps-world:camlive') === 'on'; } catch { return false; } }
   renderSecurity() {
     const cfg = this.securityConfig() || {};
     const groupOf = key => listOf(cfg[key]).map(item=>({item,row:this.row(item.entity)}));
@@ -5718,7 +5744,7 @@ class SheepsWorld extends HTMLElement {
   }
   hideCalendarDetails() {
     if (this.calendarDetailsHidden == null) {
-      try { this.calendarDetailsHidden = localStorage.getItem('sheeps-world:calendar-details-hidden') === 'true'; }
+      try { this.calendarDetailsHidden = devGet('sheeps-world:calendar-details-hidden') === 'true'; }
       catch { this.calendarDetailsHidden = false; }
     }
     return this.calendarDetailsHidden;
@@ -6247,6 +6273,14 @@ class SheepsWorld extends HTMLElement {
       ${this.prefsPanel === 'export' ? `<pre class="gen-yaml">${escapeHTML(exportText)}</pre>` : ''}
       ${this.prefsPanel === 'import' ? `<textarea class="prefs-in gen-yaml" rows="6" spellcheck="false" aria-label="${escapeHTML(T('Wklej kopię ustawień'))}" placeholder="{ &quot;v&quot;: 1, … }"></textarea><div class="device-actions"><button class="mini" data-act="prefs-apply">${icon('spark')}${T('Wczytaj')}</button></div>` : ''}
     </div></article>`;
+    const std = stdInfo(store.system), ownN = this.ownDeviceKeys().length + prefsCount(store.user);
+    const stdWhen = std ? `${new Date(std.at).toLocaleString(loc(),{dateStyle:'medium',timeStyle:'short',timeZone:this._hass?.config?.time_zone})}${std.by ? ` · ${std.by}` : ''}` : T('Brak standardu');
+    const stdTile = admin || std ? `<article class="tile wide-tile std-tile"><span class="label">${icon('home')}${T('Standard dla wszystkich urządzeń')}</span><div class="card-body">
+      <div class="device-rows">${row('Zapisany',stdWhen)}${row('Własne odstępstwa na tym urządzeniu',String(ownN))}</div>
+      <p class="note-line">${T(admin ? 'Zapisuje wszystkie ustawienia tego urządzenia (bez motywu i języka) jako standard dla każdego urządzenia i użytkownika. Własne zmiany na urządzeniu mają tam pierwszeństwo.' : 'Standard ustawia administrator. Własne zmiany na tym urządzeniu mają pierwszeństwo.')}</p>
+      ${admin ? `<div class="f1-row"><div><b>${T('Zresetuj odstępstwa na wszystkich urządzeniach')}</b><small>${T('Każde urządzenie raz porzuca swoje ustawienia i przejmuje standard.')}</small></div><button class="toggle" data-act="std-force" aria-pressed="${Boolean(this.stdForce)}" aria-label="${escapeHTML(T('Zresetuj odstępstwa na wszystkich urządzeniach'))}">${icon('power')}</button></div>` : ''}
+      <div class="device-actions">${admin ? `<button class="mini${this.lockArm === 'std-save' ? ' arm' : ''}" data-act="std-save">${icon('spark')}${T('Zapisz jako standard dla wszystkich urządzeń')}</button>` : ''}${std && ownN ? `<button class="mini${this.lockArm === 'std-reset' ? ' arm' : ''}" data-act="std-reset">${icon('arrow')}${T('Przywróć standard')}</button>` : ''}</div>
+    </div></article>` : '';
     const devMode = this.devFilter || 'changed';
     const devs = `<article class="tile wide-tile"><span class="label">${icon('device')}${T('Urządzenia w Sheep’s World')}</span><div class="card-body">
       <p class="note-line">${T('Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.')}</p>
@@ -6262,7 +6296,7 @@ class SheepsWorld extends HTMLElement {
         ${jump('screen','Ten ekran','sun')}${jump('home','Karty na Domu','home')}${jump('tabs','Zakładki w menu','rooms')}${jump('devices','Urządzenia w Sheep’s World','device')}
       </nav>
       <div class="settings-top">${section('screen',screen)}<div class="settings-side">${dash}${ha}${calendarTile}</div></div>
-      ${section('home',homeTile + homeData)}${section('tabs',tabs)}${roomTile}${this.houseTempTile()}${energyTile}${aura}${section('devices',devs)}${gen}
+      ${section('home',homeTile + homeData)}${section('tabs',tabs)}${roomTile}${this.houseTempTile()}${energyTile}${section('standard',stdTile)}${aura}${section('devices',devs)}${gen}
     </div>`);
     if (typed != null && this.$('.prefs-in') && !this.$('.prefs-in').value) this.$('.prefs-in').value = typed;
     if (this.signatures['#settings-body'] !== before) { delete this.signatures['#dev-list']; const box = this.$('.dev-search'); if (box) box.value = this.devQuery || ''; }
@@ -6303,12 +6337,74 @@ class SheepsWorld extends HTMLElement {
     if (this.store && this.storeFor !== this.localKey()) { this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; }
     if (!this.store) {
       this.storeFor = this.localKey();
-      this.store = {user:this.localPrefs(),system:normPrefs(null),status:'local'};
+      this.store = {user:this.localPrefs(),system:this.loadStdCache(),status:'local'};
       try { this.prefsDirty = new Map((JSON.parse(localStorage.getItem(`${this.localKey()}:dirty`) || '[]') || []).filter(x=>Array.isArray(x) && x.length === 2).map(([k,v])=>[String(k),v === null ? undefined : v])); } catch { this.prefsDirty = new Map(); }
     }
     return this.store;
   }
   deviceId() { return this.device ||= Math.random().toString(36).slice(2,10); }
+  /* ---------- Standard für alle Geräte ---------- */
+  stdKey() { return `${this.prefsKey()}:std`; }
+  // letzter bekannter Standard aus dem Browser: gilt schon vor der ersten Antwort von Home Assistant
+  loadStdCache() {
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem(this.stdKey()) || 'null'); } catch {}
+    STD_DEVICE = cleanDevice(v?.device);
+    return normPrefs(v);
+  }
+  stdSeen() { try { return localStorage.getItem(`${this.prefsKey()}:std-seen`); } catch { return null; } }
+  ownDeviceKeys() {
+    const out = [];
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (isDeviceKey(k)) out.push(k); } } catch {}
+    return out;
+  }
+  gotStandard(value) {
+    const store = this.ensureStore();
+    store.system = normPrefs(value);
+    STD_DEVICE = cleanDevice(value?.device);
+    try { if (value == null) localStorage.removeItem(this.stdKey()); else localStorage.setItem(this.stdKey(),JSON.stringify(value)); } catch {}
+    this.forgetDeviceCache();
+    // „Abweichungen auf allen Geräten zurücksetzen“: jedes Gerät verwirft seine eigenen Einstellungen einmal je Standard
+    const std = stdInfo(value);
+    if (std?.force && std.id !== this.stdSeen()) this.dropOwn(std.id,false);
+  }
+  forgetDeviceCache() {
+    this.pageHeroSizes = undefined;
+    this.calendarDetailsHidden = null;
+    for (const page of resizableHeroTabs) this.applyPageHeroSize(page);
+  }
+  // eigene Abweichungen verwerfen: Geräte-Einstellungen in diesem Browser und die des HA-Kontos. Beim erzwungenen
+  // Standard (id) das Konto nur einmal: ein zweites Gerät desselben Kontos löscht danach gemachte Änderungen nicht
+  dropOwn(id,toast = true) {
+    for (const k of this.ownDeviceKeys()) try { localStorage.removeItem(k); } catch {}
+    const store = this.ensureStore(), seen = store.user._std_seen;
+    if (id ? seen !== id : prefsCount(store.user) > 0) {
+      const keep = id || (typeof seen === 'string' ? seen : undefined);
+      this.setPrefs(()=>normPrefs(keep ? {_std_seen:keep} : null),true);
+    }
+    if (id) try { localStorage.setItem(`${this.prefsKey()}:std-seen`,id); } catch {}
+    this.forgetDeviceCache();
+    this.invalidate(); this.queue();
+    if (toast) this.toast(T('To urządzenie używa teraz standardu.'));
+  }
+  // alle Einstellungen dieses Geräts (ohne Design und Sprache) als Standard für jedes Gerät und jeden Benutzer
+  async saveStandard() {
+    if (!this._hass?.user?.is_admin || !this._hass?.callWS) return;
+    const force = Boolean(this.stdForce);
+    if (!this.armTap('std-save')) { this.toast(T(force ? 'Stuknij ponownie, aby zapisać standard i zresetować odstępstwa na wszystkich urządzeniach.' : 'Stuknij ponownie, aby zapisać standard dla wszystkich urządzeń.')); return; }
+    const store = this.ensureStore(), merged = mergePrefs(store.system,store.user), device = {};
+    for (const k of [...DEVICE_KEYS.map(x=>`sheeps-world:${x}`),...resizableHeroTabs.map(page=>`sheeps-world:hero-size:${page}`)]) { const v = devGet(k); if (v != null) device[k] = v; }
+    const id = `${Date.now().toString(36)}.${this.deviceId()}`;
+    const value = {v:1,...Object.fromEntries(PREF_SECTIONS.map(sec=>[sec,merged[sec]])),device:cleanDevice(device),_std:{id,at:Date.now(),by:String(this._hass.user.name || '').slice(0,80),force}};
+    try { await this._hass.callWS({type:'frontend/set_system_data',key:this.prefsKey(),value}); }
+    catch { this.toast(T('Nie udało się zapisać standardu. Potrzebne są uprawnienia administratora.')); return; }
+    this.stdForce = false;
+    // dieses Gerät folgt ab jetzt selbst dem Standard (der enthält ja genau seine Einstellungen)
+    try { localStorage.setItem(`${this.prefsKey()}:std-seen`,id); } catch {}
+    this.gotStandard(value);
+    this.dropOwn(id,false);
+    this.toast(T('Zapisano standard dla wszystkich urządzeń.'));
+  }
   // czy wersja ustawień zawiera nasze zmiany (sekcja + klucz → wartość; undefined = usunięte)
   hasChanges(value,dirty) { return !this.lostChanges(value,dirty).length; }
   // zmiany (sekcja/id/pole), których brak w danej wersji ustawień
@@ -6388,7 +6484,7 @@ class SheepsWorld extends HTMLElement {
       store.user = this.prefsDirty?.size ? this.applyDirty(normPrefs(value),this.prefsDirty) : normPrefs(value);
       this.mirrorPrefs();
       if (this.prefsDirty?.size) this.prefsTimer = setTimeout(()=>void this.savePrefs(),600);
-    } else store.system = normPrefs(value);
+    } else this.gotStandard(value);
     this.prefsCache = null;
     this.invalidate(); this.queue();
   }
@@ -6510,12 +6606,8 @@ class SheepsWorld extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','anim','tabs','taborder','header','scale','cards','roommenu','mediapins']) try { localStorage.removeItem(`sheeps-world:${k}`); } catch {}
-    this.pageHeroSizes = undefined;
-    for (const page of resizableHeroTabs) {
-      try { localStorage.removeItem(`sheeps-world:hero-size:${page}`); } catch {}
-      this.applyPageHeroSize(page);
-    }
+    for (const k of ['sheeps-world:theme','sheeps-world:lang',...this.ownDeviceKeys()]) try { localStorage.removeItem(k); } catch {}
+    this.forgetDeviceCache();
     this.themeMode = 'auto';
     this.navOpen = false;
     this.applyLang();
@@ -6637,6 +6729,9 @@ class SheepsWorld extends HTMLElement {
     if (act === 'heat-mode') void this.heatMode(button.dataset.mode);
     if (act === 'gen-toggle') { this.showGen = !this.showGen; this.queue(); }
     if (act === 'gen-copy') void this.copyText(this.genYaml);
+    if (act === 'std-save') void this.saveStandard();
+    if (act === 'std-force') { this.stdForce = !this.stdForce; this.queue(); }
+    if (act === 'std-reset') { if (this.armTap('std-reset')) this.dropOwn(null); else this.toast(T('Stuknij ponownie, aby przywrócić standard na tym urządzeniu.')); }
     if (act === 'prefs-export') { this.prefsPanel = this.prefsPanel === 'export' ? null : 'export'; if (this.prefsPanel) void this.copyText(this.prefsExport || '{}','Skopiowano kopię ustawień do schowka',()=>{}); this.queue(); }
     if (act === 'prefs-import') { this.prefsPanel = this.prefsPanel === 'import' ? null : 'import'; this.queue(); }
     if (act === 'prefs-apply') this.importPrefs(this.$('.prefs-in')?.value);
@@ -6924,7 +7019,7 @@ class SheepsWorld extends HTMLElement {
   }
 }
 
-console.info('%c SHEEP’S WORLD %c v1.0.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c SHEEP’S WORLD %c v1.1.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('sheeps-world')) {
   customElements.define('sheeps-world',SheepsWorld);
   window.customCards = window.customCards || [];

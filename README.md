@@ -8,13 +8,14 @@ Sheep’s World ist eine eigene Version von [Aura domu](https://github.com/kryst
 
 ## Unterschiede zum Original
 
-| | Aura domu 0.19.3 | Sheep’s World 1.0.0 |
+| | Aura domu 0.19.3 | Sheep’s World 1.1 |
 |---|---|---|
 | Kartentyp | `custom:aura-domu` | `custom:sheeps-world` |
 | Datei | `aura-domu.js` | `sheeps-world.js` |
 | Sport (Formel 1, Fußball) | ja | entfernt |
 | Sprachen | 11 | Polnisch (Original), Deutsch, Englisch |
 | Auswahlmenüs als Schnellaktion | nein | ja (`input_select`, `select`) |
+| Einstellungen für alle Geräte | nein | ja, „Als Standard für alle Geräte speichern“ |
 
 Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert seine Einstellungen unter eigenen Schlüsseln (`sheeps-world:…` im Browser, `sheeps-world.<pulpit>` im HA-Benutzerkonto) und übernimmt nichts von Aura.
 
@@ -26,7 +27,7 @@ Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert se
 
 ### Manuell
 1. `dist/sheeps-world.js` nach `/config/www/sheeps-world.js` kopieren.
-2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.0.0`, Typ **JavaScript-Modul**.
+2. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**: `/local/sheeps-world.js?v=1.1.0`, Typ **JavaScript-Modul**.
 
 ### Dashboard anlegen
 1. **Einstellungen → Dashboards → Dashboard hinzufügen → Neues Dashboard von Grund auf**, Namen vergeben.
@@ -67,6 +68,23 @@ Festlegen lassen sich die Schnellaktionen in **Einstellungen → Schnellaktionen
       name: Sender
       icon: radio
 ```
+
+## Einstellungen für alle Geräte
+
+Normalerweise gelten Einstellungen nur dort, wo sie gemacht wurden: Startseiten-Karten, Tabs, Menü usw. pro Gerät, Schnellaktionen und Geräte-Anpassungen pro HA-Benutzer. Als Administrator kannst du sie für alle festlegen:
+
+1. Auf einem Gerät alles so einstellen, wie es überall sein soll.
+2. **Einstellungen → Standard für alle Geräte → Als Standard für alle Geräte speichern** (zweimal tippen).
+
+Danach gilt:
+
+- **Neue Geräte und Benutzer** starten mit genau diesen Einstellungen.
+- **Bestehende Geräte** übernehmen den Standard sofort für alles, was dort nie selbst geändert wurde.
+- **Eigene Änderungen** auf einem Gerät bleiben möglich und haben dort Vorrang. **Auf Standard zurücksetzen** verwirft sie wieder.
+- Mit **Abweichungen auf allen Geräten zurücksetzen** (vor dem Speichern einschalten) verwirft jedes Gerät beim nächsten Laden einmalig seine eigenen Einstellungen und übernimmt komplett den Standard.
+- **Design (hell/dunkel) und Sprache** bleiben immer pro Gerät.
+
+Der Standard liegt in Home Assistant (Systemdaten des Frontends, je Dashboard) und wird bei einer Änderung sofort an alle offenen Geräte verteilt. Die Reihenfolge ist: eigene Einstellung des Geräts → Standard → YAML des Dashboards → eingebauter Wert.
 
 ## Konfiguration
 

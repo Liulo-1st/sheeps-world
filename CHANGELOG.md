@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- **Standard für alle Geräte:** Administratoren speichern alle Einstellungen eines Geräts (Startseiten-Karten, Schnellaktionen, Tabs, Menü, Geräte-Anpassungen …, ohne Design und Sprache) als Standard für jedes Gerät und jeden Benutzer. Eigene Änderungen auf einem Gerät haben Vorrang, „Auf Standard zurücksetzen“ verwirft sie. Optional setzen alle Geräte ihre Abweichungen einmalig zurück.
+- `#reset` setzt jetzt alle Einstellungen des Geräts zurück (auch Uhr, Sicherheit, Kameras, Energiekosten, Kalender).
+- Personen-Test hängt nicht mehr vom Datum ab.
+
 ## 1.0.0
 
 Erste Version von **Sheep’s World**, abgeleitet von [Aura domu](https://github.com/krystianokris/aura-domu) v0.19.3 (MIT).

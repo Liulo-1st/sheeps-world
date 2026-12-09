@@ -22,7 +22,7 @@ export function loadCard() {
     HTMLElement: FakeElement,
     customElements: {get: n => defined[n], define: (n, c) => { defined[n] = c; }},
     matchMedia: () => ({matches:false, addEventListener(){}, removeEventListener(){}}),
-    localStorage: {getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k)},
+    localStorage: {getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k), get length() { return store.size; }, key: i => [...store.keys()][i] ?? null},
     navigator: {language:'pl-PL'},
     location: {pathname:'/sheeps-world/dom', hash:''},
     document: {querySelector:()=>null, head:{append(){}}, createElement:()=>({dataset:{}}), addEventListener(){}, removeEventListener(){}, hidden:false},

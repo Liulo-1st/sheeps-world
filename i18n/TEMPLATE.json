@@ -911,6 +911,22 @@
     "Ogień": "Fire",
     "Gotowanie": "Cooking",
     "Kąpiel": "Bath",
-    "Pranie": "Laundry"
+    "Pranie": "Laundry",
+    "To urządzenie używa teraz standardu.": "This device now uses the default.",
+    "Stuknij ponownie, aby zapisać standard i zresetować odstępstwa na wszystkich urządzeniach.": "Tap again to save the default and reset deviations on all devices.",
+    "Stuknij ponownie, aby zapisać standard dla wszystkich urządzeń.": "Tap again to save the default for all devices.",
+    "Nie udało się zapisać standardu. Potrzebne są uprawnienia administratora.": "Could not save the default. Administrator rights are required.",
+    "Zapisano standard dla wszystkich urządzeń.": "Saved as the default for all devices.",
+    "Brak standardu": "No default yet",
+    "Standard dla wszystkich urządzeń": "Default for all devices",
+    "Zapisany": "Saved",
+    "Własne odstępstwa na tym urządzeniu": "Own deviations on this device",
+    "Zapisuje wszystkie ustawienia tego urządzenia (bez motywu i języka) jako standard dla każdego urządzenia i użytkownika. Własne zmiany na urządzeniu mają tam pierwszeństwo.": "Saves all settings of this device (except theme and language) as the default for every device and user. Changes made on a device take priority there.",
+    "Standard ustawia administrator. Własne zmiany na tym urządzeniu mają pierwszeństwo.": "An administrator sets the default. Changes made on this device take priority.",
+    "Zresetuj odstępstwa na wszystkich urządzeniach": "Reset deviations on all devices",
+    "Każde urządzenie raz porzuca swoje ustawienia i przejmuje standard.": "Every device drops its own settings once and takes over the default.",
+    "Zapisz jako standard dla wszystkich urządzeń": "Save as default for all devices",
+    "Przywróć standard": "Restore default",
+    "Stuknij ponownie, aby przywrócić standard na tym urządzeniu.": "Tap again to restore the default on this device."
   }
 }
