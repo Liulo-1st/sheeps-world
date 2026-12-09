@@ -1,0 +1,14 @@
+# Aura domu — zakładka Kalendarz / Calendar tab
+# Bez sekcji `calendar` karta bierze wszystkie encje calendar.* (oprócz harmonogramu koszy).
+# Without a `calendar` section the card uses every calendar.* entity (except the bin schedule).
+
+type: custom:aura-domu
+calendar:
+  days: 14                       # ile dni do przodu (1–60) / how many days ahead
+  entities:
+    - entity: calendar.rodzina   # Google / CalDAV / Local Calendar…
+      name: Rodzina              # opcjonalnie / optional
+      color: '#5b8def'           # opcjonalnie / optional
+    - calendar.praca             # sama encja też wystarczy / an entity id alone is enough
+
+# calendar: false                # wyłącza zakładkę / turns the tab off
