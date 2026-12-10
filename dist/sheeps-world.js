@@ -1,8 +1,8 @@
-// Sheep’s World — karta Home Assistanta · v1.3.0
+// Sheep’s World — karta Home Assistanta · v1.3.1
 // https://github.com/Liulo-1st/sheeps-world · Basiert auf Aura domu von krystianokris (https://github.com/krystianokris/aura-domu) · Lizenz MIT
 // Instalacja: HACS (benutzerdefiniertes Repository, Kategorie Dashboard) albo ręcznie:
 //   1) skopiuj dist/sheeps-world.js do /config/www/sheeps-world.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.3.0 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/sheeps-world.js?v=1.3.1 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:sheeps-world`
 // Pełny przykład konfiguracji: examples/sheeps-world.yaml i README.
 const AURA_CSS = `
@@ -7257,7 +7257,7 @@ class SheepsWorld extends HTMLElement {
   }
 }
 
-console.info('%c SHEEP’S WORLD %c v1.3.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c SHEEP’S WORLD %c v1.3.1 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('sheeps-world')) {
   customElements.define('sheeps-world',SheepsWorld);
   window.customCards = window.customCards || [];
