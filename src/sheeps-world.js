@@ -716,7 +716,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .cal-day[aria-pressed=true]{background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 32%,transparent)}
 .cal-marks{display:flex;gap:3px;min-height:5px}.cal-marks i{width:5px;height:5px;border-radius:50%;background:var(--c)}
 .cal-day-rows{display:grid;gap:10px;width:100%}.cal-day-rows .bin-row{min-height:60px}.cal-day-rows .empty{margin:6px 0}
-.cal-next-head{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:500;margin:0 0 12px}.cal-next-head svg{width:18px;height:18px;color:var(--muted)}
+
 @media(max-width:900px){.cal-layout{grid-template-columns:1fr}}
 @media(max-width:900px){.cal-day{aspect-ratio:1.3}}
 @media(max-width:480px){.cal-grid{gap:4px}.cal-day{border-radius:10px;min-height:34px;gap:3px;font-size:12.5px}.cal-day.today > span:first-child{padding:1px 6px}}
@@ -1235,7 +1235,6 @@ const EN = {
   'Poprzedni miesiąc':'Previous month',
   'Następny miesiąc':'Next month',
   'Brak wydarzeń tego dnia.':'No events on this day.',
-  'Najbliższe dni':'Coming days',
   // Sheep’s World: Kalender auf Zuhause
   'Kalendarze na Domu':'Calendars on Home','Jak w zakładce Kalendarz':'Same as the Calendar tab','Karta „Kalendarz” na Domu: 3 najbliższe dni z wydarzeniami.':'“Calendar” card on Home: the next 3 days with events.',
 };
@@ -6009,7 +6008,7 @@ class SheepsWorld extends HTMLElement {
     if (!list) {
       const loading = T('Wczytuję kalendarz.');
       this.renderPageScene('calendar','Następne wydarzenie',loading);
-      this.setHTML('#calendar-body',`${monthView}<p class="empty">${loading}</p>`);
+      this.setHTML('#calendar-body',monthView);
       return;
     }
     const total = this.calIds().length, failed = this.calFailed || 0;
@@ -6020,17 +6019,8 @@ class SheepsWorld extends HTMLElement {
     const eventCount = list.length ? T('{x} w najbliższych {d} dniach',{x:plN(list.length,'wydarzenie','wydarzenia','wydarzeń'),d:days}) : '';
     this.renderPageScene('calendar','Następne wydarzenie',first ? (first.allDay ? date : this.time(first.t)) : T(failed && failed === total ? 'Brak odczytu' : 'Brak kolejnych wydarzeń'),
       first?.summary || '',[['calendar',first && !first.allDay ? date : ''],['calendar',eventCount],['clock',warn]],Boolean(first));
-    if (!list.length) { this.setHTML('#calendar-body',`${monthView}<p class="empty">${failed === total ? T('Brak odczytu kalendarza z Home Assistant.') : T('Brak wydarzeń w najbliższych {d} dniach.',{d:days})}</p>`); return; }
-    const by = new Map();
-    list.forEach(ev=>{ if (!by.has(ev.k)) by.set(ev.k,[]); by.get(ev.k).push(ev); });
-    let html = '';
-    for (const [k,evs] of by) {
-      const n = this.dayDiff(k);
-      const title = n === 0 ? T('Dziś') : n === 1 ? T('Jutro') : cap(this.binDate(k,{weekday:'long',day:'numeric',month:'long'}));
-      const rows = evs.map(ev=>this.calRow(ev,hidden)).join('');
-      html += this.block(title,'calendar',`<div class="bin-rows cal-list">${rows}</div>`);
-    }
-    this.setHTML('#calendar-body',`${monthView}<h2 class="cal-next-head">${icon('clock')}${escapeHTML(T('Najbliższe dni'))}</h2>${html}`);
+    // unter dem Monat nur noch ein Hinweis, wenn Home Assistant keinen Kalender liefern konnte
+    this.setHTML('#calendar-body',`${monthView}${total && failed === total ? `<p class="empty">${T('Brak odczytu kalendarza z Home Assistant.')}</p>` : ''}`);
   }
 
   /* ---------- jakość powietrza (zakładka Pogoda i ekran Dom) ---------- */

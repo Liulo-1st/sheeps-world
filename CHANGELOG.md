@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- **Kalender-Tab:** Die alte Liste „Nächste Tage“ unter der Monatsansicht ist entfernt. Die Termine stehen in der Tagesliste neben dem Monat.
 - **Kalender lädt schneller:** Zuhause, Kalender-Liste und laufender Monat teilen sich eine Abfrage je Kalender (vorher drei). Die zuletzt geladenen Termine stehen sofort da und werden im Hintergrund aktualisiert. Jeder Kalender erscheint, sobald er geladen ist; ein langsamer Kalender (z. B. iCloud über CalDAV) hält die anderen nicht mehr auf. Der Kalender wird schon auf Zuhause vorgeladen.
 
 ## 1.3.0

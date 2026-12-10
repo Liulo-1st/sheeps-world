@@ -16,7 +16,7 @@ Sheep’s World ist eine eigene Version von [Aura domu](https://github.com/kryst
 | Sprachen | 11 | Polnisch (Original), Deutsch, Englisch |
 | Auswahlmenüs als Schnellaktion | nein | ja (`input_select`, `select`) |
 | Einstellungen für alle Geräte | nein | ja, „Als Standard für alle Geräte speichern“ |
-| Kalender-Tab | Liste der nächsten Tage | zusätzlich Monatsansicht mit Tagesliste (Aufbau nach HausPanel) |
+| Kalender-Tab | Liste der nächsten Tage | Monatsansicht mit Tagesliste (Aufbau nach HausPanel) statt der Liste |
 | Kalender auf Zuhause | nächster Termin im oberen Bereich | eigene Karte „Kalender“: die nächsten 3 Tage mit Terminen, Kalender wählbar |
 
 Beide Karten können gleichzeitig installiert sein. Sheep’s World speichert seine Einstellungen unter eigenen Schlüsseln (`sheeps-world:…` im Browser, `sheeps-world.<pulpit>` im HA-Benutzerkonto) und übernimmt nichts von Aura.

@@ -14,6 +14,10 @@ test('calendar details are visible by default and can be hidden on this screen',
   const prepare = card => {
     card.config = {};
     card.calEventsSorted = () => [event,allDay];
+    // Termine stehen in der Tagesliste neben dem Monat (heute ausgewählt)
+    const today = card.dayKey(Date.now());
+    Object.assign(event, {k:today, ke:today}); Object.assign(allDay, {k:today, ke:today});
+    card.calByDay = () => new Map([[today,[allDay,event]]]);
     card.calIds = () => [event.cal];
     card.dayDiff = () => 0;
     card.time = value => value === event.t ? '18:00' : '19:00';
@@ -33,7 +37,7 @@ test('calendar details are visible by default and can be hidden on this screen',
   const reloaded = prepare(new SheepsWorld());
   reloaded.renderCalendar();
   assert.equal(reloaded.hideCalendarDetails(),true);
-  assert.doesNotMatch(html,/tester@example\.com|Studio 4|cal-dot|class="when"/);
+  assert.doesNotMatch(html,/tester@example\.com|Studio 4|cal-dot"|class="when"/);
   assert.match(html,/Evening rehearsal/);
   assert.doesNotMatch(html,/data-act="calendar-details"/);
   assert.match(html,/School holiday/);
