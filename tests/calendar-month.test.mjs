@@ -55,7 +55,7 @@ test('Termine je Tag: ganztägig über mehrere Tage (Ende exklusiv), zeitlich, �
   assert.equal(days.get('2026-12-23')[0].summary, 'Urlaub');
   assert.equal(days.has('2026-12-24'), false);
   assert.equal(days.has('2026-12-14'), false, 'Ende genau um Mitternacht gehört nicht zum nächsten Tag');
-  assert.ok(c.calls.every(u => /start=2026-11-29/.test(u)), 'lädt das ganze Raster mit einem Tag Reserve');
+  assert.ok(c.calls.every(u => decodeURIComponent(u.match(/start=([^&]+)/)[1]).slice(0,10) <= '2026-11-29' && decodeURIComponent(u.match(/end=([^&]+)/)[1]).slice(0,10) >= '2027-01-11'), 'lädt das ganze Raster mit einem Tag Reserve');
 });
 
 test('Ansicht: Punkte in Kalenderfarbe, heute markiert, gewählter Tag mit seinen Terminen', async () => {

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- **Kalender lädt schneller:** Zuhause, Kalender-Liste und laufender Monat teilen sich eine Abfrage je Kalender (vorher drei). Die zuletzt geladenen Termine stehen sofort da und werden im Hintergrund aktualisiert. Jeder Kalender erscheint, sobald er geladen ist; ein langsamer Kalender (z. B. iCloud über CalDAV) hält die anderen nicht mehr auf. Der Kalender wird schon auf Zuhause vorgeladen.
+
 ## 1.3.0
 
 - **Neue Karte „Kalender“ auf Zuhause** (Einstellungen → Karten auf der Startseite), aufgebaut wie die Kalenderkarte der Bubble Card: die nächsten 3 Tage, an denen Termine stehen, jeweils mit allen Terminen des Tages. Vergangene Termine von heute sind blass, laufende zeigen einen Fortschrittsbalken. Die Karte ist standardmäßig aus.

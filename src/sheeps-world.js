@@ -3681,6 +3681,7 @@ class SheepsWorld extends HTMLElement {
     if (people.length) chips.push(['person',T('W domu {n}/{m}',{n:people.filter(r=>r.state === 'home').length,m:people.length})]);
     const cs = this.coverSummary();
     const overviewKeys = this.homeCards().filter(c=>c.on).map(c=>c.key);
+    if (overviewKeys.includes('calendar') || this.tabVisible('calendar')) this.calPrefetch();
     if (cs && !overviewKeys.includes('covers')) chips.push(['blinds',cs.text]);
     const binsVisible = this.tabVisible('bins');
     const binNext = binsVisible ? this.binCollections()[0] : null;
@@ -5754,21 +5755,85 @@ class SheepsWorld extends HTMLElement {
     return Object.keys(S).filter(id=>id.startsWith('calendar.') && id !== bins && available({state:S[id]?.state}) && R[id]?.platform !== 'waste_collection_schedule' && !/waste_collection_schedule/.test(id) && !R[id]?.hidden && !R[id]?.hidden_by && !R[id]?.disabled_by).sort().map(entity=>({entity}));
   }
   calDays() { return Math.min(60,Math.max(1,Number(this.config?.calendar?.days) || 14)); }
-  async loadCalendar() {
-    const ids = this.calIds(), key = `${ids.map(x=>x.entity).join(',')}|${this.calDays()}`;
-    if (!ids.length || !this._hass?.callApi || this.calBusy || (this.calFor === key && Date.now() - this.calAt < 10 * 60e3)) return;
-    this.calBusy = true;
-    // doba zapasu z obu stron: dni i godziny liczymy potem w strefie czasowej HA, nie przeglądarki
-    const a = new Date(Date.now() - 864e5), b = new Date(Date.now() + (this.calDays() + 1) * 864e5);
-    let failed = 0;
-    const res = await Promise.all(ids.map((x,i)=>Promise.resolve(this._hass.callApi('GET',`calendars/${x.entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
-      .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:x,ci:i}))).catch(()=>{ failed++; return []; })));
-    this.calEvents = res.flat(); this.calFailed = failed; this.calFor = key; this.calAt = Date.now(); this.calBusy = false;
-    this.queue();
+  /* ---------- gemeinsamer Kalenderspeicher: eine Abfrage je Kalender für Zuhause, Liste und Monat ---------- */
+  // Manche Kalender (z. B. iCloud über CalDAV) holt Home Assistant bei jeder Abfrage live beim Anbieter: das dauert Sekunden.
+  // Darum: ein gemeinsamer Zeitraum für alle Ansichten, Anzeige sofort aus dem Browser-Speicher, Aktualisierung im Hintergrund,
+  // und jeder Kalender erscheint, sobald er da ist.
+  calWindow() {
+    const now = Date.now(), day = Math.floor(now / 864e5) * 864e5;
+    // vom Raster des laufenden Monats (bis 6 Tage vor dem 1.) bis 63 Tage voraus: deckt Zuhause, Liste und aktuellen Monat ab
+    return [Date.parse(`${this.dayKey(now).slice(0,7)}-01T00:00:00Z`) - 9 * 864e5,day + 63 * 864e5];
+  }
+  calCacheKey() { return `sheeps-world:calcache:${this._hass?.user?.id || 'x'}`; }
+  calCacheLoad() {
+    if (this.calCache) return this.calCache;
+    this.calCache = new Map(); this.calInflight = new Set(); this.calVer = 0;
+    try {
+      const v = JSON.parse(localStorage.getItem(this.calCacheKey()) || 'null');
+      // gespeicherte Termine gelten als veraltet: sofort zeigen, trotzdem neu laden
+      if (isObj(v)) for (const [id,e] of Object.entries(v)) if (isObj(e) && Array.isArray(e.events) && Number.isFinite(e.a) && Number.isFinite(e.b)) this.calCache.set(id,[{a:e.a,b:e.b,at:0,events:e.events}]);
+    } catch {}
+    return this.calCache;
+  }
+  calCacheSave() {
+    const [wa,wb] = this.calWindow(), out = {};
+    for (const [id,list] of this.calCache || []) {
+      const e = list.find(x=>x.a <= wa && x.b >= wb && x.at && !x.failed) || list.find(x=>x.at && !x.failed && x.b - x.a > 40 * 864e5);
+      if (e) out[id] = {a:e.a,b:e.b,events:e.events.slice(0,400).map(({summary,start,end,location})=>({summary,start,end,location}))};
+    }
+    try { localStorage.setItem(this.calCacheKey(),JSON.stringify(out)); } catch {}
+  }
+  calFetch(id,a,b) {
+    const key = `${id}|${a}|${b}`;
+    if (!this._hass?.callApi || this.calInflight.has(key)) return;
+    this.calInflight.add(key);
+    const done = (events,failed) => {
+      this.calInflight.delete(key);
+      const old = this.calCache.get(id) || [], keep = failed ? old.find(x=>x.a === a && x.b === b && x.events.length) : null;
+      const entry = keep ? {...keep,at:Date.now(),failed:true} : {a,b,at:Date.now(),events,failed};
+      this.calCache.set(id,[entry,...old.filter(x=>!(x.a === a && x.b === b))].slice(0,6));
+      this.calVer++;
+      if (!failed) this.calCacheSave();
+      this.queue();
+    };
+    Promise.resolve(this._hass.callApi('GET',`calendars/${id}?start=${encodeURIComponent(new Date(a).toISOString())}&end=${encodeURIComponent(new Date(b).toISOString())}`))
+      .then(list=>done(Array.isArray(list) ? list : [],false),()=>done([],true));
+  }
+  // Termine der Kalender `ids` im Zeitraum [a,b]: {list:[{id,ev}], waiting (noch gar nichts da), failed}
+  calGet(ids,a,b) {
+    const cache = this.calCacheLoad(), [wa,wb] = this.calWindow(), now = Date.now();
+    const inWin = a >= wa && b <= wb, fa = inWin ? wa : Math.floor(a / 864e5) * 864e5, fb = inWin ? wb : Math.ceil(b / 864e5) * 864e5;
+    void this.loadCalColors();
+    const list = []; let have = 0, failed = 0;
+    for (const id of ids) {
+      const entries = cache.get(id) || [];
+      const full = entries.find(e=>e.a <= a && e.b >= b);
+      const fresh = full && full.at && now - full.at < (full.failed ? 60e3 : 10 * 60e3);
+      if (!fresh) this.calFetch(id,fa,fb);
+      const shown = full || entries.filter(e=>e.a < b && e.b > a).sort((x,y)=>(Math.min(y.b,b) - Math.max(y.a,a)) - (Math.min(x.b,b) - Math.max(x.a,a)))[0];
+      if (!shown) continue;
+      have++;
+      if (shown.failed && !shown.events.length) failed++;
+      for (const ev of shown.events) {
+        const st = Date.parse(ev.start?.dateTime || ev.start?.date), en = Date.parse(ev.end?.dateTime || ev.end?.date || ev.start?.dateTime || ev.start?.date);
+        if (Number.isFinite(st) && st > b + 864e5 || Number.isFinite(en) && en < a - 864e5) continue;
+        list.push({id,ev});
+      }
+    }
+    return {list,waiting:ids.length > 0 && !have,failed,ver:this.calVer};
+  }
+  // lädt Zuhause, Liste und laufenden Monat schon im Hintergrund, damit der Kalender-Tab sofort Termine hat
+  calPrefetch() {
+    const ids = this.calAllIds();
+    if (ids.length) this.calGet(ids,...this.calWindow());
   }
   calEventsSorted() {
-    void this.loadCalendar();
-    if (this.calFor !== `${this.calIds().map(x=>x.entity).join(',')}|${this.calDays()}`) return null;
+    const ids = this.calIds();
+    const r = this.calGet(ids.map(x=>x.entity),Date.now() - 864e5,Date.now() + (this.calDays() + 1) * 864e5);
+    if (r.waiting) return null;
+    this.calFailed = r.failed;
+    const pos = new Map(ids.map((x,i)=>[x.entity,i]));
+    this.calEvents = r.list.map(({id,ev})=>({...ev,cal:ids[pos.get(id)],ci:pos.get(id)}));
     const today = this.dayKey(Date.now()), now = Date.now();
     // słowa z Ustawień: wydarzenia z nimi w nazwie są ukryte (wielkość liter i polskie znaki bez znaczenia)
     const hide = String(this.uiPrefs().cal_hide || '').split(',').map(w=>fold(w)).filter(w=>w.length >= 2);
@@ -5815,19 +5880,6 @@ class SheepsWorld extends HTMLElement {
     const off = (new Date(first).getUTCDay() - start + 7) % 7;
     return Array.from({length:42},(_,i)=>new Date(first + (i - off) * 864e5).toISOString().slice(0,10));
   }
-  async loadCalMonth() {
-    const ids = this.calIds(), month = this.calMonthKey(), grid = this.calGrid(month), key = `${ids.map(x=>x.entity).join(',')}|${month}`;
-    if (!ids.length || !this._hass?.callApi || this.calMonthBusy === key || (this.calMonthFor === key && Date.now() - this.calMonthAt < 10 * 60e3)) return;
-    this.calMonthBusy = key;
-    void this.loadCalColors();
-    // ein Tag Reserve auf beiden Seiten: die Tage zählen in der Zeitzone von HA, nicht des Browsers
-    const a = new Date(Date.parse(grid[0]) - 864e5), b = new Date(Date.parse(grid[41]) + 2 * 864e5);
-    const res = await Promise.all(ids.map((x,i)=>Promise.resolve(this._hass.callApi('GET',`calendars/${x.entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
-      .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:x,ci:i}))).catch(()=>[])));
-    if (this.calMonthBusy !== key) return;
-    this.calMonthEvents = res.flat(); this.calMonthFor = key; this.calMonthAt = Date.now(); this.calMonthBusy = null; this.calDayMap = null;
-    this.queue();
-  }
   // Termine je Tag (YYYY-MM-DD in der Zeitzone von HA); mehrtägige Termine stehen an jedem ihrer Tage
   calSpread(events,hideWords = '') {
     const hide = String(hideWords || '').split(',').map(w=>fold(w)).filter(w=>w.length >= 2), map = new Map();
@@ -5854,12 +5906,14 @@ class SheepsWorld extends HTMLElement {
     return map;
   }
   calByDay() {
-    void this.loadCalMonth();
-    const key = `${this.calIds().map(x=>x.entity).join(',')}|${this.calMonthKey()}`;
-    if (this.calMonthFor !== key) return null;
-    const hideWords = String(this.uiPrefs().cal_hide || ''), memo = `${key}|${this.calMonthAt}|${hideWords}`;
+    const ids = this.calIds(), month = this.calMonthKey(), grid = this.calGrid(month);
+    // ein Tag Reserve auf beiden Seiten: die Tage zählen in der Zeitzone von HA, nicht des Browsers
+    const r = this.calGet(ids.map(x=>x.entity),Date.parse(grid[0]) - 864e5,Date.parse(grid[41]) + 2 * 864e5);
+    if (r.waiting) return null;
+    const hideWords = String(this.uiPrefs().cal_hide || ''), memo = `${ids.map(x=>x.entity).join(',')}|${month}|${r.ver}|${hideWords}`;
     if (this.calDayMap?.memo === memo) return this.calDayMap.map;
-    const map = this.calSpread(this.calMonthEvents,hideWords);
+    const pos = new Map(ids.map((x,i)=>[x.entity,i]));
+    const map = this.calSpread(r.list.map(({id,ev})=>({...ev,cal:ids[pos.get(id)],ci:pos.get(id)})),hideWords);
     this.calDayMap = {memo,map};
     return map;
   }
@@ -5911,27 +5965,16 @@ class SheepsWorld extends HTMLElement {
     return own.length ? own : this.calIds().map(x=>x.entity);
   }
   calAllIds() { return [...new Set([...this.calIds().map(x=>x.entity),...this.homeCalIds()])]; }
-  async loadHomeCal() {
-    const ids = this.homeCalIds(), key = ids.join(',');
-    if (!ids.length || !this._hass?.callApi || this.homeCalBusy === key || (this.homeCalFor === key && Date.now() - this.homeCalAt < 10 * 60e3)) return;
-    this.homeCalBusy = key;
-    void this.loadCalColors();
-    // ab gestern (Zeitzone von HA) bis 60 Tage voraus, damit sich auch bei seltenen Terminen 3 Tage finden
-    const a = new Date(Date.now() - 864e5), b = new Date(Date.now() + 61 * 864e5), all = this.calAllIds();
-    const cfg = new Map(this.calIds().map(x=>[x.entity,x]));
-    let failed = 0;
-    const res = await Promise.all(ids.map(id=>Promise.resolve(this._hass.callApi('GET',`calendars/${id}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
-      .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:cfg.get(id) || {entity:id},ci:all.indexOf(id)}))).catch(()=>{ failed++; return []; })));
-    if (this.homeCalBusy !== key) return;
-    this.homeCalEvents = res.flat(); this.homeCalFailed = failed; this.homeCalFor = key; this.homeCalAt = Date.now(); this.homeCalBusy = null;
-    this.queue();
-  }
   // die nächsten 3 Tage mit Terminen; heute zählt, solange noch ein Termin läuft oder kommt, und zeigt dann auch die vergangenen
   homeCalDays() {
-    void this.loadHomeCal();
-    if (this.homeCalFor !== this.homeCalIds().join(',')) return null;
-    const hideWords = String(this.uiPrefs().cal_hide || ''), memo = `${this.homeCalFor}|${this.homeCalAt}|${hideWords}`;
-    if (this.homeCalMap?.memo !== memo) this.homeCalMap = {memo,map:this.calSpread(this.homeCalEvents,hideWords)};
+    const ids = this.homeCalIds(), r = this.calGet(ids,Date.now() - 864e5,Date.now() + 61 * 864e5);
+    if (r.waiting) return null;
+    this.homeCalFailed = r.failed;
+    const hideWords = String(this.uiPrefs().cal_hide || ''), memo = `${ids.join(',')}|${r.ver}|${hideWords}`;
+    if (this.homeCalMap?.memo !== memo) {
+      const all = this.calAllIds(), cfg = new Map(this.calIds().map(x=>[x.entity,x]));
+      this.homeCalMap = {memo,map:this.calSpread(r.list.map(({id,ev})=>({...ev,cal:cfg.get(id) || {entity:id},ci:all.indexOf(id)})),hideWords)};
+    }
     const map = this.homeCalMap.map, today = this.dayKey(Date.now()), now = Date.now();
     return [...map.keys()].filter(k=>k > today || k === today && map.get(k).some(ev=>ev.allDay || (ev.te ?? ev.t) > now)).sort().slice(0,3).map(k=>[k,map.get(k)]);
   }

@@ -65,10 +65,9 @@ test('Startseite: eigene Kalenderauswahl und ausgeblendete Wörter', async () =>
 test('Startseite: laufender Termin mit Fortschritt, vergangener heute blass', async () => {
   const {c} = card();
   const now = Date.now(), iso = t => new Date(t).toISOString();
-  c.homeCalFor = c.homeCalIds().join(','); c.homeCalAt = now;
-  c.homeCalEvents = [
-    {summary:'Läuft', start:{dateTime:iso(now - 60e3)}, end:{dateTime:iso(now + 60e3)}, cal:{entity:'calendar.familie'}, ci:0},
-  ];
+  c._hass.callApi = async (m, url) => /familie/.test(url) ? [{summary:'Läuft', start:{dateTime:iso(now - 60e3)}, end:{dateTime:iso(now + 60e3)}}] : [];
+  c.homeCalDays();
+  await settle();
   const html = c.calHomeCard();
   assert.match(html, /hcal-ev live/);
   assert.match(html, /hcal-bar/);
@@ -88,4 +87,41 @@ test('Startseite: Karte ist eine Option unter „Karten auf der Startseite“, s
 test('Oberer Bereich von Zuhause zeigt keinen Kalendertermin mehr', () => {
   const {c} = card();
   assert.doesNotMatch(c.overview.toString(), /calNext|chips\.push\(\['calendar'/);
+});
+
+test('Speicher: Zuhause, Liste und laufender Monat teilen sich eine Abfrage je Kalender', async () => {
+  const {c} = card({ui:{}});
+  c.calls = [];
+  c._hass.callApi = async (m, url) => { c.calls.push(url); return []; };
+  c.calPrefetch();
+  c.homeCalDays(); c.calEventsSorted(); c.calByDay();
+  await settle();
+  c.homeCalDays(); c.calEventsSorted(); c.calByDay();
+  await settle();
+  assert.equal(c.calls.length, 2, 'eine Abfrage je Kalender');
+});
+
+test('Speicher: nach dem Neuladen sofort Termine aus dem Browser, dann Aktualisierung', async () => {
+  const first = card();
+  const ev = {'calendar.familie':[allDay(first.c, 2, 'Kino')]};
+  first.c._hass.callApi = async (m, url) => ev[url.match(/calendars\/([^?]+)/)[1]] || [];
+  first.c.homeCalDays();
+  await settle();
+  const saved = [...first.storage].filter(([k]) => k.startsWith('sheeps-world:calcache:'));
+  assert.equal(saved.length, 1);
+  // „neu geladen“: gleicher Browser-Speicher, Home Assistant antwortet noch nicht
+  const {c, storage} = card();
+  for (const [k, v] of saved) storage.set(k, v);
+  let answer; c._hass.callApi = () => new Promise(r => { answer = r; });
+  const days = c.homeCalDays();
+  assert.deepEqual(plain(days.map(([k, evs]) => [k, evs.map(e => e.summary)])), [[day(c, 2), ['Kino']]]);
+  assert.ok(answer, 'lädt trotzdem neu');
+});
+
+test('Speicher: ein langsamer Kalender hält die anderen nicht auf', async () => {
+  const {c} = card();
+  c._hass.callApi = (m, url) => /familie/.test(url) ? Promise.resolve([allDay(c, 1, 'Schnell')]) : new Promise(() => {});
+  c.homeCalDays();
+  await settle();
+  assert.deepEqual(plain(c.homeCalDays().map(([, evs]) => evs.map(e => e.summary))), [['Schnell']]);
 });

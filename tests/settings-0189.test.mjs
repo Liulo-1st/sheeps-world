@@ -103,14 +103,14 @@ test('ikona szybkiej akcji do wyboru; „Automatycznie” wraca do ikony z nazwy
   assert.equal(c.prefs().ui.quick_icons, undefined);
 });
 
-test('kalendarz: wydarzenia ze słowami z Ustawień są ukryte (bez polskich znaków i wielkości liter)', () => {
+test('kalendarz: wydarzenia ze słowami z Ustawień są ukryte (bez polskich znaków i wielkości liter)', async () => {
   const c = card();
   const k = c.dayKey(Date.now() + 864e5);
   c.calIds = () => [{entity:'calendar.rodzina'}];
-  c.loadCalendar = async () => {};
-  c.calFor = `calendar.rodzina|${c.calDays()}`;
-  c.calEvents = [{summary:'Urodziny Ani', start:{date:k}, end:{date:k}}, {summary:'Dentysta', start:{date:k}, end:{date:k}}];
+  c._hass.callApi = async () => [{summary:'Urodziny Ani', start:{date:k}, end:{date:k}}, {summary:'Dentysta', start:{date:k}, end:{date:k}}];
+  c.calEventsSorted();
+  await new Promise(r => setTimeout(r, 0));
   assert.equal(c.calEventsSorted().length, 2);
   c.setPrefs(p => { p.ui.cal_hide = 'URODZINY, spotkanie'; });
-  assert.deepEqual(c.calEventsSorted().map(e => e.summary), ['Dentysta']);
+  assert.deepEqual(plain(c.calEventsSorted().map(e => e.summary)), ['Dentysta']);
 });
